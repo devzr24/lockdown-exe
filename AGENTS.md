@@ -1,0 +1,27 @@
+# Projet : LOCKDOWN.EXE (Unreal Engine 5.8, Blueprints uniquement)
+
+Jeu de gestion de crise en interface plein écran : le joueur verrouille des portes, gère
+l'énergie et guide des survivants par radio, dans une aile de six zones, une seule nuit.
+Le GDD est dans docs/GDD.md. Une seule nuit, tutoriel intégré, aucune scène 3D jouable.
+
+## Règles
+- Blueprints uniquement. Ne propose jamais de C++.
+- Tu ne peux pas modifier les .uasset. Tu écris des spécifications et des CSV.
+- Pas d'Event Tick pour l'interface : Event Dispatchers et Bind Event.
+- GameMode = règles. GameState = état, sans décision. PlayerController = entrées et interface.
+- Chaque action du joueur passe par une fonction du GameMode ou du GameState,
+  que ce soit un clic ou le terminal.
+- Préfixes : WBP_, GM_, GS_, PC_, S_ (struct), E_ (enum), DT_ (Data Table), M_ (matériau), MPC_.
+- Les valeurs d'équilibrage sont dans DT_Balance, jamais codées en dur.
+- Une spec liste : variables (nom, type, défaut), fonctions, événements, dispatchers,
+  ordre des nodes principaux, et comment la tester.
+- Chaque système a un retour visuel et sonore prévu (juice) dans sa spec.
+- Langue : français, ton sobre.
+
+## Données
+- S_Zone : Id, Neighbors, Infection (0-3), DoorStates, CameraOn.
+- S_Group : Id, Size, ZoneId, Morale (0-100), Status (E_GroupStatus : Alive, Moving, Dead, Evacuated).
+- DT_Events : Minute, Type, Text, Choice1-3, Consequence1-3.
+- DT_Emails : Sender, Subject, Body, UnlockMinute.
+- DT_Balance (une ligne) : SimInterval, SpreadProbability, DoorHoldSeconds, DoorEnergyCost,
+  CameraEnergyCost, RadioEnergyCost, NightLengthSeconds, StartEnergy.
