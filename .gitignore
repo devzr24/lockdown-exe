@@ -74,3 +74,8 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# Dossiers generes par Unreal Engine
+/LockdownExe/DerivedDataCache/
+/LockdownExe/Intermediate/
+/LockdownExe/Saved/
