@@ -1,5 +1,13 @@
 # Premier essai jouable — B2 Couloir ↔ B3 Escalier
 
+## État du prototype dans Unreal
+
+Ouvrir le projet et appuyer sur Play. `L_Night1` est la carte de démarrage. `PC_Lockdown` crée le widget, `GM_Lockdown` lit la ligne `Night1` de `DT_Balance` et `GS_Lockdown` conserve l’état affiché. La case entre B2 et B3 commande le verrou. Le niveau d’infection apparaît dans le libellé de B3.
+
+Le premier montage traite une seule liaison. Sa fonction `SetDoorLocked(Wanted)` agit sur B2–B3 ; `B3Infection` et `DoorLocked` sont deux variables du GS. Le dispatcher `OnStateChanged` rafraîchit la case, la jauge et les textes. Le modèle `S_Zone`, les identifiants de porte et les notifications par zone décrits plus bas guideront le passage aux six zones.
+
+Deux sessions automatisées de Play In Editor ont vérifié la contamination porte ouverte, la protection porte verrouillée, le coût unique, le refus à zéro énergie, la remise à zéro en début de partie et la réouverture manuelle suivie d’un nouveau verrouillage. Au second verrouillage, la porte a tenu 8,003 secondes de jeu. Les tests ont déclenché l’événement de la case et lu son état après chaque action. L’écoute du relais reste à vérifier sur le poste.
+
 **Question de jeu.** Combien de temps le joueur gagne-t-il pour B3 avec un verrouillage ? Pour cet essai, B2 démarre à infection 1 et B3 à 0. La ligne `Night1` garantit la transmission par une porte ouverte. Ce réglage sert à comparer deux parties. Un verrouillage réussi coûte une fois 10 unités et tient 8 secondes de jeu. Une ouverture manuelle est gratuite. La caméra et la radio sont réservées au jalon suivant.
 
 ## Variables à créer
