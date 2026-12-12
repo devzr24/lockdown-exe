@@ -1,6 +1,25 @@
 # Première nuit jouable — sauver le groupe de l’escalier
 
-## État vérifié dans Play In Editor
+## Deux groupes et moral — version jouable
+
+Le GameState contient deux valeurs de type `S_Group`, `Group` (G1, deux personnes en B3) et `SecondGroup` (G2, trois personnes en B5). Les indicateurs `G1Waiting` et `G2Waiting` sont des booléens initialisés à false. Chaque groupe a une commande vers B4 et un état indépendant. Le panneau Survivants affiche le moral en pourcentage tant que le groupe attend, puis le résultat de son ordre.
+
+| Réglage de DT_Balance | Valeur initiale | Effet |
+|---|---:|---|
+| G1StartMorale / G2StartMorale | 100 / 65 | Chances initiales de suivre un ordre, en pourcentage |
+| ThreatMoraleLoss | 10 | Points perdus à chaque pas passé à attendre dans une zone infectée |
+| BlockedMoraleLoss | 15 | Points perdus si la porte se ferme pendant le trajet |
+| RetryMoraleGain | 20 | Points regagnés au pas suivant un refus si le groupe est encore vivant |
+
+1. Au démarrage, `StartRescue` appelle `InitMorale`, lit la ligne Night1 et initialise les groupes. Le GM borne le moral entre 0 et 100.
+2. Les boutons passent par `RequestMove(GroupId, Destination)` puis `OrderG1` ou `OrderG2`. Vérifier disponibilité, porte, énergie et fin de partie. Une porte déjà fermée empêche la transmission sans frais. Une transmission coûte RadioEnergyCost même si le groupe refuse. Un double clic pendant l’attente ou le trajet ne débite rien.
+3. Comparer un tirage au moral. À 100 %, l’ordre réussit toujours. À 0 %, le groupe refuse. En cas de refus, bloquer le bouton du groupe jusqu’au pas suivant. Un son plus grave et le message radio signalent le refus.
+4. Après propagation, `ResolveGroup` appelle `ResolveG1`, `ResolveG2`, puis `GroupLossCheck`. Une infection à 3 dans la zone occupée ou à l’arrivée est fatale. Une porte refermée interrompt le trajet. Un groupe évacué reste en sécurité. Le GS diffuse les résultats avec `OnStateChanged`.
+5. La perte des deux groupes déclenche la défaite. À l’aube, compter les personnes en vie ou évacuées. Rejouer réinitialise les deux groupes et leur moral.
+
+**Essais dans Play In Editor.** Avec les réglages normaux, laisser les portes ouvertes sans donner d’ordre. G1 perd 10 points au premier pas, puis le jeu continue après sa mort, jusqu’à la perte de G2. Avec des valeurs de test en mémoire, vérifier le refus de G2 à 0 %, la récupération à 20 %, le passage de 100 à 85 après une interruption, puis les bilans de 2 et 5 survivants. Ces parcours ont réussi.
+
+## Référence historique — prototype à un groupe
 
 Le prototype gère un groupe `S_Group`, six zones, sept portes et six caméras. Le GameMode applique les règles de déplacement, de dépense et de fin de nuit. Le GameState conserve les niveaux, les verrous, les caméras, le groupe et le bilan. Le widget écoute `OnStateChanged`. Une caméra cochée affiche le niveau de sa zone. La sortie B4 est exposée à l’infection jusqu’à l’évacuation du groupe.
 

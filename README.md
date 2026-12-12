@@ -10,6 +10,8 @@ La partie se déroule sur une seule nuit, avec un tutoriel intégré et deux fin
 
 Ouvrir [LockdownExe.uproject](LockdownExe/LockdownExe.uproject) avec Unreal Engine 5.8 et lancer **Play**. La carte `L_Night1` démarre sur le poste de contrôle.
 
-Dans le premier scénario, deux personnes attendent dans l’escalier B3. Verrouiller le couloir B2–B3, laisser la sortie B3–B4 ouverte et utiliser **Guider G1 vers B4** dans la radio. Le bouton **Rejouer** devient disponible après la perte du groupe ou à l’aube.
+Deux personnes attendent dans l’escalier B3 (G1) et trois dans les archives B5 (G2). Protéger les accès depuis le couloir infecté et garder les passages B3–B4 et B5–B4 ouverts. Dans le panneau Radio, donner un ordre à chaque groupe pour rejoindre B4.
+
+Le moral affiché indique la probabilité de suivre l’ordre. Un refus coûte une transmission et impose d’attendre le prochain pas avant de réessayer. La partie continue tant qu’un groupe est vivant ou évacué. Le bouton **Rejouer** devient disponible à l’aube ou après la perte des deux groupes.
 
 Le plan relie six zones par sept portes. Cocher une caméra affiche le niveau d’infection de sa zone et consomme de l’énergie jusqu’à sa désactivation. Le [scénario de sauvetage](docs/specs/02_boucle.md) détaille les trajets et les essais.
