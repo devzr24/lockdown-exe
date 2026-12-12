@@ -14,4 +14,6 @@ Deux personnes attendent dans l’escalier B3 (G1) et trois dans les archives B5
 
 Le moral affiché indique la probabilité de suivre l’ordre. Un refus coûte une transmission et impose d’attendre le prochain pas avant de réessayer. La partie continue tant qu’un groupe est vivant ou évacué. Le bouton **Rejouer** devient disponible à l’aube ou après la perte des deux groupes.
 
+Le panneau **Radio · Appels** propose trois réponses par message. Le premier appel permet de rassurer les groupes avant de leur donner un ordre. La simulation continue pendant la lecture. Un appel reste disponible jusqu’à la réponse ou la fin de la nuit. [Règles des appels](docs/specs/03_radio.md)
+
 Le plan relie six zones par sept portes. Cocher une caméra affiche le niveau d’infection de sa zone et consomme de l’énergie jusqu’à sa désactivation. Le [scénario de sauvetage](docs/specs/02_boucle.md) détaille les trajets et les essais.

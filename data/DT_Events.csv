@@ -1,0 +1,13 @@
+Name,Minute,Type,Text,Choice1,Choice2,Choice3,Consequence1,Consequence2,Consequence3
+1,0,Radio,"B5 · On entend des cris. B4 est bien la sortie ?",Rassurer les groupes,Relayer le plan,Garder le silence,Support,Relay,Skip
+2,0.1,Radio,"Secours · Une batterie alimente encore les balises.",Recharger le poste,Relancer une balise,Ne rien toucher,Reserve,Relay,Skip
+3,0.3,Radio,"Accueil · Un appel tourne en boucle sur la ligne.",Tracer le signal,Isoler la ligne,Écouter sans répondre,Relay,Reserve,Skip
+4,0.55,Radio,"Maintenance · Le relais des archives chauffe.",Couper le relais,Transférer le signal,Attendre,Reserve,Relay,Skip
+5,0.8,Radio,"B6 · On reçoit deux ordres de confinement opposés.",Vérifier la source,Mettre en veille,Ne pas répondre,Relay,Reserve,Skip
+6,1.05,Radio,"Secours · Le central demande le journal des accès.",Envoyer une copie,Libérer la batterie,Reporter,Relay,Reserve,Skip
+7,1.3,Radio,"Archives · Le premier ordre venait du serveur local.",Couper le lecteur,Transmettre la preuve,Conserver sur place,Reserve,Relay,Skip
+8,1.55,Radio,"B1 · Une antenne de toit répond sur le canal de garde.",Ouvrir la liaison,Récupérer la charge,Ignorer le signal,Relay,Reserve,Skip
+9,1.8,Radio,"Maintenance · La liaison de secours perd des paquets.",Éteindre le modem,Répéter le message,Attendre,Reserve,Relay,Skip
+10,2.1,Radio,"Central · Confirmez les accès encore ouverts.",Envoyer le relevé,Débrancher la sonde,Différer,Relay,Reserve,Skip
+11,2.4,Radio,"B6 · Le serveur relance la séquence de fermeture.",Alerter le central,Isoler la console,Surveiller,Relay,Reserve,Skip
+12,2.75,Radio,"Secours · Dernière fenêtre radio avant la relève.",Transmettre le bilan,Reprendre la réserve,Fermer le canal,Relay,Reserve,Skip
