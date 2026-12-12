@@ -2,19 +2,22 @@
 
 ## État vérifié dans Play In Editor
 
-Le prototype gère un groupe `S_Group` et deux portes. Le GameMode applique les règles de déplacement, de dépense et de fin de nuit. Le GameState conserve le groupe et le bilan et publie les changements via `OnStateChanged`. La sortie B4 est sûre dans ce premier parcours. La propagation à toutes les zones, les cinq autres portes et la facturation des caméras restent à intégrer.
+Le prototype gère un groupe `S_Group`, six zones, sept portes et six caméras. Le GameMode applique les règles de déplacement, de dépense et de fin de nuit. Le GameState conserve les niveaux, les verrous, les caméras, le groupe et le bilan. Le widget écoute `OnStateChanged`. Une caméra cochée affiche le niveau de sa zone. La sortie B4 est exposée à l’infection jusqu’à l’évacuation du groupe.
 
 | Essai | Observation |
 |---|---|
 | Ordre après 4 s, couloir ouvert | G1 est perdu au pas de 6 s. Le bilan de défaite permet de rejouer. |
 | Même ordre avec B2–B3 verrouillée dès le départ | G1 arrive en B4. Il reste 87 unités, même après deux demandes consécutives. L’aube déclenche la victoire. |
 | Sortie verrouillée entre l’ordre et le départ | G1 reste en B3. Après réouverture et nouvel ordre, deux personnes sont évacuées. Il reste 74 unités. |
+| B1–B2 fermée, autres portes ouvertes | Au premier pas, seule B3 reçoit l’infection de B2. Au deuxième pas, B4 et B6 atteignent 1/3. |
+| Deux caméras pendant 4,25 s après un ordre et une fermeture | La réserve descend de 87 à environ 78,5 unités. |
+| Six caméras actives, réserve épuisée | Les six vues s’éteignent. Une nouvelle activation est refusée. Les verrous s’ouvrent à leurs échéances. |
 
 Le test a déclenché les événements des contrôles UMG. Il a accéléré le temps après l’évacuation pour vérifier l’aube et relancé la carte après chaque bilan.
 
-## Extension prévue
+## Montage actuel et généralisation
 
-À monter après les deux essais porte ouverte / porte verrouillée de [la simulation B2–B3](01_simulation.md). Le premier ordre radio guide un groupe de B3 vers la sortie B4. Garder les textes et les commandes du widget actuel. Les identifiants B1 à B6 et la sortie B4 constituent une proposition de niveau pour cet essai.
+Le premier ordre radio guide G1 de B3 vers B4. La topologie est fixe pour cette nuit. Les fonctions `SpreadB1` à `SpreadB6` lisent les niveaux du GS et écrivent les niveaux suivants dans le GM. `ApplySpread` les applique ensemble. Chaque verrou dispose de son propre timer. Les fonctions `Watch1` à `Watch6` appellent `BillCameras` avant de changer la consommation. Le débit est actualisé au pas de simulation et à chaque action payante. Les tableaux et fonctions génériques ci-dessous décrivent la généralisation prévue pour plusieurs groupes.
 
 ## Implantation
 

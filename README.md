@@ -12,4 +12,4 @@ Ouvrir [LockdownExe.uproject](LockdownExe/LockdownExe.uproject) avec Unreal Engi
 
 Dans le premier scénario, deux personnes attendent dans l’escalier B3. Verrouiller le couloir B2–B3, laisser la sortie B3–B4 ouverte et utiliser **Guider G1 vers B4** dans la radio. Le bouton **Rejouer** devient disponible après la perte du groupe ou à l’aube.
 
-Le [scénario de sauvetage](docs/specs/02_boucle.md) détaille les essais et le passage prévu aux six zones.
+Le plan relie six zones par sept portes. Cocher une caméra affiche le niveau d’infection de sa zone et consomme de l’énergie jusqu’à sa désactivation. Le [scénario de sauvetage](docs/specs/02_boucle.md) détaille les trajets et les essais.
