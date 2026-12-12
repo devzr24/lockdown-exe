@@ -1,0 +1,7 @@
+Name,Sender,Subject,Body,UnlockMinute
+1,Nora · Relève,Consigne de nuit,"Deux groupes attendent en B3 et B5. Laissez les accès à B4 ouverts. Le verrou du couloir ne tient que quelques secondes.",0
+2,Idris · Maintenance,Un voyant vert,"À 21 h 14, le voyant du sas de B2 est passé au vert. Je tenais encore le capteur débranché dans ma main.",0.3
+3,Salomé · Archives,Le fichier de jeudi,"J’ai retrouvé la série de mesures que vous cherchez. Elle vient de l’exercice de jeudi. Même erreur à la sixième seconde.",0.7
+4,Nora · Relève,Fausse alerte levée,"Le poste a lu les mesures de l’exercice comme si elles venaient du sas. Il a levé le confinement alors que des patients attendaient dans le couloir.",1.2
+5,Idris · Maintenance,La boucle de B6,"J’ai coupé le lecteur des archives. Le serveur renvoie quand même la séquence à chaque redémarrage. La copie est dans B6.",1.9
+6,Central · Permanence,Avant la relève,"On peut reprendre le réseau en isolant le serveur. On perdra le journal local avec lui. Les signaux que vous nous avez relayés resteront au central.",2.5

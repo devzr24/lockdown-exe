@@ -16,4 +16,6 @@ Le moral affiché indique la probabilité de suivre l’ordre. Un refus coûte u
 
 Le panneau **Radio · Appels** propose trois réponses par message. Le premier appel permet de rassurer les groupes avant de leur donner un ordre. La simulation continue pendant la lecture. Un appel reste disponible jusqu’à la réponse ou la fin de la nuit. [Règles des appels](docs/specs/03_radio.md)
 
+Dans le terminal, saisir `etat`, `verrouiller B2 B3` ou `déverrouiller B2 B3`, puis appuyer sur **Entrée** ou cliquer sur **Exécuter**. **Échap** quitte le jeu. Cliquer sur un objet dans **Messagerie** pour lire le courriel. [Commandes et messagerie](docs/specs/03_terminal_messagerie.md)
+
 Le plan relie six zones par sept portes. Cocher une caméra affiche le niveau d’infection de sa zone et consomme de l’énergie jusqu’à sa désactivation. Le [scénario de sauvetage](docs/specs/02_boucle.md) détaille les trajets et les essais.
