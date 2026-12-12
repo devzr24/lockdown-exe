@@ -8,4 +8,8 @@ La partie se déroule sur une seule nuit, avec un tutoriel intégré et deux fin
 
 ## État du projet
 
-Le projet Unreal `LockdownExe` reste à créer. Le [plan de travail](docs/plan-travail.md) décrit les étapes de développement.
+Ouvrir [LockdownExe.uproject](LockdownExe/LockdownExe.uproject) avec Unreal Engine 5.8 et lancer **Play**. La carte `L_Night1` démarre sur le poste de contrôle.
+
+Dans le premier scénario, deux personnes attendent dans l’escalier B3. Verrouiller le couloir B2–B3, laisser la sortie B3–B4 ouverte et utiliser **Guider G1 vers B4** dans la radio. Le bouton **Rejouer** devient disponible après la perte du groupe ou à l’aube.
+
+Le [scénario de sauvetage](docs/specs/02_boucle.md) détaille les essais et le passage prévu aux six zones.

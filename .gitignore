@@ -79,3 +79,4 @@ DerivedDataCache/*
 /LockdownExe/DerivedDataCache/
 /LockdownExe/Intermediate/
 /LockdownExe/Saved/
+/LockdownExe/Build/Windows/FileOpenOrder/

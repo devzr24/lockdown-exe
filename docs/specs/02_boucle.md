@@ -1,5 +1,19 @@
 # Première nuit jouable — sauver le groupe de l’escalier
 
+## État vérifié dans Play In Editor
+
+Le prototype gère un groupe `S_Group` et deux portes. Le GameMode applique les règles de déplacement, de dépense et de fin de nuit. Le GameState conserve le groupe et le bilan et publie les changements via `OnStateChanged`. La sortie B4 est sûre dans ce premier parcours. La propagation à toutes les zones, les cinq autres portes et la facturation des caméras restent à intégrer.
+
+| Essai | Observation |
+|---|---|
+| Ordre après 4 s, couloir ouvert | G1 est perdu au pas de 6 s. Le bilan de défaite permet de rejouer. |
+| Même ordre avec B2–B3 verrouillée dès le départ | G1 arrive en B4. Il reste 87 unités, même après deux demandes consécutives. L’aube déclenche la victoire. |
+| Sortie verrouillée entre l’ordre et le départ | G1 reste en B3. Après réouverture et nouvel ordre, deux personnes sont évacuées. Il reste 74 unités. |
+
+Le test a déclenché les événements des contrôles UMG. Il a accéléré le temps après l’évacuation pour vérifier l’aube et relancé la carte après chaque bilan.
+
+## Extension prévue
+
 À monter après les deux essais porte ouverte / porte verrouillée de [la simulation B2–B3](01_simulation.md). Le premier ordre radio guide un groupe de B3 vers la sortie B4. Garder les textes et les commandes du widget actuel. Les identifiants B1 à B6 et la sortie B4 constituent une proposition de niveau pour cet essai.
 
 ## Implantation
