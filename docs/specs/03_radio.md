@@ -1,6 +1,6 @@
 # Appels radio pendant la nuit
 
-Le panneau des appels utilise provisoirement l’emplacement de la messagerie. Les ordres de déplacement restent accessibles pendant un appel. La nuit continue et un message en attente garde la priorité sur les suivants.
+Le panneau des appels prend la place des consignes au départ. La messagerie et les ordres de déplacement restent accessibles pendant un appel. La nuit continue et un message en attente garde la priorité sur les suivants.
 
 ## Données
 
@@ -23,10 +23,10 @@ Les noms de lignes de [DT_Events](../../data/DT_Events.csv) sont les entiers con
 | Code | Effet avec les valeurs actuelles de DT_Balance |
 |---|---|
 | Support | Reassure débite une transmission de 3 unités et augmente de 25 points le moral des groupes en attente, au maximum 100. Si aucun groupe n’attend, choisir une autre réponse. |
-| Relay | RelaySignal débite 12 unités et ajoute un signal au compteur. Ce compteur est informatif dans ce jalon. |
+| Relay | RelaySignal débite 12 unités et ajoute un signal au compteur. Atteindre RequiredSignals débloque le [choix à l’aube](04_nuit.md). |
 | Reserve | UseBackup rend jusqu’à 8 unités, dans la limite de l’énergie initiale. |
 | Skip | Libère le canal sans dépense supplémentaire. |
 
 ## Essais dans Play In Editor
 
-Rassurer les groupes au premier appel et double-cliquer. Vérifier 97 unités et G2 à 90 %. Guider G1 puis recharger au deuxième appel pour retrouver 100 unités. Relayer le troisième et ignorer les suivants. À l’aube, vérifier 12 réponses, un signal et 88 unités. Rejouer, réduire la réserve à 10, demander le relais puis choisir le silence. Le premier choix est refusé, le second ferme l’appel et la réserve reste à 10.
+Choisir **Commencer sans aide**. Rassurer les groupes au premier appel et double-cliquer. Vérifier 97 unités et G2 à 90 %. Guider G1 puis recharger au deuxième appel pour retrouver 100 unités. Relayer le troisième et ignorer les suivants. À l’aube, vérifier 12 réponses, un signal et 88 unités. Rejouer sans aide, réduire la réserve à 10, demander le relais puis choisir le silence. Le premier choix est refusé, le second ferme l’appel et la réserve reste à 10.
