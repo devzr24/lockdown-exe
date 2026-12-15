@@ -40,6 +40,9 @@ Sans verrou (ordres répétés), défaite 6/6 à 75 s. Énergie finale 12–30 :
 **Ancien point (résolu pour story_test).** `story_test.py` et `rescue_test.py` supposent des ordres à t=0 et échouent désormais (anciens attendus). À réécrire avec ordres après 70 s. Fins à relais (≥ 3) non revérifiées après la refonte. Caméras et panne d'énergie non mesurées.
 **Bug connu du test.** `ReplayNight` est ignoré tant que la nuit n'est pas finie.
 
+**Caméras et panne d'énergie (mesurés).** Six caméras allumées à t=0 : 6 u/s, énergie 100 → 0 en 18 s, coupure automatique des caméras à 0 (`StopDevices`). Une caméra seule coûte 1 u/s, soit 70 u sur 70 s : les caméras entrent en concurrence directe avec les verrous (10 u) et les relais (12 u). À 0, plus de verrou possible et l'énergie ne revient que par l'option « Réserve » des appels (+8). Aucun correctif nécessaire : le compromis est voulu. Script : `lockdown_author_58\balance_probe.py` (modèle), sonde caméras dans le dossier temporaire de session.
+**Répartition (message du propriétaire).** Cette session : GM, GS, DT_Balance, S_Balance, tests, journal. L'autre session : WBP_Main, Content/UI, Content/LOCKDOWN, polices, textures, matériaux, sons, L_TestScreen.
+
 ## Prochaines étapes
 - Décision du propriétaire sur la refonte du rythme (voir PASSATION.md, section « Blocage 4.1 »).
 - Ensuite : 4.2 lisibilité, préparation de la corruption (MPC_Corruption), juice, tests finaux et packaging.
