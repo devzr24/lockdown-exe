@@ -43,6 +43,13 @@ Sans verrou (ordres répétés), défaite 6/6 à 75 s. Énergie finale 12–30 :
 **Caméras et panne d'énergie (mesurés).** Six caméras allumées à t=0 : 6 u/s, énergie 100 → 0 en 18 s, coupure automatique des caméras à 0 (`StopDevices`). Une caméra seule coûte 1 u/s, soit 70 u sur 70 s : les caméras entrent en concurrence directe avec les verrous (10 u) et les relais (12 u). À 0, plus de verrou possible et l'énergie ne revient que par l'option « Réserve » des appels (+8). Aucun correctif nécessaire : le compromis est voulu. Script : `lockdown_author_58\balance_probe.py` (modèle), sonde caméras dans le dossier temporaire de session.
 **Répartition (message du propriétaire).** Cette session : GM, GS, DT_Balance, S_Balance, tests, journal. L'autre session : WBP_Main, Content/UI, Content/LOCKDOWN, polices, textures, matériaux, sons, L_TestScreen.
 
+## 2026-12-14 — Corruption progressive (logique)
+
+**Fait.** `GS_Lockdown` : `Corruption` (réel), `CorruptionLevel` (entier), dispatcher `OnCorruptionChanged` **sans paramètre** (l'interface relit les deux variables ; écart avec la spec, créer des paramètres par script n'est pas fiable), fonction `NotifyCorruptionChanged`. `GM_Lockdown` : `UpdateCorruption` (moyenne des six infections / 3, niveau selon `CorruptionStep1-3`, notification si le niveau change ou si la valeur varie de 0,05), appelée dans `StartRescue` après `InitMorale` et à chaque `AdvanceNight`. `DT_Balance`/`S_Balance` : `CorruptionStep1-3` = 0,15 / 0,40 / 0,70.
+**Preuve.** Propagation à 1 : t=0 C=0,056 L0 ; 2 s 0,167 L1 ; 4 s 0,5 L2 ; 6 s 0,833 L3 ; 8 s 1,0 L3. `story_test` : LK PASS (P=0 et P=1). Premier essai : niveau 3 au départ (appel avant `InitMorale`), corrigé.
+**Limite.** Au Replay, la remise à zéro est notifiée au départ si le saut dépasse 0,05, sinon au pas suivant.
+**Reste côté interface (autre session).** Bind Event sur `OnCorruptionChanged`, `MPC_Corruption`, effets.
+
 ## Prochaines étapes
 - Décision du propriétaire sur la refonte du rythme (voir PASSATION.md, section « Blocage 4.1 »).
 - Ensuite : 4.2 lisibilité, préparation de la corruption (MPC_Corruption), juice, tests finaux et packaging.
