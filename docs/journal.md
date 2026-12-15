@@ -36,7 +36,8 @@ Reprise par Claude Code le 14 décembre 2026 (branche `dev`, base `0e69185`). Le
 | 70 s (retenu) | 20 % | 10 % | 50 % | 20 % |
 | 75 s | 0 | 20 % | 50 % | 30 % (6 parties) |
 Sans verrou (ordres répétés), défaite 6/6 à 75 s. Énergie finale 12–30 : l'énergie devient la contrainte de toute la nuit. Un joueur qui ferme plusieurs portes et gère le moral doit faire mieux que cette politique.
-**Tests à refaire.** `story_test.py` et `rescue_test.py` supposent des ordres à t=0 et échouent désormais (anciens attendus). À réécrire avec ordres après 70 s. Fins à relais (≥ 3) non revérifiées après la refonte. Caméras et panne d'énergie non mesurées.
+**Tests réécrits (hors Git).** `lockdown_author_58\story_test.py` (P=0 puis P=1 en variable d'environnement, la table est modifiée en mémoire seulement). Résultats : ordre à 3 s refusé sans coût ; ordres à 72 s → 5/5, évacuation sans choix (84 u en départ guidé) ; trois relais → choix de fin, un second choix sans effet (réseau repris, évacuation) ; infection à 1 sans ordre → « Silence radio » avant 70 s. `LK PASS` sur les deux sessions. L'ancien test est conservé sous `story_test_old.py`.
+**Ancien point (résolu pour story_test).** `story_test.py` et `rescue_test.py` supposent des ordres à t=0 et échouent désormais (anciens attendus). À réécrire avec ordres après 70 s. Fins à relais (≥ 3) non revérifiées après la refonte. Caméras et panne d'énergie non mesurées.
 **Bug connu du test.** `ReplayNight` est ignoré tant que la nuit n'est pas finie.
 
 ## Prochaines étapes
