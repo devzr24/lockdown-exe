@@ -106,3 +106,9 @@ $dest = Join-Path ([Environment]::GetFolderPath('Desktop')) ("Lockdown-Build-" +
 
 ## 7. Mise à jour Claude Code du 14 décembre
 Étape 4.1 faite en grande partie : voir `docs/journal.md`. B4 s'ouvre à 70 s (`ExitOpenSeconds`), infection à 0,1. Dérogation `.uasset` accordée par le propriétaire (via scripts Python Unreal, hors Git). `story_test.py` est obsolète (ordres à t=0). Reste : réécrire les tests, vérifier les deux fins, puis 4.2 et suite.
+
+### Mise à jour Claude Code, fin de journée du 14 décembre
+- Corruption (logique) livrée : `GS_Lockdown.Corruption` / `CorruptionLevel`, dispatcher `OnCorruptionChanged` sans paramètre, seuils `CorruptionStep1-3` et `LowEnergyRatio` dans `DT_Balance`. Détails et preuves dans `docs/journal.md` et `docs/specs/05_corruption.md`.
+- Rythme à 70 s, joueur simple (un seul verrou B2–B3), 24 parties cumulées : 5/5 environ 33 %, défaite environ 37 %, reste entre 2 et 3 survivants. Un joueur qui gère plusieurs portes doit faire mieux. À rejouer à la main avant la remise ; ajuster `ExitOpenSeconds` (60 plus facile, 75 plus dur) ou `SpreadProbability`.
+- Tests : `story_test.py` (hors Git, `P=0` puis `P=1`) fait foi ; `rescue_test.py` est obsolète. Mettre à jour la table en mémoire seulement, jamais en sauvegarde.
+- Interface : travail de deux autres sessions (`WBP_Main`, `Content/LOCKDOWN`, `docs/specs/04_juice.md`), non commité à ce jour. Reste : packaging Windows après choix graphique, test avec son et rendu, tutoriel sans aide.
