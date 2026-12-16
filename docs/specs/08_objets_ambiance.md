@@ -1,0 +1,68 @@
+# Salle de contrôle, objets utilisables et ambiance (mode B)
+
+Mode B seulement (`L_Night1_3D`). Le mode A (`WBP_Main`) n'est pas touché.
+
+## Principe
+Les acteurs ne décident rien : ils lisent `GS_Lockdown` (lié à `OnStateChanged`, sans Tick) et appellent `GM_Lockdown`. Le pawn vise (trace de `LeverReach` = 250 cm), puis appelle `Interact` sur l'acteur touché ; touche E ou clic gauche, comme pour les leviers. Les coûts viennent de `DT_Balance` (`CameraEnergyCost`, `RadioEnergyCost`) : aucune valeur d'équilibrage nouvelle. Les couleurs, durées de pulsation et tailles de texte ci-dessous sont des valeurs visuelles, pas d'équilibrage.
+
+## BP_ControlDesk (décor)
+Bureau, chaise, ordinateur, clavier et armoire du modèle « 90s stylized office » (11 pièces ; dossiers, téléphone et cactus-cable retirés) plus un moniteur CRT (`crt_monitor`) à droite du clavier, avec une lumière verte `CrtGlow`. Aucune logique. Collision : une boîte `Block` sur le plateau, le reste sans collision. Placé contre le mur ouest de B1 (115, 800), face à l'est. Remplace le cube « Bureau » (supprimé : il cachait le bas de l'écran mural, donc le terminal).
+
+## BP_Breaker (disjoncteur)
+Tableau électrique du modèle « Modular Industrial Electrical Switchboard » (6 pièces), collé au mur ouest de B1 (62, 330, 150). Boîte `Hit` (visibilité bloquée), texte `Label`, voyant `Voyant` (lumière).
+
+| Variable | Type | Défaut |
+|---|---|---|
+| State | GS_Lockdown | — |
+| Rules | GM_Lockdown | — |
+
+Fonctions : `Refresh` (voyant vert si au moins une caméra est active, rouge sinon ; texte « CAMÉRAS ACTIVES/COUPÉES · ÉNERGIE n »), `Interact`.
+Ordre : `BeginPlay` → lit GS et GM, lie `OnStateChanged` → `Refresh`. `Interact` → `GM.ToggleCameras()` → sortie `On` : vrai = son `SW_Sys_PowerUp`, faux = `SW_Sys_PowerOff`, plus `SW_Lever_Pull` (hauteur 0,8).
+
+**GM_Lockdown.ToggleCameras() → On.** Variable `CamWanted` (Bool). Si au moins une caméra est active, toutes sont coupées ; sinon toutes sont demandées. Il appelle `Watch1` à `Watch6` (`Wanted` = `CamWanted`), donc mêmes règles et même débit (`CameraEnergyCost` par caméra et par seconde) que l'écran ; refusé hors partie ou énergie à 0 (le GM garde la règle). Sortie `On` = au moins une caméra active après les appels.
+**Décision ouverte (propriétaire).** Ce sens du disjoncteur est provisoire : en mode B, l'écran mural n'affiche plus les caméras, donc elles ne coûtent que de l'énergie. Autres sens possibles : coupure d'urgence d'une zone, « réserve » d'énergie.
+
+## BP_RadioHandset (combiné radio)
+Talkie du modèle « sci-fi walkie-talkie » (échelle 0,35), posé sur le bureau. Deux instances : `Radio_G1` (G1) et `Radio_G2` (G2). Boîte `Hit`, texte `Label`, DEL `Led`.
+
+| Variable | Type | Défaut |
+|---|---|---|
+| GroupId (modifiable) | String | G1 |
+| Destination (modifiable) | String | B4 |
+| State, Rules | GS, GM | — |
+
+Fonctions : `GetStatus` (statut du groupe en entier : 0 vivant, 1 en marche, 2 mort, 3 évacué), `Refresh`, `Interact`, `AfterOrder`.
+`Interact` → `GM.RequestMove(GroupId, Destination)` (coût `RadioEnergyCost`, mêmes règles que le bouton de l'écran) → son `SW_Radio_Static` (volume 0,6) → minuteur 0,4 s → `AfterOrder` : si le statut est resté 0, l'ordre a été refusé, son `SW_UI_Denied`.
+`Refresh` : texte « RADIO G1 · E : GUIDER VERS B4 / EN ROUTE / PERDU / ÉVACUÉ » ; DEL orange (attente), verte (en route), rouge (perdu), bleue (évacué).
+
+## Pawn (BP_FPPawn.PointerPress)
+Après la trace : levier → `Interact` ; sinon disjoncteur → `Interact` ; sinon combiné → `Interact` ; sinon appui sur l'écran mural. Dans les trois cas d'objet, `LeverHandled` est vrai : le relâchement qui suit est ignoré. Le pawn ne décide rien.
+
+## BP_ZoneLight (ambiance liée à l'état)
+Remplace les six `PointLight` `Lumiere_B1` à `B6` (mêmes positions ; 250 cd, rayon 1 400, sans ombres). Instance : `ZoneId` (B1…B6), `BaseIntensity` (250).
+
+| Variable | Type | Défaut |
+|---|---|---|
+| ZoneId, BaseIntensity (modifiables) | String, Real | B1, 250 |
+| LastInf | Int | 0 |
+| Pulsing, Dim | Bool | false |
+| State | GS_Lockdown | — |
+
+Couleur : mélange linéaire de blanc froid (0,85 ; 0,93 ; 1,0) vers rouge (1,0 ; 0,06 ; 0,04) selon `t = max(infection de la zone / 3, CorruptionLevel / 3 × 0,5)`. Une zone à 3 clignote doucement (minuteur de 0,5 s, intensité × 0,3 puis × 1) ; le clignotement est coupé si `GS.ReduceEffects` est vrai. Sons, à chaque hausse de l'infection de la zone, une seule fois : niveau 3 → `SW_Alarm` (volume 0,3, 1,7 s) ; niveau 1 ou 2 → `SW_Radio_Static` (volume 0,25, hauteur 1,3). Aucun Event Tick.
+
+## Retour visuel et sonore
+| Action / état | Visuel | Son |
+|---|---|---|
+| Disjoncteur actionné | voyant vert / rouge, texte du panneau | mise sous tension / hors tension + levier |
+| Ordre radio accepté | DEL verte, « EN ROUTE » | statique radio |
+| Ordre radio refusé | DEL inchangée | refus (`SW_UI_Denied`) |
+| Infection d'une zone | lumière de la zone vire au rouge, clignote à 3 | statique (1-2), alarme courte (3) |
+| Corruption élevée | toutes les zones tirent vers le rouge | — |
+
+## Essais (`%TEMP%\lockdown_s4`)
+- `j3_test.py` S=obj : état initial (caméras coupées), `Interact` direct du disjoncteur (6 caméras actives puis coupées), même chose par `PointerPress` du pawn visant le disjoncteur, puis visée de `Radio_G1` et `Radio_G2` après 72 s : statut 1 des deux groupes, énergie −3 par ordre, textes mis à jour.
+- `j3_test.py` S=lights (`SpreadProbability` = 1 en mémoire) : six lumières de zone, zones à 3 en rouge et en pulsation, zones saines en blanc.
+- Captures : `j3_desk.png`, `j3_breaker.png`, `j3_red2.png` (`shot.ps1 desk|red`).
+
+## À tester à la main
+Visée réelle du disjoncteur et des combinés (E, clic), lisibilité des textes à distance, volume des sons (non écoutés), clignotement des zones à 3.
