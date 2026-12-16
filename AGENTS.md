@@ -1,13 +1,15 @@
 # Projet : LOCKDOWN.EXE (Unreal Engine 5.8, Blueprints uniquement)
 
-Jeu de gestion de crise en interface plein écran : le joueur verrouille des portes, gère
-l'énergie et guide des survivants par radio, dans une aile de six zones, une seule nuit.
-Le GDD est dans docs/GDD.md. Une seule nuit, tutoriel intégré, aucune scène 3D jouable.
+Jeu de gestion de crise en VR à la première personne : le joueur, technicien dans l'aile, se déplace,
+verrouille des portes, gère l'énergie et guide des survivants par radio, dans six zones, une seule nuit.
+Le mode écran plat (WBP_Main) reste un mode de repli. Voir docs/specs/06_vr_deplacement.md.
+Le GDD est dans docs/GDD.md. Une seule nuit, tutoriel intégré.
 
 ## Règles
 - Blueprints uniquement. Ne propose jamais de C++.
 - Tu ne peux pas modifier les .uasset. Tu écris des spécifications et des CSV.
 - Pas d'Event Tick pour l'interface : Event Dispatchers et Bind Event.
+- VR : le pawn VR et les acteurs de la scène ne décident rien ; ils appellent le GameMode.
 - GameMode = règles. GameState = état, sans décision. PlayerController = entrées et interface.
 - Chaque action du joueur passe par une fonction du GameMode ou du GameState,
   que ce soit un clic ou le terminal.

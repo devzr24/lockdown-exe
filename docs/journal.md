@@ -50,6 +50,51 @@ Sans verrou (ordres répétés), défaite 6/6 à 75 s. Énergie finale 12–30 :
 **Limite.** Au Replay, la remise à zéro est notifiée au départ si le saut dépasse 0,05, sinon au pas suivant.
 **Reste côté interface (autre session).** Bind Event sur `OnCorruptionChanged`, `MPC_Corruption`, effets.
 
+## 2026-12-14 — Interface : spec juice (lot 2)
+
+**Fait.** `docs/specs/04_juice.md` écrite : identité visuelle validée, hiérarchie [1] plan à [7] énergie, bandeau temps/énergie/menaces/ordres, priorités d'alerte, variables et fonctions de WBP_Main, table dispatcher → réaction, huit animations UMG, sons par action (Pitch 0,9 à 1,1), ambiance en trois couches pilotée par `CorruptionLevel`, bruit radio, essais.
+**Non exécuté.** Aucun essai Unreal à ce stade (spec seule). Les noms de widgets « nouveaux » sont à rapprocher de ceux de WBP_Main au lot 3. `LowEnergyRatio` est proposé pour DT_Balance : à demander à l'autre session (propriétaire de DT_Balance), valeur provisoire côté interface en attendant.
+**Reste.** Lots 3 (habillage de WBP_Main), 4 (M_UI_Overlay, MPC_Corruption), 5 (animations), 6 (sons), 7 (recette).
+
+## 2026-12-14 — Interface : habillage de WBP_Main (lot 3)
+
+**Fait** (dérogation .uasset, UnrealEditor-Cmd + Python, aucun nom de widget changé, aucune visibilité ni liaison modifiée). Polices F_ShareTechMono (titres 18, corps 16), couleurs de la palette en hex sRGB (titres phosphore, données texte, zones et portes cyan, résultat de nuit ambre), boutons Aurora gris + Tint vert (marge 36 ; 16 pour courriels et réponses radio, 30 pour les réponses), panneaux en `T_Panel_Card` (la `T_Panel_Main` écrasait son bandeau décoratif sur le titre), cases à cocher et jauge teintées phosphore, champ du terminal assombri, sons de survol/clic sur les boutons, texte à retour automatique. Nouvelle racine `RootCanvas` (fond plein écran `Img_Background`, Not Hit-Testable) contenant `ConsoleLayout`, marges 24/18 px. Enregistrement des deux nouveaux widgets par la même technique que `rescue_ui.py`.
+**Essais exécutés.** Captures de la fenêtre du jeu (`-game`, fenêtre réelle) à 1280×720 (briefing et en partie, appel radio) et 1920×1080 (briefing et en partie) : aucun chevauchement ni texte coupé, textes longs du briefing et des réponses radio à la ligne. `story_test.py` : `LK PASS`, sans erreur filtrée après le style. Sauvegarde avant modification : `%TEMP%\lockdown_ui\WBP_Main.before_lot3.uasset`.
+**Constats / à faire.**
+1. Avant « Commencer », les panneaux sont désactivés par la logique : boutons et textes très atténués (les captions des boutons désactivés sont presque illisibles). À améliorer au lot recette (contraste).
+2. Pas de focus clavier visible : le style de bouton n'a pas de brosse de focus ; `T_Focus_Ring` à brancher (lot 3 bis ou recette). Tab, Entrée et Échap non réessayés ici.
+3. Texte d'aide du champ terminal faible en contraste (style du hint non modifiable par le Python utilisé).
+4. Bandeau haut serré (« NUIT 1 Aube dans… ») : ordre et libellés conservés, le bandeau « menaces / ordres » de la spec 04 reste à ajouter.
+5. La corruption (lot 4) et les animations (lot 5) ne sont pas commencées.
+Scripts hors dépôt : `%TEMP%\lockdown_ui\style_main.py`, `style2.py`, `style3.py`, `register_fix.py`, `shot.ps1` (capture de fenêtre à une taille donnée, clics optionnels).
+
+## 2026-12-14 — Interface : corruption visuelle (lot 4)
+
+**Fait.** Importés (sans sRGB, compression Masks) `T_Wear_Imperfections` (displacement de SurfaceImperfections015, la carte de rugosité était plate) et `T_Wear_Fingerprints` sous `Content/LOCKDOWN/Textures/Wear`. `MPC_Corruption` (`Corruption`, `Level`, `ReduceEffects`) et `M_UI_Overlay` (domaine User Interface, Translucent) sous `Content/LOCKDOWN/UI/Materials` : usure fixe d'environ 10 % d'opacité maximale, lignes de balayage dès le niveau 2, parasites en escalier (décalage de texture toutes les 0,125 s, 0,06 × niveau), tous atténués par `ReduceEffects`. Deux instances `MI_UI_Overlay_Wear` et `MI_UI_Overlay_Fx` (paramètre `Layer`). Dans `WBP_Main` : `Img_OverlayWear` et `Img_OverlayFx` (plein écran, Not Hit-Testable, Z 10 et 11), variable `ReduceEffects`, fonction `ApplyCorruptionVisuals` (relit `Corruption` et `CorruptionLevel` dans le GS puis écrit les trois paramètres du MPC), événement `DisplayCorruption` lié à `OnCorruptionChanged` à Construct (appel initial après le Bind) et délié à Destruct. Aucun Event Tick.
+**Essais exécutés.** `corr_ui_test.py` (hors dépôt, spread = 1 en mémoire) : le MPC suit le GS aux niveaux 0, 1, 2, 3 (0,056 / 0,167 / 0,5 / 0,833). `story_test.py` : `LK PASS` après overlays et liaison. Captures : niveau 0 (usure seule, texte et boutons lisibles) et niveau 3 dans PIE (lignes de balayage et parasites, boutons lisibles et cliquables).
+**À faire.** Le bouton « réduire les effets » (la variable existe, aucun bouton ni commande) ; fausses alertes, figement et texte brouillé du niveau 3 (lot 5) ; contrôle des flashs (le parasite change 8 fois par seconde mais reste à ≤ 18 % d'opacité, à mesurer en recette) ; coût GPU non mesuré (la capture d'écran n'est pas un profil).
+**Note.** `L_Night1` n'a pas été enregistré (l'éditeur de test a été arrêté sans sauvegarde).
+
+## 2026-12-14 — Interface : animations, réduire les effets, contraste (lot 5)
+
+**Décision technique.** La création de `WidgetAnimation` par Python n'est pas possible en 5.8 : `add_possessable` renvoie un binding invalide pour un `WidgetAnimation`, et `MovieScene` et `AnimationBindings` sont protégés. Un contournement par `ctypes` (écrire les tableaux protégés) a planté dans `UMovieScene::AddPossessable`. Les animations sont donc réalisées par une fonction `FxStep` pilotée par un minuteur (Set Timer by Function Name, 0,04 s) **démarré à la demande par `StartFx` et arrêté dès qu'aucun effet n'est actif** (aucun Event Tick, rien ne tourne au repos). Écart par rapport à la spec 04 (qui prévoyait des animations UMG) ; à refaire à la main dans le Designer si le propriétaire le souhaite, les déclencheurs sont prêts.
+**Effets** (variables de `WBP_Main` `FxTime`, `OpenT`, `DoorT`, `BlinkT`, `ShakeT`, `PulseEnergy`, `FxRunning`) : ouverture des sept fenêtres en cascade (opacité, échelle avec dépassement, 0,6 s) au Construct ; pulsation de la jauge d'énergie en boucle quand `Energy < LowEnergyRatio × InitialEnergy` (valeur lue dans `GM_Lockdown`, 0,25) et arrêt au retour ; pulsation de `DoorB2B3` après `SetDoorLocked` ; clignotement trois fois de `MapPanel` quand la somme des infections augmente ; tremblement de `SurvivorsPanel` quand le nombre de groupes perdus augmente. Les trois derniers et la pulsation sont ignorés si `ReduceEffects`.
+**Réduire les effets.** Bouton `ReduceFxButton` (texte `ReduceFxLabel`, « Effets : complets » / « Effets : réduits ») dans `HeaderRow` ; il inverse `ReduceEffects`, relit le MPC (`ApplyCorruptionVisuals`) et arrête la pulsation. La commande terminal `effets` n'est pas faite (la fonction du terminal appartient à `GM_Lockdown`, autre session).
+**Contraste des boutons désactivés.** Teinte du style désactivé éclaircie (0,75 / 0,80 / 0,78) pour rester lisible après l'atténuation que Slate applique aux widgets désactivés.
+**Essais exécutés.** `fx_test.py` (hors dépôt) : l'ouverture se termine seule (OpenT 0, opacité 1, minuteur arrêté) ; pulsation à énergie basse (13 valeurs d'opacité distinctes entre 0,45 et 1) et arrêt à 100 avec opacité 1 et minuteur arrêté ; échelle de la porte de 1,0 à 1,25 puis retour ; `ReduceEffects` bloque pulsation et pulsation de porte, rebascule. `story_test.py` : `LK PASS` en P=0 (trois parcours) et P=1 (défaite), sans erreur filtrée.
+**Non fait / limites.** Focus clavier : `ButtonStyle` n'a pas de brosse de focus, `T_Focus_Ring` non branché (à traiter avec un widget de focus ou au Designer). Pas de capture de l'animation elle-même (seulement des valeurs). Les accents dans les scripts Python lus par Unreal doivent être écrits en `\u00e9` (lecture ANSI).
+
+## 2026-12-14 — Interface : sons (lot 6) et recette (lot 7)
+
+**Sons.** `SW_Radio_Static` (bruit synthétique 0,6 s, généré par script, importé sous `Content/LOCKDOWN/Audio/UI`). Dans `WBP_Main` : `PlayClick` (SW_UI_Click, hauteur aléatoire 0,9 à 1,1) lié à tous les boutons (`ClickSound`) et cases (`CheckSound`) par Bind à Construct et Unbind à Destruct, son Slate de pression retiré pour éviter le doublon ; ambiance en trois couches (`Amb1` SW_Amb_Factory, `Amb2` SW_Amb_BasementHum, `Amb3` SW_Amb_Joth_Depths) créées à Construct, volumes ajustés en fondu de 1,5 s par `UpdateAmbience` à chaque `OnCorruptionChanged`, arrêtées par `StopAmbience` ; SW_Alarm à l'infection et à l'énergie basse (hors condition `ReduceEffects`), SW_Siren à la perte d'un groupe, `PlayRadioNoise` (volume 0,15 + 0,35 × Corruption) à l'arrivée et à la réponse d'un appel. Gardes `IsValid` sur les composants (sous `-nosound` ils n'existent pas).
+**Essais.** `story_test` LK PASS, `fx_test` LK PASS, `corr_ui_test` LK PASS, sans erreur d'exécution ; aucune écoute humaine.
+**Recette.** Voir `docs/recette_ui.md` (écart FxStep, essais exécutés, reste à faire). `effets` à demander à l'autre session, focus clavier non résolu.
+**Note.** Pas de `SW_Amb_Joth_Control` ni de son de refus branchés.
+
+## 2026-12-14 — Interface : « réduire les effets » branché sur le GameState
+
+`ReduceFxButton` appelle désormais `GM_Lockdown.ToggleReduceEffects` ; `RefreshState` (sur `OnStateChanged`) recopie `GS_Lockdown.ReduceEffects` dans la variable locale, met à jour le libellé, relit le MPC et arrête la pulsation quand la valeur change. La commande terminal `effets` (autre session) agit donc aussi sur l'interface. `fx_test` : LK PASS ; `story_test` : LK PASS.
+
 ## Prochaines étapes
 - Décision du propriétaire sur la refonte du rythme (voir PASSATION.md, section « Blocage 4.1 »).
 - Ensuite : 4.2 lisibilité, préparation de la corruption (MPC_Corruption), juice, tests finaux et packaging.
