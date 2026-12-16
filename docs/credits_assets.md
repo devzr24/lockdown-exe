@@ -15,6 +15,7 @@ Tableau à tenir à jour avant tout ajout dans le projet. Un modèle CC BY impos
 | 3D Zombie Apocalypse Survivor Male Character | codersan | Sketchfab | CC BY (à confirmer) | https://sketchfab.com/3d-models/3d-zombie-apocalypse-survivor-male-character-f56ffc64d18c40cf95d17559542ca44c | Survivants (retargeté Manny/Quinn) | non téléchargé |
 | Modular SciFi MegaKit [Standard] (pièces importées : murs, sols, cadres et portes, lampes, props) | Quaternius | quaternius.com | CC0 1.0 (License_Standard.txt) | https://quaternius.com | Décor de la salle 3D (Content/LOCKDOWN/Environment/Megakit) | importé (FBX ; matériaux recréés à partir des textures du kit) |
 | Mannequin Manny (SKM_Manny_Simple, MM_Idle, MF_Unarmed_Walk_Fwd, MM_Death_Back_01) | Epic Games | Contenu du modèle UE 5.8 (Templates/TemplateResources) | Licence Epic (contenu Unreal Engine) | — | Survivants 3D (Content/Characters/Mannequins) | importé (copie locale, aucun téléchargement) |
+| Kenney Sci-fi Sounds, Interface Sounds, Impact Sounds (doorOpen_000, doorClose_000, error_004, impactMetal_heavy_001) | Kenney | kenney.nl | CC0 1.0 (License.txt des archives) | https://kenney.nl | Sons de portes et de levier (Content/LOCKDOWN/Audio/Doors) | importé (OGG, 4 sons utilisés) |
 
 ## Déjà dans le projet
 
