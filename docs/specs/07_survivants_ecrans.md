@@ -22,6 +22,7 @@ Ordre : `BeginPlay` → mémorise `Home`, teinte, idle, lie `GS.OnStateChanged` 
 
 ## WBP_Intro (écran de départ)
 Plein écran, ajouté par `PC_Lockdown.ShowScreens` (mode B seulement). Trois consignes : marcher, verrouiller une porte au levier (E / clic), guider par radio ou terminal. Boutons `StartGuided` (→ `GM.BeginShift(true)`) et `StartFree` (→ `BeginShift(false)`) ; puis `PC.EnterGameMode`.
+**Touche Entrée (jour 3).** `FocusStart` (fonction du widget) donne le focus clavier au bouton `StartGuided` ; `PC_Lockdown.ShowScreens` l'appelle après `EnterUiMode` (via un cast du widget créé). Entrée (ou Espace) active donc la partie guidée. Non vérifiable par script (pas de Slate rendu en `-nullrhi`) : à tester à la main.
 
 ## WBP_End (écran de fin)
 Plein écran, collapsé au départ, lié à `OnStateChanged`. Affiché quand `Finished` et non `FinalDecision` (le choix de fin reste sur l'écran mural). Évacués = tailles des groupes au statut 3 ; perdus = total − évacués ; victoire si évacués > 0 ; « aube atteinte » si `Remaining` ≤ 0,5. Bouton `ReplayButton` → `GM.Replay`.
