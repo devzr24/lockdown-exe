@@ -1,5 +1,7 @@
 # VR à la première personne : déplacement dans l'aile
 
+> **Note du 2026-12-15.** Aucun casque VR n'est disponible : cette spec s'applique à une 3D à la première personne sur écran plat (`BP_FPPawn`, clavier/souris ou manette). Lire « pawn VR » comme « pawn première personne », « mains » comme « rayon de visée et touche d'interaction », « téléportation » comme « marche ». Le confort VR (§9) et les essais en casque (§12) sont hors périmètre ; la VR reste une option non testée.
+
 Spec de la couche VR. Le thème et les règles restent ceux de la nuit actuelle : six zones, sept portes, énergie, infection, radio, deux groupes, corruption. Ce qui change : le joueur n'est plus devant un écran plein écran, il est **un technicien dans l'aile** et se déplace en VR (OpenXR, PC). Le mode écran plat actuel (`WBP_Main`) reste le mode de repli.
 
 Décisions du propriétaire : VR à la 1re personne ; le poste de contrôle devient un lieu du jeu (une salle, pas un menu).

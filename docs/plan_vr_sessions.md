@@ -4,6 +4,9 @@ Base : `docs/audit_vr_ui_assets.md`, `docs/specs/06_vr_deplacement.md`, `docs/jo
 Principe : une étape = une session neuve = un commit. Chaque session lit seulement les fichiers listés dans « Lire », met à jour `docs/journal.md` à la fin (5 lignes) et s'arrête. Le mode A (écran plat) doit rester jouable à chaque étape.
 Règle de propriété (deux sessions ne touchent jamais le même .uasset) : logique (GM, GS, DT_Balance, S_Balance, tests) d'un côté ; WBP, Content/UI, Content/LOCKDOWN, matériaux, sons de l'autre. Les étapes ci-dessous s'enchaînent, aucune en parallèle.
 
+## Décision du 2026-12-15 : 3D à la première personne, sans casque VR
+Aucun casque VR n'est disponible. Le mode B devient une salle 3D jouée à l'écran (clavier/souris ou manette) avec `BP_FPPawn` à la place de `BP_VRPawn` ; les widgets restent sur des `WidgetComponent` utilisables avec la souris (viser puis cliquer) ; les leviers se tirent à l'interaction. Tout « VR » ci-dessous se lit « 3D première personne » ; le Template VR n'est plus nécessaire ; confort VR, 90 fps en casque et recette en casque sont hors périmètre. S1 (OpenXR, rendu Forward) et S2 (logique GM/GS) restent valables. La valeur « VR » de `E_ControlMode` est à renommer `FirstPerson` en S4.
+
 ## Décisions à prendre avant (par toi, pas de session)
 1. Déplacement : téléportation (spec 06) ou poste fixe en cabine (audit). Recommandation : cabine assise + leviers à portée, téléportation seulement si le temps reste. À écrire dans la spec 06 avant S4.
 2. Casque disponible, date de remise, accord de l'enseignant pour la scène 3D.

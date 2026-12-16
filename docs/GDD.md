@@ -32,22 +32,14 @@ Une installation souterraine est infectée. Le joueur est technicien de nuit dan
 
 GameMode = règles. GameState = état, sans décision. PlayerController = entrées et interface. Chaque action passe par une fonction du GameMode, qu'elle vienne d'un clic, du terminal ou, en VR, d'un levier. Voir `docs/specs/00_architecture.md`.
 
-## 5. Périmètre VR
+## 5. Périmètre 3D (décision du 2026-12-15 : pas de casque VR disponible)
 
-- **Mode A, écran plat (repli)** : `WBP_Main`, jouable sans casque. Reste la version de référence et de démonstration de secours.
-- **Mode B, VR sur PC (OpenXR)** : première personne, le joueur est un technicien dans l'aile ; poste de contrôle en salle, leviers de porte, combiné radio à la ceinture. Pas de Quest autonome.
-- **Règle** : le pawn VR et les acteurs de la scène ne décident rien ; ils appellent le GameMode (par exemple `RequestDoorToggle`). Les règles de la nuit ne changent pas.
-- **La distance coûte du temps** : agir à la main loin du poste est lent, agir depuis le terminal est immédiat mais plus cher.
-- Choix du mode : `PC_Lockdown` crée `WBP_Main` si aucun casque n'est actif, sinon possède `BP_VRPawn`.
-- Détail : `docs/specs/06_vr_deplacement.md`, `docs/audit_vr_ui_assets.md`, `docs/plan_vr_sessions.md`.
-
-### Décisions ouvertes
-
-| Sujet | Options | État |
-|---|---|---|
-| Déplacement | Cabine assise (le joueur reste au poste, confort maximal) ou téléportation dans l'aile (`LocomotionMode`) | **À décider.** La spec 06 prend la téléportation par défaut en attendant. |
-| Casque | Disponibilité d'un casque le jour de la remise, sinon démonstration enregistrée | À confirmer avec l'enseignant. |
-| Git LFS | Pas nécessaire aujourd'hui (Content/LOCKDOWN : 30 Mo) ; à revoir si les assets 3D grossissent | Ouvert. |
+- **Mode A, écran plat (repli)** : `WBP_Main`, jouable à plat. Reste la version de référence.
+- **Mode B, 3D à la première personne sur PC (écran plat)** : le joueur est un technicien dans l'aile ; poste de contrôle en salle, leviers de porte visés à la souris, combiné radio. Clavier/souris ou manette. Pawn `BP_FPPawn`.
+- **VR (OpenXR)** : optionnelle, jamais testée (aucun casque VR). Le plugin reste activé ; aucune promesse de livraison en VR.
+- **Règle** : le pawn et les acteurs de la scène ne décident rien ; ils appellent le GameMode (par exemple `RequestDoorToggle`). Les règles de la nuit ne changent pas.
+- Choix du mode : `PC_Lockdown` crée `WBP_Main` (mode A) ou possède `BP_FPPawn` (mode B), selon `ControlMode`.
+- Détail : `docs/specs/06_vr_deplacement.md` (nom historique, lire « 3D première personne »), `docs/audit_vr_ui_assets.md`, `docs/plan_vr_sessions.md`.
 
 ## 6. Hors périmètre
 
