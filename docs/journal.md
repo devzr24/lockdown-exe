@@ -180,3 +180,4 @@ Le propriétaire trouvait l'écran mural trop dense. `WBP_Main3D` ne montre plus
 - Polices agrandies (énergie et heure 36, états de groupes 30, boutons de guidage 34, réponses 24).
 - Tests `click` et `click2` (clic réel sur l'écran mural) visaient des widgets masqués (boutons du briefing, case de porte B1–B2) : ils visent maintenant le bouton « Guider G1 vers B4 » (la réponse du jeu change) et la case « Verrouiller la sortie B3–B4 » (`ExitDoorLocked`).
 - Limite : les portes B1–B2 à B5–B6 et B2–B3 ne se verrouillent plus depuis l'écran mural, seulement par les leviers 3D et le terminal.
+- Indicateur de relève : le titre du panneau RADIO affiche « Relève dans X s » (calculé dans `RefreshState` avec `ExitOpenSeconds` et `NightStart` du GameMode, comme la porte de B4), puis « RADIO · RELÈVE ARRIVÉE » ; « RADIO » avant la nuit. Aucune nouvelle variable de jeu.
