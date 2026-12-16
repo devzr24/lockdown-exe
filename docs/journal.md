@@ -106,3 +106,10 @@ Scripts hors dépôt : `%TEMP%\lockdown_ui\style_main.py`, `style2.py`, `style3.
 **LFS.** Non nécessaire à ce stade (aucun fichier proche de 50 Mo) ; à revoir si des modèles 3D lourds arrivent.
 **À décider.** Déplacement (cabine assise ou téléportation), casque disponible, sort du `.uproject` et de `WBP_Main`.
 **AGENTS.md.** Plus de mention « aucune scène 3D jouable » ; règle VR présente.
+
+## 2026-12-15 — S1 : socle VR et rendu
+**Config.** Plugin `OpenXR` ajouté au `.uproject` (OpenXRInput est un module de ce plugin) ; `.uproject` laissé hors commit (GUID du moteur). `DefaultEngine.ini` : Forward Shading, MSAA (`r.AntiAliasingMethod=3`), stéréo instancié, Virtual Shadow Maps, Ray Tracing, GI et réflexions Lumen coupés, éclairage statique autorisé, flou de mouvement coupé. Sauvegardes : `%TEMP%\lockdown_s1`. Redémarrage de l'éditeur requis ; Substrate laissé tel quel.
+**Mode A.** `story_test.py` : LK PASS avant et après (`-nullrhi`, donc sans rendu). Captures de la fenêtre `-game` de WBP_Main (1280×720) avant/après : identiques à l'œil. Les erreurs « OpenXR-Loader » du journal viennent de l'absence de runtime OpenXR sur le PC.
+**Carte.** `Content/Maps/L_VR_Test` (sol, lumière directionnelle statique, PlayerStart, GameMode GM_Lockdown) ; L_Night1 et L_MainMenu intacts. Éclairage non construit (« lighting needs to be rebuilt »).
+**Levier.** Importé (Interchange) sous `Content/LOCKDOWN/VR/Meshes/cc0_-_lever` : 256 triangles (le plan en annonçait 196), 273 sommets, 1 LOD, 1 matériau (`Material_26`, instance) + 3 textures. Échelle en cm correcte (≈ 11,5 × 11,7 × 30 cm). Pivot NON à la base : l'origine est au milieu de l'objet (z de −12 à +18 cm), à recaler dans l'éditeur ou par un composant décalé en S4. Non vérifié visuellement dans la scène.
+**Mesure (sans casque).** `stat unit` sur L_VR_Test, fenêtre 1280×720 : Frame 1,44 ms, GPU 0,92 ms, 58 draws, 6 225 prims. Les 90 fps en casque ne sont pas vérifiés.
