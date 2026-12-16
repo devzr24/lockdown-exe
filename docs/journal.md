@@ -98,3 +98,11 @@ Scripts hors dépôt : `%TEMP%\lockdown_ui\style_main.py`, `style2.py`, `style3.
 ## Prochaines étapes
 - Décision du propriétaire sur la refonte du rythme (voir PASSATION.md, section « Blocage 4.1 »).
 - Ensuite : 4.2 lisibilité, préparation de la corruption (MPC_Corruption), juice, tests finaux et packaging.
+
+## 2026-12-15 — S0 : protection et cadrage VR
+
+**Commit.** Content/LOCKDOWN (30 Mo, plus gros fichier 10,7 Mo), docs d'assets, audit VR, plan, recette, specs 04 et 06, AGENTS.md et journal commités sur `dev` ; `.uproject` et `WBP_Main.uasset` volontairement laissés hors commit.
+**Docs.** `docs/GDD.md` recréé (périmètre VR, décision ouverte sur le déplacement) ; `docs/credits_assets.md` créé avec 9 lignes Sketchfab « non téléchargé ».
+**LFS.** Non nécessaire à ce stade (aucun fichier proche de 50 Mo) ; à revoir si des modèles 3D lourds arrivent.
+**À décider.** Déplacement (cabine assise ou téléportation), casque disponible, sort du `.uproject` et de `WBP_Main`.
+**AGENTS.md.** Plus de mention « aucune scène 3D jouable » ; règle VR présente.
