@@ -13,6 +13,7 @@ Tableau à tenir à jour avant tout ajout dans le projet. Un modèle CC BY impos
 | CRT Monitor | James.Harness | Sketchfab | gratuit, licence à lire | https://sketchfab.com/3d-models/crt-monitor-e2dd2887a8904e4fa3d5a32e2935adb9 | Moniteurs de caméra (x6) | non téléchargé |
 | Portable Radio – Walkie Talkie (Dual Band) | KrylatovKim | Sketchfab | non lue | https://sketchfab.com/3d-models/portable-radio-walkie-talkie-dual-band-0b44c0e7c01c4ba883d748640c022d8e | Combiné radio | non téléchargé |
 | 3D Zombie Apocalypse Survivor Male Character | codersan | Sketchfab | CC BY (à confirmer) | https://sketchfab.com/3d-models/3d-zombie-apocalypse-survivor-male-character-f56ffc64d18c40cf95d17559542ca44c | Survivants (retargeté Manny/Quinn) | non téléchargé |
+| Modular SciFi MegaKit [Standard] (pièces importées : murs, sols, cadres et portes, lampes, props) | Quaternius | quaternius.com | CC0 1.0 (License_Standard.txt) | https://quaternius.com | Décor de la salle 3D (Content/LOCKDOWN/Environment/Megakit) | importé (FBX ; matériaux recréés à partir des textures du kit) |
 
 ## Déjà dans le projet
 
