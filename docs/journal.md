@@ -172,3 +172,11 @@ Scripts hors dépôt : `%TEMP%\lockdown_ui\style_main.py`, `style2.py`, `style3.
 
 ## 2026-12-16 — Jour 2 (suite) : alarme trop longue
 **Cause.** `SW_Siren` dure 41 s : les 5 survivants morts la jouaient chacun à plein volume (plus celle de l'écran mural et celle de l'écran de fin), d'où une alarme assourdissante qui se superpose. **Correctif.** Mort d'un survivant et défaite : `SW_Alarm` (1,7 s) à volume réduit ; `WBP_Main3D.RefreshState` (perte d'un groupe) : `SW_Alarm` à 0,5 / hauteur 0,7 au lieu de `SW_Siren`. `WBP_Main` (mode A) inchangé. Tests `j2_test`, `j2_ui_test`, `s4`, `modeA`, story P=0/1 : PASS ; sons non écoutés.
+
+## 2026-12-16 — Jour 2 (écran simplifié)
+Le propriétaire trouvait l'écran mural trop dense. `WBP_Main3D` ne montre plus, une fois la nuit commencée, que l'essentiel (WBP_Main, mode A, inchangé).
+- **Visible** : bandeau d'état, énergie (valeur + jauge) et heure/aube en grand ; SURVIVANTS (G1, G2 : état, moral, zone) ; RADIO avec les gros boutons « Guider G1 vers B4 » et « Guider G2 vers B4 » (`TransmitMove`, `TransmitSecond`, liaisons intactes) et l'aide réduite à une ligne (« Terminal : Tab pour écrire, ex. ferme B2 B3 ») ; RADIO · APPELS (`Answer1-3`) ; terminal en pied. La sortie B3–B4 (`DoorB3B4`) reste dans SURVIVANTS ; `EndingPanel` (EvacEnd/NetworkEnd) apparaît toujours en fin de nuit.
+- **Masqué sans rien supprimer** : `MapPanel` (PORTES et cases `Lock*`, `DoorB2B3`) en Collapsed ; `EnergyHint` en Collapsed ; `Briefing` déplacé dans `RightColumn` (déjà Collapsed), car `RefreshStory` le remet en Visible avant la nuit, ce qui aurait annulé un simple Collapsed ; `InboxPanel` sorti de `MainColumns` (Collapsed) vers `Right3D` ; `RadioPanel` déplacé dans `Left3D` sous SURVIVANTS pour que le terminal ne sorte plus de l'écran quand un appel arrive. Aucun graphe modifié.
+- Polices agrandies (énergie et heure 36, états de groupes 30, boutons de guidage 34, réponses 24).
+- Tests `click` et `click2` (clic réel sur l'écran mural) visaient des widgets masqués (boutons du briefing, case de porte B1–B2) : ils visent maintenant le bouton « Guider G1 vers B4 » (la réponse du jeu change) et la case « Verrouiller la sortie B3–B4 » (`ExitDoorLocked`).
+- Limite : les portes B1–B2 à B5–B6 et B2–B3 ne se verrouillent plus depuis l'écran mural, seulement par les leviers 3D et le terminal.
