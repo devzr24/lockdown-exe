@@ -244,3 +244,11 @@ Sauvegardes : `%TEMP%\lockdown_s4\bk_C\` (GM_Lockdown, BP_DoorLever). Script `c_
 - **GM_Lockdown.OrderG1 / OrderG2** : sur refus du moral, l'énergie débitée avant la tentative est rendue (plafonnée à `InitialEnergy`) avant le message « Gx refuse ». Le contrôle d'énergie avant la tentative est conservé.
 - **Essais (`c_test.py`, PIE, propagation 0)** : verrou payé 100 → 90 ; trois appuis suivants sans effet (énergie 90, porte verrouillée) ; ordre G2 à 46 s : refus avec delta 0 observé dans 2 essais sur 3 (le troisième a accepté du premier coup), acceptation avec delta 3. Régression : `a_test`, `b_test early`, `modeA` PASS.
 - **À faire (C2)** : affichage « Verrouillée · N s » et « E : verrouiller · 10 u » sur la plaque du levier ; l'ancien test `s5_test` (re-bascule au second appui) n'est plus valable.
+
+## 2026-12-18 — Étape C2a : HUD d'objectif en mode B (dérogation .uasset)
+Sauvegardes : `%TEMP%\lockdown_s4\bk_C2\` (PC_Lockdown, GM_Lockdown). Scripts `hud1.py`, `hud2.py`, `hud3.py`, `obj2.py` (hors dépôt).
+- **Nouveau `WBP_Hud`** (viewport, ZOrder 3, sans interaction) : ligne d'objectif en haut au centre (`ObjectiveText` du GameState), « AUBE DANS N s » en haut à droite (caché avant la prise de poste), ligne « CHOIX FINAL · N s · sans choix : serveur sauvé » masquée hors choix. Mise à jour par les dispatchers `OnStateChanged` et `OnPhaseChanged` (liés à `Construct`, déliés à `Destruct`) ; aucun Event Tick.
+- **`PC_Lockdown.ShowScreens`** crée le HUD avant `EnterUiMode`.
+- **`GM_Lockdown.SetPhase`** : consignes avec la touche : phase 1 « Visez un levier · E pour verrouiller (10 u) », phase 2 « B4 ouverte · E sur un talkie pour guider G1 ou G2 », phase 3 « Aube · la nuit se termine ».
+- **Essai** (PIE avec rendu, lecture des textes) : avant prise de poste objectif vide et temps caché ; Contenir : texte de la phase 1 ; à 72 s : texte de la phase 2, « AUBE DANS 72 s » ; la ligne de choix reste masquée hors choix.
+- **Non vérifié** : le rendu visuel du HUD (la capture de l'éditeur n'inclut pas les widgets du viewport) ; la ligne de choix pendant un vrai choix ; la lisibilité à la résolution cible. À contrôler dans le jeu lancé.
