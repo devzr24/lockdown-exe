@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCKDOWN.EXE : téléchargements par étape</title>
+<meta name="claude:search" content="Liste de contrôle des assets gratuits à télécharger pour chaque étape du projet VR LOCKDOWN.EXE (Unreal Engine 5.8). On coche ce qui est téléchargé, on filtre par étape, par statut de licence. Interface sombre style terminal vert phosphore. Aussi appelé tracker d'assets ou checklist de téléchargements.">
+<style>
+:root{--bg:#0b100d;--card:#121a15;--line:#24352b;--tx:#cfe8d6;--dim:#7f9a88;--ph:#5cf28a;--amb:#f2b84b;--red:#f2675c;--cy:#5ccfe6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 ui-monospace,Consolas,monospace}
+header{padding:20px 24px 8px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;color:var(--ph);letter-spacing:.04em}
+.sub{color:var(--dim);font-size:13px;margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;align-items:center}
+button.f{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:6px 12px;border-radius:4px;font:inherit;cursor:pointer}
+button.f[aria-pressed=true]{border-color:var(--ph);color:var(--ph)}
+button.f:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.prog{margin-left:auto;color:var(--dim);font-size:13px}
+main{padding:16px 24px 48px;max-width:1000px;margin:0 auto}
+.warn{border:1px solid var(--amb);background:#1c1708;color:#f6dca0;padding:10px 14px;border-radius:4px;margin:8px 0 16px;font-size:13px}
+section.step{margin:20px 0}
+section.step h2{font-size:16px;margin:0 0 4px;color:var(--ph)}
+.when{color:var(--dim);font-size:13px;margin-bottom:8px}
+.none{color:var(--dim);font-size:13px;border:1px dashed var(--line);padding:8px 12px;border-radius:4px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:6px}
+.item.done{opacity:.55}
+.item input{margin-top:4px;width:18px;height:18px;accent-color:#5cf28a}
+.name a{color:var(--cy);text-decoration:none}
+.name a:hover{text-decoration:underline}
+.name .nolink{color:var(--tx)}
+.meta{color:var(--dim);font-size:13px}
+.tag{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid;white-space:nowrap}
+.t-free{color:var(--ph);border-color:var(--ph)}
+.t-built{color:var(--cy);border-color:var(--cy)}
+.t-check{color:var(--amb);border-color:var(--amb)}
+.t-attr{color:#e9a6ff;border-color:#e9a6ff}
+@media(max-width:560px){.item{grid-template-columns:auto 1fr}.item .tag{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header>
+<h1>LOCKDOWN.EXE // TÉLÉCHARGEMENTS PAR ÉTAPE</h1>
+<div class="sub">Liste du 15 décembre 2026, tirée de recherches web. Aucun prix ni licence n'est garanti : relire la fiche le jour du téléchargement et noter la ligne dans <code>docs/credits_assets.md</code>.</div>
+</header>
+<div class="bar" id="bar" role="toolbar" aria-label="Filtres"></div>
+<main id="main"></main>
+<script>
+const TAGS={free:["Gratuit CC0","t-free"],built:["Fourni avec Unreal","t-built"],check:["À vérifier","t-check"],attr:["Gratuit, crédit requis","t-attr"]};
+const STEPS=[
+{id:"S1",t:"Socle VR et rendu",w:"Prochaine étape.",items:[
+ {n:"VR Template (Blueprint)",s:"Créer un projet d'essai depuis l'éditeur ; copier mains, saisie, téléportation.",k:"built"},
+ {n:"Plugins OpenXR et OpenXRInput",s:"À activer dans le projet, rien à télécharger.",k:"built"},
+ {n:"Levier « CC0 - Lever » (plaggy, 660 triangles)",u:"https://sketchfab.com/3d-models/cc0-lever-1d4a93a0427a43ffabb5cc47c8a819be",s:"Licence réelle : CC BY (vérifiée sur la fiche), malgré le titre. Crédit à plaggy obligatoire. Prendre le GLB 1k (931 Ko). Test d'import.",k:"attr"}]},
+{id:"S2",t:"Logique VR (GM, GS)",w:"Aucun téléchargement.",items:[]},
+{id:"S3",t:"Éclatement de WBP_Main",w:"Aucun téléchargement obligatoire.",items:[
+ {n:"Kenney UI Pack Sci-Fi",u:"https://www.kenney.nl/assets/ui-pack-sci-fi",s:"130 fichiers, licence CC0 d'après le site. Optionnel (cadres, boutons).",k:"free"}]},
+{id:"S4",t:"Pawn et salle blanche",w:"Aucun téléchargement (cubes et Template VR).",items:[]},
+{id:"S5",t:"Contrôles physiques",w:"Leviers, disjoncteur, combiné, sons.",items:[
+ {n:"Simple Industrial ON/OFF Switch",u:"https://sketchfab.com/3d-models/simple-industrial-onoff-switch-7dac7f04ca474bf681b56fada14f5025",s:"~196 triangles. Licence à lire sur la fiche.",k:"check"},
+ {n:"Modular Industrial Electrical Switchboard",u:"https://sketchfab.com/3d-models/modular-industrial-electrical-switchboard-31b3fa1beafd42a6ba73a83631bc38de",s:"Disjoncteur. Licence à lire.",k:"check"},
+ {n:"Portable Radio Dual Band",u:"https://sketchfab.com/3d-models/portable-radio-walkie-talkie-dual-band-0b44c0e7c01c4ba883d748640c022d8e",s:"Combiné radio, ~4,4 k triangles. Licence à lire.",k:"check"},
+ {n:"Sci-Fi Walkie-Talkie (CraigG124)",u:"https://sketchfab.com/3d-models/sci-fi-walkie-talkie-6e0290ce079f433ba29357ec3e1698bd",s:"Alternative pour le combiné. CC BY : citer l'auteur.",k:"attr"},
+ {n:"Statique radio (OpenGameArt)",u:"https://opengameart.org/content/frequency-static-sound-effects",s:"CC0 d'après la recherche.",k:"free"},
+ {n:"Alarmes et sirènes (OpenGameArt)",u:"https://opengameart.org/node/41407",s:"CC0 d'après la recherche.",k:"free"},
+ {n:"Sonniss GDC 2026 (bundle audio)",u:"https://rekkerd.org/sonniss-releases-gdc-2026-game-audio-bundle/",s:"Très volumineux (dizaines de Go) : ne prendre que quelques fichiers. Licence Sonniss propre, à lire.",k:"check"}]},
+{id:"S6",t:"Environnement",w:"Attendre que V1 à V2 tournent avec des cubes et que le casque soit confirmé.",items:[
+ {n:"Quaternius Modular Sci-Fi MEGAKIT",u:"https://quaternius.com/packs/modularscifimegakit.html",s:"CC0. La page dit qu'une partie seulement est gratuite : confirmer la version téléchargée.",k:"free"},
+ {n:"Low poly Sci-Fi control room",u:"https://sketchfab.com/3d-models/low-poly-sci-fi-control-room-free-download-69a97b5821424674a5c559efdca0dcc6",s:"~1,8 k triangles. CC BY.",k:"attr"},
+ {n:"Sci-fi Bunker",u:"https://sketchfab.com/3d-models/sci-fi-bunker-2567a460d6cc475fa679e877c78f05d3",s:"Couloirs modulaires, ~17,6 k. CC BY.",k:"attr"},
+ {n:"Old Computer",u:"https://sketchfab.com/3d-models/old-computer-a5a0d932d4ce4203a09ff8f72003a508",s:"Terminal principal, ~24 k. CC BY.",k:"attr"},
+ {n:"CRT Monitor",u:"https://sketchfab.com/3d-models/crt-monitor-e2dd2887a8904e4fa3d5a32e2935adb9",s:"Moniteurs de caméras, ~1,1 k. Licence à lire.",k:"check"},
+ {n:"FREE 90s Stylized Office pack (Fab)",u:"https://www.fab.com/listings/4883976c-e69a-44fe-bd51-df6d59395121?lang=en",s:"Moniteurs, claviers, bureau. Confirmé gratuit lors de la recherche.",k:"free"},
+ {n:"Display Terminal (Fab)",u:"https://www.fab.com/listings/e714dc28-e41a-4303-a647-a20e9970bb68",s:"Formats glb/gltf : import glTF.",k:"free"},
+ {n:"Industry Props Pack 6 (Fab)",u:"https://www.fab.com/listings/b5603e44-e1b0-4346-9c3d-04887aa9f87d?lang=en",s:"Décor de couloir.",k:"free"},
+ {n:"SciFi Control Room (Fab, 2 fiches)",u:"https://www.fab.com/listings/b69973d6-698a-4905-9e24-f53b67cd1c6e?lang=en",s:"Prix non vu. Seconde fiche : 8beecd0c-0327-4a99-8cb5-7952633a99a3.",k:"check"}]},
+{id:"S7",t:"Corruption et ambiance 3D",w:"Surtout fabriqué dans le projet.",items:[
+ {n:"Niagara et matériaux du moteur",s:"Étincelles, poussière, hologramme à faire soi-même.",k:"built"},
+ {n:"Holofy (GitHub)",u:"https://github.com/fallensignalstudios/Holofy",s:"Matériaux hologramme et CRT annoncés pour UE 5.8. Lire la licence du dépôt avant tout usage.",k:"check"}]},
+{id:"S8",t:"Menu, réglages, fin",w:"Icônes.",items:[
+ {n:"Kenney Game Icons",u:"https://www.kenney.nl/assets/game-icons",s:"105 icônes CC0 d'après le site (noir et blanc, 1x et 2x).",k:"free"}]},
+{id:"S9",t:"Survivants",w:"Silhouettes recommandées ; modèles seulement si choisi.",items:[
+ {n:"Manny et Quinn",s:"Mannequins d'Unreal, en matériau uni.",k:"built"},
+ {n:"Free Animation Pack (Gamma Studio, Fab)",u:"https://www.fab.com/listings/8de31c5d-93bc-4bd4-9606-ca789ce91b99?lang=en",s:"24 animations pour Manny/Quinn.",k:"free"},
+ {n:"Survival Character FREE (Fab)",u:"https://www.fab.com/listings/11d20d01-b764-4936-8163-cb20d05c369e",s:"Textures 8K : réduire à 1K ou 2K.",k:"free"}]},
+{id:"S10",t:"Contenu",w:"Aucun téléchargement (CSV).",items:[]},
+{id:"S11",t:"Recette et build",w:"Aucun téléchargement.",items:[]}
+];
+const store={get(){try{return JSON.parse(localStorage.getItem("lk_dl")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("lk_dl",JSON.stringify(v))}catch(e){}}};
+let done=store.get(),filter="all";
+const bar=document.getElementById("bar"),main=document.getElementById("main");
+function bars(){
+ const opts=[["all","Tout"],["todo","À faire"],["S1","S1 maintenant"],["dl","Seulement avec téléchargement"]];
+ bar.innerHTML="";
+ opts.forEach(([k,l])=>{const b=document.createElement("button");b.className="f";b.textContent=l;b.setAttribute("aria-pressed",filter===k);b.onclick=()=>{filter=k;render()};bar.appendChild(b)});
+ const all=STEPS.flatMap(s=>s.items),n=all.filter(i=>done[i.n]).length;
+ const p=document.createElement("div");p.className="prog";p.textContent=n+" / "+all.length+" téléchargés";bar.appendChild(p);
+}
+function render(){
+ bars();main.innerHTML="";
+ const w=document.createElement("div");w.className="warn";
+ w.innerHTML="Les sites miroirs qui proposent des packs Fab « gratuits » (asset-leaks, vfxmed, assetfreaks, etc.) sont des copies non autorisées : ne les utilise pas. Télécharge uniquement depuis Fab, Sketchfab, Quaternius, Kenney, OpenGameArt ou le dépôt officiel.";
+ main.appendChild(w);
+ STEPS.forEach(s=>{
+  let items=s.items;
+  if(filter==="todo")items=items.filter(i=>!done[i.n]);
+  if(filter==="S1"&&s.id!=="S1")return;
+  if(filter==="dl"&&!s.items.length)return;
+  if(filter==="todo"&&s.items.length&&!items.length)return;
+  const sec=document.createElement("section");sec.className="step";
+  sec.innerHTML='<h2>'+s.id+' · '+s.t+'</h2><div class="when">'+s.w+'</div>';
+  if(!s.items.length){const d=document.createElement("div");d.className="none";d.textContent="Rien à télécharger pour cette étape.";sec.appendChild(d)}
+  items.forEach(i=>{
+   const r=document.createElement("div");r.className="item"+(done[i.n]?" done":"");
+   const id="c_"+btoa(unescape(encodeURIComponent(i.n))).replace(/[^a-z0-9]/gi,"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.id=id;cb.checked=!!done[i.n];
+   cb.onchange=()=>{done[i.n]=cb.checked;store.set(done);render()};
+   const c=document.createElement("div");
+   const nm=document.createElement("div");nm.className="name";
+   const lab=document.createElement("label");lab.htmlFor=id;
+   if(i.u){const a=document.createElement("a");a.href=i.u;a.target="_blank";a.rel="noopener";a.textContent=i.n;nm.appendChild(a)}
+   else{const sp=document.createElement("span");sp.className="nolink";sp.textContent=i.n;nm.appendChild(sp)}
+   const me=document.createElement("div");me.className="meta";me.textContent=i.s;
+   c.appendChild(nm);c.appendChild(me);
+   const tg=document.createElement("span");tg.className="tag "+TAGS[i.k][1];tg.textContent=TAGS[i.k][0];
+   r.appendChild(cb);r.appendChild(c);r.appendChild(tg);sec.appendChild(r);
+  });
+  main.appendChild(sec);
+ });
+}
+render();
+</script>
+</body>
+</html>

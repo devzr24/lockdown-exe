@@ -20,7 +20,27 @@ Tableau à tenir à jour avant tout ajout dans le projet. Un modèle CC BY impos
 | CRT Monitor | James.Harness | Sketchfab | CC BY 4.0 (métadonnées du .glb) | https://sketchfab.com/3d-models/crt-monitor-e2dd2887a8904e4fa3d5a32e2935adb9 | Moniteur du bureau de contrôle (Props/Crt) | importé (GLB) ; crédit à afficher : « CRT Monitor » par James.Harness, CC BY 4.0 |
 | Modular Industrial Electrical Switchboard | readmftah517 | Sketchfab | CC BY 4.0 (métadonnées du .glb) | https://sketchfab.com/3d-models/modular-industrial-electrical-switchboard-31b3fa1beafd42a6ba73a83631bc38de | Disjoncteur `BP_Breaker` (Props/Switchboard) | importé (GLB) ; crédit à afficher : « Modular Industrial Electrical Switchboard » par readmftah517, CC BY 4.0 |
 | Sci-Fi Walkie-Talkie | CraigG124 | Sketchfab (fichier `sci-fi_walkie-talkie.glb`) | CC BY 4.0 (métadonnées du .glb) | — | Combinés radio `BP_RadioHandset` (Props/Walkie) | importé (GLB, 2 214 triangles à l'import) ; crédit à afficher : « Sci-Fi Walkie-Talkie » par CraigG124, CC BY 4.0 |
+| CC0 - Lever (titre trompeur) | plaggy | Sketchfab | CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/) | https://sketchfab.com/3d-models/cc0-lever-1d4a93a0427a43ffabb5cc47c8a819be | Test d import (S1), puis levier de porte | telecharge (GLB 1k), credit : "CC0 - Lever" (https://skfb.ly/orKWS) by plaggy is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). |
 
 ## Déjà dans le projet
 
 Les sons et textures de `Content/LOCKDOWN/` ont leur provenance dans `docs/assets_gratuits.md` et `docs/journal.md` ; à reporter ici avec licence lorsqu'elle est confirmée. La police Share Tech Mono est sous SIL OFL (à confirmer).
+
+## Vérifié dans les fichiers téléchargés (2026-12-15, dossier `lockdownAssetsRefonte`)
+
+Données lues dans les métadonnées des .glb (auteur, licence, triangles). Un écart avec le tableau ci-dessus est signalé.
+
+| Fichier | Auteur (métadonnées) | Licence (métadonnées) | Triangles | Remarque |
+|---|---|---|---|---|
+| cc0_-_lever.glb | plaggy | CC BY 4.0 | 660 | Importé en S1 (256 triangles après import) |
+| crt_monitor.glb | James.Harness | CC BY 4.0 | 1 106 | |
+| low_poly_-_sci-fi_control_room_free_download.glb | TRUTH_319 | CC BY 4.0 | 1 808 | Tableau ci-dessus : « IQINISO », à corriger |
+| modular_industrial_electrical_switchboard.glb | readmftah517 | CC BY 4.0 | 5 936 | |
+| old_computer.glb | Norah | CC BY 4.0 | 24 179 | Lourd pour un seul objet |
+| portable_radio__walkie_talkie_dual_band.glb | oblivionhero | CC BY 4.0 | 4 841 | Tableau ci-dessus : « KrylatovKim », à corriger |
+| sci-fi_bunker.glb | gregwagner | CC BY 4.0 | 17 556 | |
+| sci-fi_walkie-talkie.glb | CraigG124 | CC BY 4.0 | 28 670 | Trop lourd pour un combiné ; préférer la radio ci-dessus |
+| simple_industrial_onoff_switch.glb | trashbinkr | **Sketchfab Standard** | 196 | Licence restrictive : ne pas l'utiliser, le levier CC BY suffit |
+| 90s_stylized_office.glb, display_terminal.glb | non lisible | non lisible | 3 234 / 26 621 | Licence Fab à lire sur la fiche (Standard License) |
+| Modular SciFi MegaKit[Standard].zip | Quaternius | version gratuite « Standard » (une partie des modèles), FBX | — | Lire `License_Standard.txt` |
+| kenney_ui-pack-space-expansion.zip | Kenney | CC0 (License.txt du zip) | — | Crédit facultatif |
