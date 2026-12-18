@@ -1,0 +1,13 @@
+import os,sys
+sys.path.insert(0,os.environ['LOCK_AUTHOR'])
+exec(open(os.environ['TEMP']+'/lockdown_s4/build_bp.py').read().split('# ---------- BP_ZoneVolume\n')[0])
+zv=u.load_asset('/Game/Blueprints/BP_ZoneVolume');fp=u.load_asset('/Game/Blueprints/BP_FPPawn')
+print('LK zv/fp vars',[str(x) for x in B.list_member_variable_names(zv,False)],A.does_asset_exist('/Game/Blueprints/BP_FPPawn'))
+ws=u.load_asset('/Game/Blueprints/BP_WallScreen');h=handle_of(ws,u.WidgetComponent);print('LK h',h)
+wco=u.SubobjectDataBlueprintFunctionLibrary.get_object(ss.k2_find_subobject_data_from_handle(h))
+print('LK props',[p for p in dir(wco) if 'space' in p or 'draw' in p or 'geometry' in p])
+wco.set_editor_property('widget_class',u.load_class(None,'/Game/UI/WBP_Main.WBP_Main_C'))
+wco.set_editor_property('draw_size',u.IntPoint(1920,1080));wco.set_editor_property('space',u.WidgetSpace.WORLD)
+wco.set_editor_property('relative_scale3d',u.Vector(1,0.3125,0.3125))
+save(ws);print('LK done')
+u.SystemLibrary.quit_editor()

@@ -1,0 +1,71 @@
+import unreal as u,time,traceback,os,csv,io
+SCN=os.environ.get('SCN','passive');P='0'
+dt=u.load_asset('/Game/Data/DT_Balance');s_=u.load_asset('/Game/Data/S_Balance')
+rows=list(csv.reader(io.StringIO(dt.export_to_csv_string())));rows[1][rows[0].index('SpreadProbability')]=P
+o=io.StringIO();csv.writer(o,lineterminator='\n').writerows(rows);tmp=os.path.join(os.environ['TEMP'],'bal_b.csv');open(tmp,'w',encoding='utf-8').write(o.getvalue())
+assert dt.fill_from_csv_file(tmp,s_)  # en memoire seulement
+level=u.get_editor_subsystem(u.LevelEditorSubsystem);ed=u.get_editor_subsystem(u.UnrealEditorSubsystem)
+assert level.load_level('/Game/Maps/L_Night1_3D')
+start=time.monotonic();st={'phase':0,'tick':0,'next':0,'tries':0}
+def end():
+    level.editor_request_end_play();u.unregister_slate_post_tick_callback(handle);u.EditorPythonScripting.set_keep_python_script_alive(False);u.SystemLibrary.quit_editor()
+def check():
+    if time.monotonic()-start>150:raise RuntimeError('timeout %s'%st)
+    world=ed.get_game_world()
+    if not world:return
+    gm=u.GameplayStatics.get_game_mode(world);gs=u.GameplayStatics.get_game_state(world)
+    if not gm or not gs or not gs.get_editor_property('Ready'):return
+    st['tick']+=1
+    if st['tick']<10:return
+    p=gs.get_editor_property;now=u.GameplayStatics.get_time_seconds(world)
+    def rf(c):gm.call_method('RequestFinalChoice',(c,))
+    def snap():return dict(fin=p('Finished'),dec=p('FinalDecision'),open=p('ChoiceOpen'),rem=p('ChoiceRemaining'),ph=int(p('Phase')),fc=int(p('FinalChoice')),relay=p('RelayCount'),en=p('Energy'),epi=str(p('Epilogue'))[:40])
+    if st['phase']==0:
+        gm.call_method('BeginShift',());u.GameplayStatics.set_global_time_dilation(world,18);st['t0']=gm.get_editor_property('NightStart');st['phase']=1;print('LK SCN',SCN);return
+    el=now-st['t0']
+    if SCN=='relay' and st['phase']==1:
+        for i in range(8):
+            e0=p('Energy');r0=p('RelayCount');gm.call_method('RelaySignal',())
+            assert p('RelayCount')==r0+1 and abs(e0-p('Energy')-12.0)<1e-6,(i,e0,p('Energy'),p('RelayCount'))
+        print('LK 8 relays',p('RelayCount'),p('Energy'));assert p('Energy')==4.0
+        gm.call_method('RelaySignal',())
+        print('LK relay refused @4',p('RelayCount'),p('Energy'),str(p('CallResult')))
+        assert p('RelayCount')==8 and p('Energy')==4.0
+        print('LK PASS relay');end();return
+    if SCN.startswith('choice') and st['phase']==1 and el>2:
+        for i in range(3):gm.call_method('RelaySignal',())
+        assert p('RelayCount')==3,p('RelayCount');st['phase']=2;print('LK 3 relays',p('Energy'));return
+    if SCN=='early' and st['phase']==1 and el>=46 and not p('Finished') and now>=st['next'] and st['tries']<14:
+        gm.call_method('RequestMove',('G1','B4'));gm.call_method('RequestMove',('G2','B4'));st['next']=now+3;st['tries']+=1
+    if not p('Finished'):return
+    s=snap()
+    if SCN=='passive' or SCN=='early':
+        print('LK end el=%.1f'%el,s)
+        assert s['ph']==4 and s['fc']==1 and not s['dec'] and not s['open'] and 'VACUATION' in s['epi'],s
+        if SCN=='early':assert el<115,el
+        else:assert 118<=el<=123,el
+        print('LK PASS',SCN);end();return
+    # choice scenarios : aube a 120 s, choix ouvert
+    if st['phase']==2:
+        print('LK dawn',s);assert s['dec'] and s['open'] and s['ph']==3 and s['rem']==30 and s['fc']==0,s
+        st['phase']=3;st['dawn']=now;rf(0);s=snap();assert s['open'] and s['dec'] and s['fc']==0,('choix 0 rejete',s);return
+    if st['phase']==3:
+        if SCN=='choice_sac':
+            if now-st['dawn']<5:return
+            s=snap();print('LK before sacrifice',s);assert s['open'] and 20<=s['rem']<=26,s
+            rf(2);s=snap();print('LK after sacrifice',s)
+            assert not s['open'] and not s['dec'] and s['fc']==2 and s['ph']==4 and 'SEAU' in s['epi'],s
+            rf(1);s2=snap();assert s2['fc']==2 and 'SEAU' in s2['epi'],('second choix rejete',s2)
+            print('LK PASS choice_sac');end();return
+        if SCN=='choice_timeout':
+            if s['open']:return
+            print('LK timeout',now-st['dawn'],s);assert 29<=now-st['dawn']<=33 and s['fc']==1 and s['ph']==4 and not s['dec'] and 'SERVEUR SAUV' in s['epi'],s
+            rf(2);assert snap()['fc']==1,'choix apres expiration rejete'
+            print('LK PASS choice_timeout');end();return
+def tick(dt):
+    try:check()
+    except Exception:
+        print('LK FAIL '+traceback.format_exc().replace('\n',' | '));end()
+u.EditorPythonScripting.set_keep_python_script_alive(True)
+handle=u.register_slate_post_tick_callback(tick)
+level.editor_request_begin_play()

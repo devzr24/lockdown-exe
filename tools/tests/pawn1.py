@@ -1,0 +1,36 @@
+import os,sys
+sys.path.insert(0,os.environ['LOCK_AUTHOR'])
+from wing_rules import *
+Bt=B.get_basic_type_by_name
+fp=u.load_asset('/Game/Blueprints/BP_FPPawn');lv=u.load_asset('/Game/Blueprints/BP_DoorLever')
+names=map(str,B.list_member_variable_names(fp,False))
+if 'LeverReach' not in names:assert graph(fp).add_member_variable('LeverReach',Bt('real'),'250')
+if 'LeverHandled' not in names:assert graph(fp).add_member_variable('LeverHandled',Bt('bool'),'false')
+save(fp)
+def pressnode(g):
+    c=call(g,'/Script/UMG.WidgetInteractionComponent:PressPointerKey')
+    wire(getv(g,'ScreenPointer'),'ScreenPointer',c,'self');wire(getv(g,'PointerKey'),'PointerKey',c,'Key');return c
+g=graph(fp,'PointerPress');clean(g);e=entry(g)
+cam=getv(g,'Camera')
+st=call(g,'/Script/Engine.SceneComponent:K2_GetComponentLocation');wire(cam,'Camera',st,'self')
+fw=call(g,'/Script/Engine.SceneComponent:GetForwardVector');wire(getv(g,'Camera'),'Camera',fw,'self')
+dv=calc(g,'Multiply_VectorFloat',A=src(fw,'ReturnValue'),B=gval(g,'LeverReach'))
+en=calc(g,'Add_VectorVector',A=src(st,'ReturnValue'),B=dv)
+tr=call(g,'/Script/Engine.KismetSystemLibrary:LineTraceSingle');put(tr,'Start',src(st,'ReturnValue'));put(tr,'End',en);val(tr,'TraceChannel','TraceTypeQuery1');print('LK trace pins',pins(tr))
+seq(e,tr)
+hb=branch(g,src(tr,'ReturnValue'));seq(tr,hb)
+bh=call(g,'/Script/Engine.GameplayStatics:BreakHitResult');put(bh,'Hit',src(tr,'OutHit'));print('LK break pins',pins(bh))
+cast=paste(g,'DynamicCast','TargetType="/Script/Engine.BlueprintGeneratedClass\'%s\'"'%lv.generated_class().get_path_name())
+wire(bh,'HitActor',cast,'Object');seq(hb,cast)
+asl=[p for p in cast.list_output_pins() if str(p.get_pin_name()).startswith('As')][0]
+it=call(g,yfunc(lv,'Interact'));link(asl,inp(it,'self'))
+seq(cast,it);seq(it,gset(g,'LeverHandled','true'))
+pr=pressnode(g);seq(hb,pr,'else');link(out(cast,'CastFailed'),inp(pr,'execute'))
+layout(g,e)
+g=graph(fp,'PointerRelease');clean(g);e=entry(g)
+b2=branch(g,gval(g,'LeverHandled'));seq(e,b2)
+seq(b2,gset(g,'LeverHandled','false'))
+c=call(g,'/Script/UMG.WidgetInteractionComponent:ReleasePointerKey');wire(getv(g,'ScreenPointer'),'ScreenPointer',c,'self');wire(getv(g,'PointerKey'),'PointerKey',c,'Key');seq(b2,c,'else')
+layout(g,e)
+save(fp);print('LK pawn done')
+u.SystemLibrary.quit_editor()

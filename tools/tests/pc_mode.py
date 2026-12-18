@@ -1,0 +1,25 @@
+import os,sys
+sys.path.insert(0,os.environ['LOCK_AUTHOR'])
+from rules import *
+fp=u.load_asset('/Game/Blueprints/BP_FPPawn')
+g=graph(pc)
+start=g.find_event_node('ReceiveBeginPlay')
+cw=[n for n in g.list_all_nodes() if n.get_class().get_name()=='K2Node_CreateWidget'][0]
+cw.find_execute_pin().break_pin_links()
+name=call(g,'/Script/Engine.GameplayStatics:GetCurrentLevelName');val(name,'bRemovePrefixString','true')
+eq=call(g,'/Script/Engine.KismetStringLibrary:EqualEqual_StriStri');wire(name,'ReturnValue',eq,'A');val(eq,'B','L_Night1_3D')
+br=branch(g,src(eq,'ReturnValue'));seq(start,name);seq(name,br)
+seq(br,cw,'else')
+# mode B : mode 3D, le PC possede BP_FPPawn (aucun WBP_Main plein ecran)
+gsref=getter(g,gs);setm=setv(g,'ControlMode',gs);wire(gsref,'ReturnValue',setm,'self');val(setm,'ControlMode','1')
+cur=call(g,'/Script/Engine.Controller:GetControlledPawn');put(cur,'self',src(paste(g,'Self',''),'self'))
+dest=call(g,'/Script/Engine.Actor:K2_DestroyActor');wire(cur,'ReturnValue',dest,'self')
+pawn=getter(g,fp)
+poss=call(g,'/Script/Engine.Controller:Possess');put(poss,'self',src(paste(g,'Self',''),'self'));wire(pawn,'ReturnValue',poss,'InPawn')
+mode=call(g,'/Script/UMG.WidgetBlueprintLibrary:SetInputMode_GameOnly');put(mode,'PlayerController',src(paste(g,'Self',''),'self'))
+cursor=setv(g,'bShowMouseCursor');val(cursor,'bShowMouseCursor','false')
+go(g,br,[gsref,setm,dest,pawn,poss,mode,cursor])
+# deplace le mode B sous la branche existante
+for n,(x,y) in [(br,(300,0)),(gsref,(600,-500)),(setm,(900,-500)),(dest,(1200,-500)),(pawn,(1500,-500)),(poss,(1800,-500)),(mode,(2100,-500)),(cursor,(2400,-500)),(name,(0,200)),(eq,(150,200))]:loc(n,x,y)
+save(pc);print('LK pc saved')
+u.SystemLibrary.quit_editor()

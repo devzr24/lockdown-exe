@@ -1,0 +1,20 @@
+import os,sys
+sys.path.insert(0,os.environ['LOCK_AUTHOR'])
+from ui import *
+g=graph(w,'RefreshState')
+root=entry(g)
+last=next(n for n in g.list_all_nodes() if n.get_class().get_name()=='K2Node_VariableSet' and n.get_node_title()=='Set Refreshing' and inp(n,'Refreshing').get_pin_value()=='false')
+n=getv(g,'DoorEnergyCost',gm);put(n,'self',gval(g,'Rules'))
+hint=ui(g,'TextBlock','SetText',widgetmember(g,'EnergyHint'),InText=textint(g,calc(g,'Round',A=src(n,'DoorEnergyCost')),'Verrouiller B2–B3 coûte ',' unités'))
+seq(last,hint)
+layout(g,root)
+g=graph(w)
+req=next(n for n in g.list_all_nodes() if n.get_node_title().replace(' ','').lower()=='setdoorlocked')
+event=next(n for n in g.list_all_nodes() if n.get_class().get_name()=='K2Node_ComponentBoundEvent')
+bad=branch(g,calc(g,'BooleanAND',A=src(event,'bIsChecked'),B=calc(g,'Not_PreBool',A=sv(g,'DoorLocked'))))
+seq(req,bad);denied=ui(g,'TextBlock','SetText',widgetmember(g,'EnergyHint'),InText='Énergie insuffisante');seq(bad,denied)
+loc(bad,1420,1120);loc(denied,1820,1120)
+u.find_object(w,'WidgetTree.EnergyHint').set_editor_property('text','Verrouillage B2–B3')
+save(w)
+print('LK feedback ready')
+

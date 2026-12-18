@@ -1,0 +1,37 @@
+import os,sys
+sys.path.insert(0,os.environ['LOCK_AUTHOR'])
+from ui import *
+import lib
+w=u.load_asset('/Game/UI/WBP_Hud')
+add(w,'State',B.get_object_reference_type(gs.generated_class()))
+if not B.find_graph(w,'Refresh'):func(w,'Refresh')
+assert B.compile_blueprint(w)
+g=graph(w,'Refresh');clean(g);start=entry(g)
+
+def toText(v):
+    t=call(g,'/Script/Engine.KismetTextLibrary:Conv_StringToText');put(t,'InString',v);return src(t,'ReturnValue')
+objective=ui(g,'TextBlock','SetText',widgetmember(g,'ObjectiveText'),InText=sv(g,'ObjectiveText'))
+timer_=ui(g,'TextBlock','SetText',widgetmember(g,'TimeText'),InText=textint(g,calc(g,'Round',A=sv(g,'Remaining')),'AUBE DANS ',' s'))
+choice=ui(g,'TextBlock','SetText',widgetmember(g,'ChoiceText'),InText=textint(g,sv(g,'ChoiceRemaining'),'CHOIX FINAL · ',' s · sans choix : serveur sauvé'))
+vis=calc(g,'Conv_IntToByte',InInt=calc(g,'SelectInt',A='3',B='1',bPickA=sv(g,'ChoiceOpen')))
+setvis=ui(g,'Widget','SetVisibility',widgetmember(g,'ChoiceText'),InVisibility=vis)
+tvis=calc(g,'Conv_IntToByte',InInt=calc(g,'SelectInt',A='3',B='1',bPickA=sv(g,'ShiftStarted')))
+settv=ui(g,'Widget','SetVisibility',widgetmember(g,'TimeText'),InVisibility=tvis)
+go(g,start,[objective,timer_,choice,setvis,settv]);layout(g,start)
+g=graph(w)
+construct=B.add_event_override(w,'Construct',(0,0))
+getgs=getter(g,gs)
+cb=g.add_custom_event_node('OnGameChanged')
+props=lambda n:'DelegateReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass\'/Game/Blueprints/GS_Lockdown.GS_Lockdown_C\'",MemberName="%s")'%n
+b1=paste(g,'AddDelegate',props('OnStateChanged'));put(b1,'self',state(g));wire(cb,'OutputDelegate',b1,'Delegate')
+b2=paste(g,'AddDelegate',props('OnPhaseChanged'));put(b2,'self',state(g));wire(cb,'OutputDelegate',b2,'Delegate')
+go(g,construct,[getgs,gset(g,'State',src(getgs,'ReturnValue')),b1,b2,call(g,yfunc(w,'Refresh'))])
+seq(cb,call(g,yfunc(w,'Refresh')))
+des=B.add_event_override(w,'Destruct',(0,0))
+u1=paste(g,'RemoveDelegate',props('OnStateChanged'));put(u1,'self',state(g));wire(cb,'OutputDelegate',u1,'Delegate')
+u2=paste(g,'RemoveDelegate',props('OnPhaseChanged'));put(u2,'self',state(g));wire(cb,'OutputDelegate',u2,'Delegate')
+go(g,des,[u1,u2])
+layout(g,construct)
+assert B.compile_blueprint(w);save(w)
+print('LK hud2 done')
+u.SystemLibrary.quit_editor()
