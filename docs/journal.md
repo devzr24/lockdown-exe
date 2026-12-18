@@ -269,3 +269,10 @@ Sauvegardes : `%TEMP%\lockdown_s4\bk_C2\BP_DoorLever_pre_label.uasset`, `L_Night
 - **L_Night1_3D** : `DoorName` des sept leviers normalisé en « Bx - By » (ASCII). Le symbole « ↔ » et le tiret long « – » s'affichent comme un carré dans la police des plaques (vu sur capture) ; le storyboard utilise « ↔ » mais la plaque ne peut pas.
 - **Essais** (PIE, `lever_test.py`) : avant : texte avec « E : verrouiller · 10 u » ; après verrou : « VERROUILLÉE · 20 s » puis 19 s ; à l'expiration le texte revient à « E : verrouiller · 10 u ». Capture rendue de la plaque (docs/captures/ui_lever.png) lisible à 1,6 m. Régressions : `c_test`, `b_test early`, `modeA` PASS.
 - **Non vérifié** : lisibilité à 4 m (la plaque est petite), compte à rebours à la seconde près (rafraîchi toutes les 2 s).
+
+## 2026-12-18 — Étape C4b : sous-titres radio et chance d'obéir (dérogation .uasset)
+Sauvegardes : `%TEMP%\lockdown_s4\bk_C3\` (WBP_Hud, BP_RadioHandset). Scripts `hud4.py`, `radio1.py` (hors dépôt).
+- **WBP_Hud** : ligne `SubtitleText` en bas au centre = `GS.RadioMessage` (acceptation, refus avec « Réessayez au prochain pas », énergie insuffisante, B4 fermée). Commité.
+- **BP_RadioHandset.Refresh** : l'étiquette passe à « E : GUIDER VERS B4 · CHANCE N % » (N = moral du groupe du talkie). **Non commité** : le fichier porte déjà des modifications du propriétaire (étiquette « B4 FERMÉE · relève dans N s », DEL, son) ; à commiter avec elles.
+- **Essais** (PIE, `radio_test.py`) : à 46 s G1 « CHANCE 100 % », G2 « CHANCE 65 % » ; acceptation : sous-titre « Reçu, on se dirige vers B4 » ; refus (vu 1 fois sur 4 essais) : sous-titre « G2 refuse. Réessayez au prochain pas. ».
+- **Non vérifié** : que la chance affichée égale la probabilité réelle d'obéir (le calcul de `OrderG1/G2` n'a pas été relu ; le texte du jeu dit que le moral indique la chance) ; rendu du sous-titre à l'écran ; allumage simultané des deux DEL (la couleur de DEL est dans le fichier non commité).
