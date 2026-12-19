@@ -368,3 +368,15 @@ Sauvegarde : `%TEMP%\lockdown_s4\bk_N\GM_Lockdown_pre_early.uasset`. Scripts `n_
 - Passif : 0,5 survivant sur 5 (5 défaites sur 6). Ordres dès 46 s sans verrou : 4,2. B2-B3 + B1-B5 : 5,0. Avec réponses aux appels : 5,0. `bon_joueur` (deux verrous jusqu'à 50 s, 3 relais, ordres dès 46 s) : 5 survivants sur 5 en 6 parties sur 6, énergie restante 26 à 34 u.
 - Avec 3 signaux, le choix de l'aube s'ouvre à 48-50 s (fin anticipée conforme) ; sans eux, les parties réussies vont à 120 s.
 - **Limite.** Le script s'arrête dès `Finished`, qui est vrai pendant le choix ouvert : les fins Serveur sauvé et B6 sacrifié ne sont pas mesurées ici (testées par `b_test`). Échantillon de 6 : ± 1 survivant. Aucune partie jouée à la main avec ce changement.
+
+## 2026-12-18 (nuit, fin) — Point 2 : simulation de l'énergie de départ (aucune valeur modifiée)
+`tools/tests/n_sim.py` (variable `START`, politique `moyen`), 10 parties par cas, verrou 25 s, fin anticipée conditionnée. Le « bon joueur » ferme B2-B3 et B1-B5 jusqu'à 50 s et répond à tous les appels ; le « moyen » ferme les mêmes portes une fois (jusqu'à 26 s).
+| `StartEnergy` | Énergie restante (plan complet) | Signaux | Survivants (moy. sur 5) |
+|---|---|---|---|
+| 100 | 26-34 u | 3 | 5,0 (bon et moyen) |
+| 75 | 1-9 u | 3 | 5,0 |
+| 70 | 4 u | 3 | 5,0 |
+| 65 | 3 u | **2** | 5,0 (le 3e relais est refusé : pas de choix de l'aube) |
+| 60 | 1 u | 2 | 2 à 5 (≈ moitié des parties à 2) |
+Le plan complet coûte environ 66-74 u. Sous 70 u, le joueur doit renoncer à un signal ; sous 65 u, il perd un groupe. Le levier qui fait gagner reste la connaissance des portes (B2-B3 seul : 2,8 à 3,4 survivants), pas l'énergie.
+- **Limites.** Le script suit un plan parfait : un humain perd de l'énergie en ordres refusés et en erreurs de verrou. Les valeurs entre 65 et 75 u sont à départager par test humain. Décision non prise : `DT_Balance.StartEnergy` reste à 100.

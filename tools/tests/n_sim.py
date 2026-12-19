@@ -5,7 +5,7 @@ N=int(os.environ.get('N','4'));DIL=float(os.environ.get('DIL','12'));TAG=os.envi
 out=open(os.path.join(os.environ['TEMP'],'lockdown_s4','n_sim%s.txt'%TAG),'w',encoding='utf-8')
 def W(s):
     out.write(s+'\n');out.flush()
-ov={k:os.environ.get(k2) for k,k2 in (('DoorHoldSeconds','HOLD'),('SpreadProbability','SPREAD'),('ExitOpenSeconds','EXIT'),('DoorEnergyCost','DOORCOST'),('G2StartMorale','G2M'),('RelayCost','RELAYCOST'))}
+ov={k:os.environ.get(k2) for k,k2 in (('DoorHoldSeconds','HOLD'),('SpreadProbability','SPREAD'),('ExitOpenSeconds','EXIT'),('DoorEnergyCost','DOORCOST'),('G2StartMorale','G2M'),('RelayCost','RELAYCOST'),('StartEnergy','START'))}
 if any(ov.values()):
     dt=u.load_asset('/Game/Data/DT_Balance');s_=u.load_asset('/Game/Data/S_Balance')
     rows=list(csv.reader(io.StringIO(dt.export_to_csv_string())))
@@ -46,6 +46,7 @@ POLS={
  'v_b23_x2_appels':dict(locks=['b2 b3'],lock_until=25,order_from=46,answer=2),
  'bon_joueur':dict(locks=['b2 b3','b1 b5'],lock_until=50,order_from=46,answer=2,final=1),
  'bon_joueur_sacrifie':dict(locks=['b2 b3','b1 b5'],lock_until=50,order_from=46,answer=2,final=2),
+ 'moyen':dict(locks=['b2 b3','b1 b5'],lock_until=26,order_from=46,answer=2,final=1),
  'trois_signaux_serveur':dict(locks=['b2 b3','b1 b5'],lock_until=70,order_from=46,answer=2,final=1),
 }
 names=[n for n in os.environ.get('POL',','.join(POLS)).split(',')]
