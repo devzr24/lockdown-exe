@@ -403,3 +403,9 @@ Sauvegardes : `bk_N\GM_Lockdown_pre_bilan.uasset`, `bk_N\WBP_End_pre_bilan.uasse
 - **Tests PIE** (`b_test` lit le widget) : `passive` (B06) → « ÉVACUATION MANQUÉE · À B4 : 0 · Dans l'aile : 5 · Perdus : 0 » ; `early_g1` (B02) → « ÉVACUATION · 2 · 3 · 0 » ; `early` (B03) → « 5 · 0 · 0 » ; `d_endtest` (B04, perte totale) PASS ; autres scénarios et régressions PASS. **Non testés** : B01 (G1 mort, G2 vivant) et B05 (trajet en cours à l'aube).
 - **Exe** reconstruit ; partie guidée sans action : capture `docs/captures/bilan_evacuation_manquee.jpg`.
 - **À noter.** Dans cette partie sans aucune action, les 5 personnes sont restées vivantes (départ guidé : B2-B3 verrouillée, propagation 0,08). Un joueur inactif n'est donc pas puni, il est seulement « manqué ». Une partie, non une mesure ; à vérifier en simulation (la politique `passif` de `n_sim.py` n'utilise pas le départ guidé). Restent aussi incohérents sous le titre « MANQUÉE » : la ligne « Aube · 5 survivants sur 5 » et le préfixe « ÉVACUATION · » de l'épilogue.
+
+## 2026-12-19 — Joueur inactif : 30 parties simulées (départ guidé, propagation 0,08)
+`n_sim.py` (`BeginShift(True)`, donc B2-B3 verrouillée au départ), politique `passif`, 30 parties. Sortie : `docs/captures/sim_passif_30_depart_guide.txt`.
+- Survivants à l'aube : 0 dans 17 parties (57 %), 2 dans 7, 3 dans 3, **5 dans 3 (10 %)** ; moyenne 1,3. Première mort : médiane ≈ 60 s (38 s à 120 s) ; aucune mort dans 3 parties sur 30.
+- **Conclusion.** La partie de l'exe où les 5 sont restés vivants sans action était un cas sur dix, pas la règle. Un joueur inactif perd tout dans plus d'une partie sur deux. Aucun réglage modifié.
+- **Limite.** Les survivants comptés ici sont les « non morts » à l'aube ; ils restent dans l'aile (À B4 : 0), donc le bilan affiche « ÉVACUATION MANQUÉE ». 30 parties : ± 9 points sur les pourcentages.
