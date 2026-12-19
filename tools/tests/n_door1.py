@@ -13,7 +13,7 @@ def plate(label,loc,yaw,text,col,size=30):
 def lamp(label,loc,yaw,col,inten=900):
     a=eas.spawn_actor_from_class(u.PointLight,u.Vector(*loc));a.set_actor_label(label)
     c=a.get_components_by_class(u.PointLightComponent)[0]
-    c.set_editor_property('intensity',inten);c.set_editor_property('light_color',u.Color(*col));c.set_editor_property('attenuation_radius',420)
+    c.set_mobility(u.ComponentMobility.MOVABLE);c.set_editor_property('intensity',inten);c.set_editor_property('light_color',u.Color(*col));c.set_editor_property('attenuation_radius',420)
     m=eas.spawn_actor_from_class(u.StaticMeshActor,u.Vector(loc[0],loc[1],loc[2]),u.Rotator(roll=0,pitch=0,yaw=yaw));m.set_actor_label(label+'_Mesh')
     mc=m.get_components_by_class(u.StaticMeshComponent)[0];mc.set_static_mesh(mesh);mc.set_collision_enabled(u.CollisionEnabled.NO_COLLISION)
 # B1-B2 : vue depuis B1 (joueur a l'ouest, regarde vers +X) ; face de la plaque vers -X
