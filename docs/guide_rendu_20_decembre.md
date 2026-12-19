@@ -6,7 +6,7 @@
 
 Ouvrir `LockdownExe/LockdownExe.uproject`. Le niveau de travail est `/Game/Maps/L_Night1_3D`. Le mode A se vérifie dans `/Game/Maps/L_Night1`. Le [storyboard](../lockdown_storyboard.html) guide le cadrage et la lumière. La [spec 09](specs/09_parcours.md) fixe les règles et ses dix tests servent de recette. À trois relais avec au moins un survivant, **l’absence de choix pendant 30 s donne « Serveur sauvé »**. Le dernier panneau du storyboard indique encore « Évacuation » dans ce cas. Afficher « Sauvegarde automatique des preuves dans N s » au moment du choix.
 
-Le CSV contient déjà 120 s de nuit, 30 s de choix, B4 à 45 s et un verrou de 20 s. Vérifier séparément la structure et la table compilée dans Unreal. Les widgets Intro, Main3D et End, la carte 3D, les Blueprints du levier, du talkie, de l’écran et du disjoncteur existent sur disque. Leur comportement reste à valider dans le jeu. L’inspection a également retrouvé les modèles de levier, talkie, tableau électrique et CRT dans le projet.
+Le CSV contient déjà 120 s de nuit, 30 s de choix, B4 à 45 s et un verrou de 25 s (20 s avant l'audit du 18/12). Le disjoncteur a été retiré du niveau le 18/12. Vérifier séparément la structure et la table compilée dans Unreal. Les widgets Intro, Main3D et End, la carte 3D, les Blueprints du levier, du talkie, de l’écran et du disjoncteur existent sur disque. Leur comportement reste à valider dans le jeu. L’inspection a également retrouvé les modèles de levier, talkie, tableau électrique et CRT dans le projet.
 
 ## Jeudi 17 · Fondations · environ 3 h 50 + essai
 

@@ -8,7 +8,7 @@ Une installation souterraine est infectée. Le joueur est technicien de nuit dan
 
 ## 2. Boucle de jeu
 
-1. Prise de poste : consignes et premier courriel, puis lancement de la nuit (180 s, `NightLengthSeconds`).
+1. Prise de poste : consignes et premier courriel, puis lancement de la nuit (120 s, `NightLengthSeconds`).
 2. Toutes les 2 s (`SimInterval`), l'infection se propage de zone en zone (`SpreadProbability`).
 3. Le joueur verrouille ou ouvre des portes, allume des caméras, donne des ordres radio. Tout coûte de l'énergie (`StartEnergy` = 100).
 4. Les groupes obéissent selon leur moral ; une zone au niveau 3 est mortelle.
