@@ -1,0 +1,124 @@
+=== RUN 0 passif
+passif {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 56}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [3, 3, 0, 3, 3, 1]}
+=== RUN 1 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 52, 'inf': [0, 1, 0, 0, 0, 0]}
+=== RUN 2 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 2, 3, 2, 1]}
+=== RUN 3 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 56, 'minE': 56, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [1, 2, 0, 0, 1, 0]}
+=== RUN 4 passif
+passif {'surv': 0, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G1': 82, 'G2': 106}, 'out': 'Défaite · Aucun survivant', 't': 106, 'inf': [1, 2, 3, 2, 3, 1]}
+=== RUN 5 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 26, 'minE': 26, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [2, 3, 0, 0, 0, 0]}
+=== RUN 6 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 3, 1, 1]}
+=== RUN 7 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 56, 'minE': 56, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [1, 1, 0, 0, 0, 0]}
+=== RUN 8 passif
+passif {'surv': 3, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G1': 88}, 'out': 'Aube · 3 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 1, 2, 2]}
+=== RUN 9 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+=== RUN 10 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [1, 3, 1, 0, 1, 1]}
+=== RUN 11 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 64, 'minE': 62, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 52, 'inf': [2, 3, 2, 0, 0, 0]}
+=== RUN 12 passif
+passif {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 112}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [2, 2, 2, 3, 3, 3]}
+=== RUN 13 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [1, 3, 0, 0, 0, 0]}
+=== RUN 14 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 0, 3, 1]}
+=== RUN 15 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 56, 'minE': 56, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [3, 2, 0, 0, 0, 0]}
+=== RUN 16 passif
+passif {'surv': 3, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G1': 108}, 'out': 'Aube · 3 survivants sur 5', 't': 120, 'inf': [1, 3, 3, 1, 0, 0]}
+=== RUN 17 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [1, 2, 0, 0, 0, 0]}
+=== RUN 18 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 0, 3, 3, 2]}
+=== RUN 19 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 64, 'minE': 59, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+=== RUN 20 passif
+passif {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 114}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [3, 3, 1, 3, 3, 2]}
+=== RUN 21 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 26, 'minE': 26, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [2, 3, 0, 0, 0, 0]}
+=== RUN 22 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 2, 0, 1]}
+=== RUN 23 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 64, 'minE': 59, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+=== RUN 24 passif
+passif {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 50}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [3, 3, 2, 3, 3, 1]}
+=== RUN 25 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+=== RUN 26 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 1, 3, 3, 3, 3]}
+=== RUN 27 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 64, 'minE': 62, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 52, 'inf': [1, 2, 2, 1, 1, 1]}
+=== RUN 28 passif
+passif {'surv': 5, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 2, 1, 0, 2]}
+=== RUN 29 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 26, 'minE': 26, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [0, 1, 0, 0, 0, 0]}
+=== RUN 30 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [1, 1, 3, 3, 3, 3]}
+=== RUN 31 v_b23_x2_appels
+v_b23_x2_appels {'surv': 3, 'evac': 3, 'E': 67, 'minE': 62, 'relay': 3, 'died': {'G1': 52}, 'out': 'Aube · 3 survivants sur 5', 't': 52, 'inf': [1, 3, 3, 0, 1, 0]}
+=== RUN 32 passif
+passif {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 66}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [3, 3, 2, 2, 3, 3]}
+=== RUN 33 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 26, 'minE': 26, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [1, 1, 0, 0, 0, 0]}
+=== RUN 34 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 1, 3, 1]}
+=== RUN 35 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 64, 'minE': 62, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 52, 'inf': [0, 1, 1, 0, 0, 0]}
+=== RUN 36 passif
+passif {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 78}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [2, 3, 2, 0, 3, 3]}
+=== RUN 37 moyen
+moyen {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+=== RUN 38 ordres
+ordres {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 3, 1, 1]}
+=== RUN 39 v_b23_x2_appels
+v_b23_x2_appels {'surv': 5, 'evac': 5, 'E': 56, 'minE': 56, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [0, 1, 0, 0, 0, 0]}
+RESULT passif n=10 surv_moy=2.3 evac_moy=0.0
+   {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 56}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [3, 3, 0, 3, 3, 1]}
+   {'surv': 0, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G1': 82, 'G2': 106}, 'out': 'Défaite · Aucun survivant', 't': 106, 'inf': [1, 2, 3, 2, 3, 1]}
+   {'surv': 3, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G1': 88}, 'out': 'Aube · 3 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 1, 2, 2]}
+   {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 112}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [2, 2, 2, 3, 3, 3]}
+   {'surv': 3, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G1': 108}, 'out': 'Aube · 3 survivants sur 5', 't': 120, 'inf': [1, 3, 3, 1, 0, 0]}
+   {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 114}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [3, 3, 1, 3, 3, 2]}
+   {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 50}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [3, 3, 2, 3, 3, 1]}
+   {'surv': 5, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 2, 1, 0, 2]}
+   {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 66}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [3, 3, 2, 2, 3, 3]}
+   {'surv': 2, 'evac': 0, 'E': 90, 'minE': 90, 'relay': 0, 'died': {'G2': 78}, 'out': 'Aube · 2 survivants sur 5', 't': 120, 'inf': [2, 3, 2, 0, 3, 3]}
+RESULT moyen n=10 surv_moy=5.0 evac_moy=5.0
+   {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 52, 'inf': [0, 1, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 26, 'minE': 26, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [2, 3, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [1, 3, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [1, 2, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 26, 'minE': 26, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [2, 3, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 26, 'minE': 26, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [0, 1, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 26, 'minE': 26, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [1, 1, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 34, 'minE': 29, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+RESULT ordres n=10 surv_moy=5.0 evac_moy=5.0
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 2, 3, 2, 1]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 3, 1, 1]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [1, 3, 1, 0, 1, 1]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 0, 3, 1]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 0, 3, 3, 2]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 2, 0, 1]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 1, 3, 3, 3, 3]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [1, 1, 3, 3, 3, 3]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 1, 3, 1]}
+   {'surv': 5, 'evac': 5, 'E': 84, 'minE': 84, 'relay': 0, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 120, 'inf': [3, 3, 3, 3, 1, 1]}
+RESULT v_b23_x2_appels n=10 surv_moy=4.8 evac_moy=4.8
+   {'surv': 5, 'evac': 5, 'E': 56, 'minE': 56, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [1, 2, 0, 0, 1, 0]}
+   {'surv': 5, 'evac': 5, 'E': 56, 'minE': 56, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [1, 1, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 64, 'minE': 62, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 52, 'inf': [2, 3, 2, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 56, 'minE': 56, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [3, 2, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 64, 'minE': 59, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 64, 'minE': 59, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 50, 'inf': [0, 1, 0, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 64, 'minE': 62, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 52, 'inf': [1, 2, 2, 1, 1, 1]}
+   {'surv': 3, 'evac': 3, 'E': 67, 'minE': 62, 'relay': 3, 'died': {'G1': 52}, 'out': 'Aube · 3 survivants sur 5', 't': 52, 'inf': [1, 3, 3, 0, 1, 0]}
+   {'surv': 5, 'evac': 5, 'E': 64, 'minE': 62, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 52, 'inf': [0, 1, 1, 0, 0, 0]}
+   {'surv': 5, 'evac': 5, 'E': 56, 'minE': 56, 'relay': 3, 'died': {}, 'out': 'Aube · 5 survivants sur 5', 't': 48, 'inf': [0, 1, 0, 0, 0, 0]}

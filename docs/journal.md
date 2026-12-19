@@ -388,3 +388,10 @@ Sauvegarde : `bk_N\GM_Lockdown_pre_energy_end.uasset`. Script `tools/tests/n_ear
 - **Exe** reconstruit (22:40) ; lancé, menu affiché : `docs/captures/nuit_build_fin_anticipee_menu.jpg`. Aucune nuit jouée à la main dans cette version.
 - **Limite connue.** Un choix « Réserve » d'un appel tardif peut rendre de l'énergie ; avec moins de 12 u et les groupes évacués, la nuit se termine avant. Non mesuré.
 - **Point 4 (message permanent d'énergie épuisée) : non fait.** Chaque action refusée affiche déjà « Énergie insuffisante… » (levier, radio, sortie) ; un message permanent écrirait dans `RadioMessage` et risquerait d'écraser un appel. Avec le point 3, le temps mort disparaît. À rouvrir si un testeur ne comprend pas pourquoi rien ne se passe.
+
+## 2026-12-19 — Essai en débutant : plaque B6 renommée, propagation 0,10 → 0,08
+Rapport : `docs/essai_debutant.md` (captures `essai_01…11`). Sauvegardes : `bk_N\BP_ChoiceSwitch_pre_label.uasset`, `bk_N\DT_Balance_pre_spread.uasset`. Scripts `n_label.py`, `n_spread.py` (`save_loaded_asset(b,False)` : sans le `False`, rien n'est écrit).
+- **Plaque.** « DISJONCTEUR B6 · commande de l'aube » (étiquette du commutateur de choix, pas un reste de l'acteur retiré) devient « SACRIFICE B6 · commande de l'aube ». Vu dans l'exe : essai_11.
+- **Propagation.** Dans l'exe, un joueur qui ne réagit pas a perdu G2 à 28 s puis G1 à 40 s. Simulation (10 parties, politique passive, 1ʳᵉ mort) : 0,10 → médiane 57 s, survivants 0,2 ; **0,08 → médiane 69 s, 0,8** ; 0,06 → médiane ≈ 95 s, 2,3. « Ordres seuls » : 3,7 / **4,7** / 5,0. Plan « moyen » : 5,0 aux trois valeurs. Choix 0,08 : un peu plus de temps au début sans supprimer le besoin de verrouiller (à 0,06 les ordres seuls suffisent).
+- **Tests PIE** : modeA, radio_test, d_keytest, silence_test, d_endtest, lever_test, choice_test, d_test ; b_test passive, early, early_low, early3, choice_sac, choice_timeout, relay : PASS. Exe reconstruit.
+- **Non vérifié** : aucun joueur humain ; 10 parties par cas (± 1 survivant) ; le décalage du premier appel (0 s) n'est pas modifié.
