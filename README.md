@@ -26,7 +26,7 @@ Le jeu se joue à la première personne, sur écran plat, au clavier et à la so
 ## Déroulement d'une partie
 
 1. **Consignes.** Lire l'écran d'introduction, puis appuyer sur Entrée. Le temps démarre à la prise de poste.
-2. **Contenir (0 à 45 s).** Visez un levier et appuyez sur E : la porte reste verrouillée 20 secondes et coûte 10 unités d'énergie. Un levier déjà verrouillé n'a plus d'effet. La plaque indique la porte et le temps restant.
+2. **Contenir (0 à 45 s).** Visez un levier et appuyez sur E : la porte reste verrouillée 25 secondes et coûte 10 unités d'énergie. Un levier déjà verrouillé n'a plus d'effet. La plaque indique la porte et le temps restant.
 3. **Évacuer (dès 45 s).** La sortie B4 s'ouvre. Visez un talkie (G1 ou G2) et appuyez sur E pour guider le groupe vers B4. La plaque indique la chance d'obéir, qui dépend du moral du groupe. Un refus ne coûte rien : réessayez au prochain pas. Quand un appel radio arrive, répondez avec 1, 2 ou 3 ; relayer un signal coûte 12 unités.
 4. **Aube (120 s, ou plus tôt si les deux groupes sont évacués ou perdus).** Avec au moins trois signaux relayés, un choix de 30 secondes s'ouvre :
    - **Serveur** : conserve les preuves et isole l'aile (choix par défaut sans action).

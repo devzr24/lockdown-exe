@@ -1,2 +1,2 @@
 Name,SimInterval,SpreadProbability,DoorHoldSeconds,DoorEnergyCost,CameraEnergyCost,RadioEnergyCost,NightLengthSeconds,StartEnergy,G1StartMorale,G2StartMorale,ThreatMoraleLoss,BlockedMoraleLoss,RetryMoraleGain,RadioMoraleGain,BackupEnergy,RelayCost,RequiredSignals,ExitOpenSeconds,CorruptionStep1,CorruptionStep2,CorruptionStep3,LowEnergyRatio,RemoteDoorCostFactor,LeverReachSeconds,ConsoleRange,CarryRadioIdle,DawnChoiceSeconds
-Night1,2,0.1,20,10,1,3,120,100,100,65,10,15,20,25,8,12,3,45,0.15,0.4,0.7,0.25,1.5,0.6,1.5,true,30
+Night1,2,0.1,25,10,1,3,120,100,100,65,10,15,20,25,8,12,3,45,0.15,0.4,0.7,0.25,1.5,0.6,1.5,true,30

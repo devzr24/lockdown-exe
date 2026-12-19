@@ -9,7 +9,7 @@ Paquet à tester : `Desktop\Lockdown-Build-D\Windows\LockdownExe.exe`. Lancer l'
 | A1 | Lancer l'exe | Menu principal : JOUER, EFFETS RÉDUITS, QUITTER ; curseur visible | |
 | A2 | Cliquer JOUER | Écran de consignes, puis Entrée démarre la nuit ; le chrono « AUBE DANS N s » apparaît | |
 | A3 | Marcher (ZQSD), regarder (souris) | Déplacement fluide, pas de blocage dans les murs | |
-| A4 | Viser un levier, E | Plaque : « VERROUILLÉE · 20 s » ; énergie −10 ; sons de levier | |
+| A4 | Viser un levier, E | Plaque : « VERROUILLÉE · 25 s » ; énergie −10 ; sons de levier | |
 | A5 | Rappuyer sur le même levier | Son de refus, aucun coût | |
 | A6 | Attendre 45 s | Objectif « B4 ouverte… », porte B4 qui s'ouvre, son | |
 | A7 | Viser un talkie, E | Plaque « CHANCE N % » ; ordre accepté ou « refuse, réessayez » | |

@@ -23,7 +23,7 @@ def check():
     if st['phase']==0:
         print('LK pre',p('Phase'),repr(str(p('ObjectiveText'))),g('NightLengthSeconds'),g('DawnChoiceSeconds'),g('ExitOpenSeconds'),g('DoorHoldSeconds'),g('RelayCost'),p('RequiredSignals'))
         assert int(p('Phase'))==0 and str(p('ObjectiveText'))=='' and not p('ShiftStarted')
-        assert g('NightLengthSeconds')==120 and g('DawnChoiceSeconds')==30 and g('ExitOpenSeconds')==45 and g('DoorHoldSeconds')==20 and g('RelayCost')==12 and p('RequiredSignals')==3
+        assert g('NightLengthSeconds')==120 and g('DawnChoiceSeconds')==30 and g('ExitOpenSeconds')==45 and g('DoorHoldSeconds')==25 and g('RelayCost')==12 and p('RequiredSignals')==3
         gm.call_method('BeginShift',())
         assert p('ShiftStarted') and int(p('Phase'))==1 and str(p('ObjectiveText'))=='Fermez les portes',(int(p('Phase')),str(p('ObjectiveText')))
         u.GameplayStatics.set_global_time_dilation(world,18);st['t0']=g('NightStart');st['phase']=1;print('LK started t0',st['t0']);return

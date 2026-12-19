@@ -56,7 +56,7 @@ Toutes mènent à `WBP_End` (survivants, signaux, durée, crédits CC BY, bouton
 | DawnChoiceSeconds | DT_Balance | Int | 30 |
 | NightLengthSeconds | DT_Balance | Int | 120 (était 180) |
 
-Valeurs déjà présentes et conservées : `ExitOpenSeconds` 45, `DoorHoldSeconds` 20, `RelayCost` 12, `RequiredSignals` 3.
+Valeurs déjà présentes et conservées : `ExitOpenSeconds` 45, `DoorHoldSeconds` 25 (20 avant l'audit du 18/12), `RelayCost` 12, `RequiredSignals` 3.
 
 ## 6. Fonctions du GameMode (GM_Lockdown)
 

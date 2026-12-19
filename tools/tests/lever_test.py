@@ -27,7 +27,7 @@ def run(world,gm,gs):
     print('LK avant',txt(lv))
     assert 'E' in txt(lv) and '10' in txt(lv),txt(lv)
     pawn.call_method('PointerPress',());yield 2;pawn.call_method('PointerRelease',());yield 40
-    t1=txt(lv);print('LK apres verrou',t1);assert 'VERROUILL' in t1 and ('20' in t1 or '19' in t1),t1
+    t1=txt(lv);print('LK apres verrou',t1);assert 'VERROUILL' in t1 and ('25' in t1 or '24' in t1),t1
     u.GameplayStatics.set_global_time_dilation(world,1.0);yield 240
     t2=txt(lv);print('LK plus tard',t2);assert 'VERROUILL' in t2
     n1=int(''.join(ch for ch in t1.split('·')[-1] if ch.isdigit()));n2=int(''.join(ch for ch in t2.split('·')[-1] if ch.isdigit()));print('LK n',n1,n2);assert n2<n1
