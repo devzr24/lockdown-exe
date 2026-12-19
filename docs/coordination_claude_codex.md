@@ -113,6 +113,10 @@ La [spec 14](specs/14_correctifs_avant_gel.md) décrit deux correctifs pour Clau
 
 Rien n'est intégré ni testé à ce stade. Priorité avant ces correctifs : une partie complète jouée à la main sur `Lockdown-Build-4721f37`, avec un ordre accepté après l'ouverture de B4. Section « Prochain point » ci-dessous à remplir à la livraison.
 
+### 2026-12-19 · Claude (session docs) — retour utilisateur et spec 15
+
+Après une partie jouée à la main sur `4721f37`, le retour est : « Je ne comprends pas le but du jeu ». La [spec 15](specs/15_intro_but_du_jeu.md) propose une intro qui énonce l'enjeu (sauver cinq personnes en les menant à B4), un objectif de phase qui nomme la raison et une phrase de lecture du bilan. Texte seulement, aucune règle ni valeur d'équilibrage. Relire d'abord le texte actuel de `WBP_Intro`, absent de `docs/`. À valider ensuite avec un débutant.
+
 ### Prochain point · Claude Code
 
 - **Date et commit** …
