@@ -20,7 +20,7 @@ def check():
     if st['tick']<10:return
     p=gs.get_editor_property;now=u.GameplayStatics.get_time_seconds(world)
     def rf(c):gm.call_method('RequestFinalChoice',(c,))
-    def snap():return dict(fin=p('Finished'),dec=p('FinalDecision'),open=p('ChoiceOpen'),rem=p('ChoiceRemaining'),ph=int(p('Phase')),fc=int(p('FinalChoice')),relay=p('RelayCount'),en=p('Energy'),epi=str(p('Epilogue'))[:40])
+    def snap():return dict(fin=p('Finished'),dec=p('FinalDecision'),open=p('ChoiceOpen'),rem=p('ChoiceRemaining'),ph=int(p('Phase')),fc=int(p('FinalChoice')),relay=p('RelayCount'),en=p('Energy'),epi=str(p('Epilogue'))[:140])
     if st['phase']==0:
         gm.call_method('BeginShift',());u.GameplayStatics.set_global_time_dilation(world,18);st['t0']=gm.get_editor_property('NightStart');st['phase']=1;print('LK SCN',SCN);return
     el=now-st['t0']
@@ -46,7 +46,7 @@ def check():
     s=snap()
     if SCN in ('passive','early','early_low'):
         print('LK end el=%.1f'%el,s)
-        assert s['ph']==4 and s['fc']==1 and not s['dec'] and not s['open'] and 'VACUATION' in s['epi'],s
+        assert s['ph']==4 and s['fc']==1 and not s['dec'] and not s['open'] and 'VACUATION' in s['epi'] and 'arrive à l’aube' in s['epi'] and 'à B4' not in s['epi'],s
         if SCN=='early_low':assert 46<=el<110 and s['en']<12,(el,s['en'])
         elif SCN=='early':assert el>=118,el
         else:assert 118<=el<=123,el
