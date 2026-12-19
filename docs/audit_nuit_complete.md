@@ -30,7 +30,7 @@ Date : 18 décembre 2026, branche `dev`, paquet `Lockdown-Build-D` (exe), fenêt
 
 ### G3 — Le disjoncteur ressemble à un levier de porte et ne fait rien
 - Dans l'exe, le levier jaune au pied du bureau (ouest de B1) est `Disjoncteur`, sans effet en mode B ; je l'ai pris pour un levier de porte et j'ai perdu une partie à le viser. Les vrais leviers sont sur les murs des zones.
-- Non corrigé : il faudrait changer son aspect ou son étiquette (.uasset et modèle). À traiter après la livraison ou retirer.
+- Corrigé (18/12, soir) : l'acteur `Disjoncteur` est retiré de `L_Night1_3D` ; le mur ouest est vide dans l'exe reconstruit.
 
 ### G4 — Les phases 45–120 s et l'aube ne sont jamais jouées par un bon joueur
 - Dès que G1 et G2 sont évacués, la nuit se termine (aube anticipée) : toutes les parties réussies finissent entre 48 et 56 s dans la simulation. L'« aube à 120 s » n'arrive que pour un joueur passif.
@@ -46,11 +46,11 @@ Date : 18 décembre 2026, branche `dev`, paquet `Lockdown-Build-D` (exe), fenêt
 - Pas de correctif : lisible, mais la valeur de moral de départ de G2 (65) est basse.
 
 ### G7 — Lisibilité visuelle
-- La plaque du talkie est en partie masquée par l'écran du bureau et rouge sur fond rouge quand B1 est infectée (`nuit_plaque_talkie_cachee.jpg`).
+- La plaque du talkie était en partie masquée par l'écran du bureau (`nuit_plaque_talkie_cachee.jpg`). Corrigé : plaque relevée de 51 cm et avancée de 35 cm vers le joueur, lisible sur le mur (`nuit_plaque_talkie_haute.jpg`). Le rouge sur rouge d'une zone infectée n'est pas traité.
 - Le texte des crédits du bilan est minuscule à 720p.
 
 ### G8 — Autres constats
-- **Cas de blocage** : énergie à 0 = verrous, relais et ordres refusés. Aucun message ne dit « énergie épuisée, la nuit est perdue ».
+- **Cas de blocage** : énergie à 0 = verrous, relais et ordres refusés. Relu en PIE (départ à 0 u) : l'ordre radio affiche « Énergie insuffisante pour transmettre. » et le levier « REFUSÉ - Énergie insuffisante » ; il n'y a pas de message permanent « énergie épuisée » quand le joueur n'agit pas (non ajouté : demande de modifier les graphes de `BP_DoorLever` et `BP_RadioHandset`, jugé trop risqué avant le gel).
 - **Fin « Silence radio »** : texte clair (« verrouillez les portes pour retarder l'infection »).
 - **Son** : non évalué (pas d'écoute possible dans cette session).
 - **Clic dans la fenêtre** : le premier clic donne le focus ; avant, ZQSD et E sont sans effet. Un joueur qui clique sur COMMENCER n'a pas ce problème.

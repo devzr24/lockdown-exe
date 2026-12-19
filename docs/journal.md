@@ -348,3 +348,10 @@ Audit : `docs/audit_nuit_complete.md`. Captures : `docs/captures/nuit_*.jpg`. Sa
 - **Essais** : `modeA`, `lever_test` (attente 25/24 s), `d_keytest`, `silence_test`, `d_endtest`, `radio_test`, `b_test` (passive, early, choice_sac, choice_timeout), `d_test` : PASS. `a_test` : attente de `DoorHoldSeconds` mise à jour, non rejoué.
 - **Non vérifié** : les 3 signaux et le choix de l'aube dans l'exe (pilotage de la caméra trop imprécis) ; effet réel du verrou 25 s en jeu à la main ; sons. Une première série de simulation était faussée par mon harnais (verrous rebasculés chaque seconde) : écartée.
 - **Non corrigé (décisions à prendre)** : le disjoncteur ressemble à un levier de porte et ne fait rien ; la nuit finit à ≈ 50 s pour un bon joueur (aube anticipée), donc les phases 45-120 s et le choix de l'aube sont rares ; plaque du talkie masquée par le bureau.
+
+## 2026-12-18 (nuit, suite) — Disjoncteur retiré, plaque du talkie relevée (dérogation .uasset)
+Sauvegarde : `%TEMP%\lockdown_s4\bk_N\L_Night1_3D.umap`. Scripts `n_probe.py`, `n_dump.py`, `n_fix3.py` (dans `tools/tests`).
+- **L_Night1_3D** : acteur `Disjoncteur` supprimé (levier jaune sans effet, pris pour un levier de porte). `Label` de `Radio_G1` et `Radio_G2` : position relative (0, −10, 44) → (0, −45, 95), pour sortir de derrière l'écran du bureau. La taille de texte n'a pas changé (la propriété ne se relit pas à 7).
+- **Message d'énergie** : relu, les refus existent déjà (ordre : « Énergie insuffisante pour transmettre. » ; levier : « REFUSÉ - Énergie insuffisante »). Pas de message permanent à 0 u : non ajouté (graphes à modifier, risque).
+- **Essais** : `modeA`, `radio_test`, `lever_test`, `d_keytest`, `silence_test`, `b_test` (passive, early, choice_sac, choice_timeout) : PASS. Exe reconstruit : plus de disjoncteur au mur ouest, plaque « RADIO G2 · B4 FERMÉE » lisible au-dessus du bureau (`docs/captures/nuit_plaque_talkie_haute.jpg`).
+- **Non vérifié** : lisibilité de la plaque de près (le texte « E : GUIDER… CHANCE n % » en seconde ligne sort du cadre vu d'à côté du bureau) ; rouge sur rouge en zone infectée ; tests anciens qui citent le disjoncteur (`j3_test`, non rejoué).
