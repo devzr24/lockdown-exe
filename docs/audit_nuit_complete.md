@@ -35,7 +35,7 @@ Date : 18 décembre 2026, branche `dev`, paquet `Lockdown-Build-D` (exe), fenêt
 ### G4 — Les phases 45–120 s et l'aube ne sont jamais jouées par un bon joueur
 - Dès que G1 et G2 sont évacués, la nuit se termine (aube anticipée) : toutes les parties réussies finissent entre 48 et 56 s dans la simulation. L'« aube à 120 s » n'arrive que pour un joueur passif.
 - Pour le choix de l'aube, il faut déjà 3 signaux avant 48 s (appels à 0, 6, 18, 33 et 48 s environ), donc répondre à tous les appels : c'est très exigeant, la lecture « 3 signaux » demande ≈ 36 u en plus des verrous.
-- Non corrigé (décision de conception) : option 1, ne pas terminer la nuit avant 120 s ; option 2, mettre `NightLengthSeconds` à 60. À trancher par le propriétaire.
+- Corrigé (18/12, nuit) : la fin anticipée n'a lieu que si tous les groupes sont morts ou si 3 signaux sont relayés (`CheckEarlyEnd`). Avec des évacués et moins de 3 signaux, la nuit va à 120 s et les appels continuent (DT_Events : 63, 78, 93, 108, 126 s…). Non mesuré en simulation depuis ce changement.
 
 ### G5 — Les parties se jouent en 30 à 60 s pour un joueur peu sûr
 - Simulation, passif : 0,8 survivant sur 5, mort de G1 entre 32 et 118 s ; dans l'exe, silence radio à 66-72 s. Le joueur qui n'a pas posé de verrou avant 20 s ne peut plus rien sauver.

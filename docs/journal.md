@@ -355,3 +355,10 @@ Sauvegarde : `%TEMP%\lockdown_s4\bk_N\L_Night1_3D.umap`. Scripts `n_probe.py`, `
 - **Message d'énergie** : relu, les refus existent déjà (ordre : « Énergie insuffisante pour transmettre. » ; levier : « REFUSÉ - Énergie insuffisante »). Pas de message permanent à 0 u : non ajouté (graphes à modifier, risque).
 - **Essais** : `modeA`, `radio_test`, `lever_test`, `d_keytest`, `silence_test`, `b_test` (passive, early, choice_sac, choice_timeout) : PASS. Exe reconstruit : plus de disjoncteur au mur ouest, plaque « RADIO G2 · B4 FERMÉE » lisible au-dessus du bureau (`docs/captures/nuit_plaque_talkie_haute.jpg`).
 - **Non vérifié** : lisibilité de la plaque de près (le texte « E : GUIDER… CHANCE n % » en seconde ligne sort du cadre vu d'à côté du bureau) ; rouge sur rouge en zone infectée ; tests anciens qui citent le disjoncteur (`j3_test`, non rejoué).
+
+## 2026-12-18 (nuit, fin) — Fin anticipée conditionnée (dérogation .uasset)
+Sauvegarde : `%TEMP%\lockdown_s4\bk_N\GM_Lockdown_pre_early.uasset`. Scripts `n_early.py`, `n_pins.py` (dans `tools/tests`), `b_test.py` modifié.
+- **Cause.** `GM.CheckEarlyEnd` appelait `Dawn` dès qu'aucun groupe n'était vivant ou en marche : un bon joueur finissait à 48-56 s, les appels de 63 à 126 s et l'aube n'étaient jamais joués.
+- **Correctif.** La condition du `Branch` devient (ancienne condition) ET (les deux groupes morts OU `RelayCount` ≥ `RequiredSignals`), d'après `Status` de `Group` et `SecondGroup` (2 = mort).
+- **Essais (PIE)** : `b_test early` (évacués, 0 signal) : fin à 120 s, ÉVACUATION ; nouveau `b_test early3` (3 signaux, évacuation) : choix ouvert à 48 s, phase 3, 30 s de compte à rebours ; `passive`, `choice_sac`, `choice_timeout`, `modeA`, `radio_test`, `d_keytest`, `silence_test`, `d_endtest`, `lever_test`, `d_test` : PASS.
+- **Non vérifié** : dans l'exe ; en simulation complète (`n_sim.py` n'a pas été rejoué) ; que la nuit ne devienne pas ennuyeuse quand l'énergie est épuisée et qu'il reste 60 s sans action possible (à jouer).

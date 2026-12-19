@@ -32,9 +32,13 @@ def check():
         print('LK relay refused @4',p('RelayCount'),p('Energy'),str(p('CallResult')))
         assert p('RelayCount')==8 and p('Energy')==4.0
         print('LK PASS relay');end();return
-    if SCN.startswith('choice') and st['phase']==1 and el>2:
+    if (SCN.startswith('choice') or SCN=='early3') and st['phase']==1 and el>2:
         for i in range(3):gm.call_method('RelaySignal',())
         assert p('RelayCount')==3,p('RelayCount');st['phase']=2;print('LK 3 relays',p('Energy'));return
+    if SCN in ('early','early3') and st['phase']==2 and SCN=='early3' and el>=46 and not p('Finished') and now>=st['next'] and st['tries']<14:
+        gm.call_method('RequestMove',('G1','B4'));gm.call_method('RequestMove',('G2','B4'));st['next']=now+3;st['tries']+=1
+    if SCN=='early3' and st['phase']==2 and p('ChoiceOpen'):
+        s=snap();print('LK early3 choix ouvert el=%.1f'%el,s);assert el<110 and s['ph']==3 and s['open'] and s['relay']==3,s;print('LK PASS early3');end();return
     if SCN=='early' and st['phase']==1 and el>=46 and not p('Finished') and now>=st['next'] and st['tries']<14:
         gm.call_method('RequestMove',('G1','B4'));gm.call_method('RequestMove',('G2','B4'));st['next']=now+3;st['tries']+=1
     if not p('Finished'):return
@@ -42,7 +46,7 @@ def check():
     if SCN=='passive' or SCN=='early':
         print('LK end el=%.1f'%el,s)
         assert s['ph']==4 and s['fc']==1 and not s['dec'] and not s['open'] and 'VACUATION' in s['epi'],s
-        if SCN=='early':assert el<115,el
+        if SCN=='early':assert el>=118,el
         else:assert 118<=el<=123,el
         print('LK PASS',SCN);end();return
     # choice scenarios : aube a 120 s, choix ouvert
