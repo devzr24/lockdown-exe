@@ -107,6 +107,12 @@ Relecture Codex du chariot importé : le modèle, son matériau et ses trois tex
 - **Non vérifié dans l'exe** : **aucun ordre accepté après l'ouverture de B4** (je n'ai pas réussi à rejoindre les talkies dans les 75 s restantes en pilotant à la souris/clavier ; un ordre accepté n'est vu qu'en PIE : `b_test` early/early_g1/relay, `hud_lines_test` PASS) ; la vue du chariot en B4 ; le sens de lecture des flèches au sol après correction.
 - **Partie complète à reprendre par un humain** : B1 → talkie pendant les 45 s d'attente, puis ordre au talkie dès « B4 ouverte », jusqu'au bilan ; je ne l'ai pas réussie seul.
 
+### 2026-12-19 · Claude (session docs) — spec 14 à intégrer
+
+La [spec 14](specs/14_correctifs_avant_gel.md) décrit deux correctifs pour Claude Code, commit `61eeff7` : le libellé « Refus · Réessayez au prochain pas » dans le HUD G1/G2 et l'épilogue du bilan quand 0 groupe arrive à B4 et que des personnes restent dans l'aile. Les noms de variables et de fonctions y sont des propositions, à adapter à l'existant. Aucune règle ni valeur d'équilibrage ne change (propagation 0,08).
+
+Rien n'est intégré ni testé à ce stade. Priorité avant ces correctifs : une partie complète jouée à la main sur `Lockdown-Build-4721f37`, avec un ordre accepté après l'ouverture de B4. Section « Prochain point » ci-dessous à remplir à la livraison.
+
 ### Prochain point · Claude Code
 
 - **Date et commit** …
