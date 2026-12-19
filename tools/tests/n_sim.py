@@ -44,6 +44,8 @@ POLS={
  'v_b23_x2':dict(locks=['b2 b3'],lock_until=25,order_from=46),
  'v_b23_b15_x2':dict(locks=['b2 b3','b1 b5'],lock_until=25,order_from=46),
  'v_b23_x2_appels':dict(locks=['b2 b3'],lock_until=25,order_from=46,answer=2),
+ 'bon_joueur':dict(locks=['b2 b3','b1 b5'],lock_until=50,order_from=46,answer=2,final=1),
+ 'bon_joueur_sacrifie':dict(locks=['b2 b3','b1 b5'],lock_until=50,order_from=46,answer=2,final=2),
  'trois_signaux_serveur':dict(locks=['b2 b3','b1 b5'],lock_until=70,order_from=46,answer=2,final=1),
 }
 names=[n for n in os.environ.get('POL',','.join(POLS)).split(',')]

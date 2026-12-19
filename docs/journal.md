@@ -362,3 +362,9 @@ Sauvegarde : `%TEMP%\lockdown_s4\bk_N\GM_Lockdown_pre_early.uasset`. Scripts `n_
 - **Correctif.** La condition du `Branch` devient (ancienne condition) ET (les deux groupes morts OU `RelayCount` ≥ `RequiredSignals`), d'après `Status` de `Group` et `SecondGroup` (2 = mort).
 - **Essais (PIE)** : `b_test early` (évacués, 0 signal) : fin à 120 s, ÉVACUATION ; nouveau `b_test early3` (3 signaux, évacuation) : choix ouvert à 48 s, phase 3, 30 s de compte à rebours ; `passive`, `choice_sac`, `choice_timeout`, `modeA`, `radio_test`, `d_keytest`, `silence_test`, `d_endtest`, `lever_test`, `d_test` : PASS.
 - **Non vérifié** : dans l'exe ; en simulation complète (`n_sim.py` n'a pas été rejoué) ; que la nuit ne devienne pas ennuyeuse quand l'énergie est épuisée et qu'il reste 60 s sans action possible (à jouer).
+
+## 2026-12-18 (nuit, fin) — Simulation complète rejouée avec la nouvelle fin anticipée
+`tools/tests/n_sim.py` (politiques `bon_joueur` et `bon_joueur_sacrifie` ajoutées), 6 parties par politique, équilibrage actuel (verrou 25 s). Sortie brute : `docs/captures/sim_nuit_complete_fin.txt`.
+- Passif : 0,5 survivant sur 5 (5 défaites sur 6). Ordres dès 46 s sans verrou : 4,2. B2-B3 + B1-B5 : 5,0. Avec réponses aux appels : 5,0. `bon_joueur` (deux verrous jusqu'à 50 s, 3 relais, ordres dès 46 s) : 5 survivants sur 5 en 6 parties sur 6, énergie restante 26 à 34 u.
+- Avec 3 signaux, le choix de l'aube s'ouvre à 48-50 s (fin anticipée conforme) ; sans eux, les parties réussies vont à 120 s.
+- **Limite.** Le script s'arrête dès `Finished`, qui est vrai pendant le choix ouvert : les fins Serveur sauvé et B6 sacrifié ne sont pas mesurées ici (testées par `b_test`). Échantillon de 6 : ± 1 survivant. Aucune partie jouée à la main avec ce changement.
