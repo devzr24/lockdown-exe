@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCKDOWN.EXE — Maquette des menus</title>
+<style>
+:root {
+  color-scheme:dark; font:16px/1.45 "Segoe UI",system-ui,sans-serif;
+  --ink:#f0f1e8; --muted:#aec1c4; --bg:#081219; --panel:#12232c;
+  --line:#36505a; --amber:#f4c76a; --mint:#a5dcc5; --red:#f3a195; --blue:#a4caed;
+  --mono:"Share Tech Mono",Consolas,monospace;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:#020608; color:var(--ink); }
+button,select { font:inherit; }
+[hidden] { display:none !important; }
+#viewport { width:100%; height:100dvh; display:grid; place-items:center; overflow:hidden; }
+#frame { width:1280px; height:720px; position:absolute; transform:scale(var(--scale,1)); background:var(--bg); overflow:hidden; box-shadow:0 0 0 1px #243943; }
+.screen { position:absolute; inset:0; padding:48px 64px; isolation:isolate; }
+.screen::before { content:""; position:absolute; z-index:-1; inset:0; background:repeating-linear-gradient(90deg,transparent 0 63px,#c2e5ec08 63px 64px),repeating-linear-gradient(0deg,transparent 0 63px,#c2e5ec08 63px 64px),radial-gradient(ellipse at 75% 10%,#19343c,transparent 65%); }
+.screen::after { content:""; position:absolute; z-index:-1; inset:28px; border:1px solid #6ba3ae29; pointer-events:none; }
+h1,h2,p { margin:0; }
+h1 { font:700 54px/1.05 var(--mono); letter-spacing:-.05em; }
+h2 { font:700 26px/1.15 var(--mono); }
+.eyebrow,.tag,.legend,.footer,.status { font-family:var(--mono); }
+.eyebrow { color:var(--amber); text-transform:uppercase; letter-spacing:.14em; font-size:15px; }
+.muted { color:var(--muted); }
+.footer { position:absolute; left:64px; right:64px; bottom:43px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:15px; color:var(--muted); }
+kbd { color:var(--ink); font:inherit; border:1px solid var(--line); padding:2px 7px; margin-right:4px; }
+.actions { display:grid; gap:12px; }
+button {
+  min-height:50px; text-align:left; padding:10px 18px; color:var(--ink); background:#182a33;
+  border:1px solid #3f5962; border-radius:2px; cursor:pointer;
+  transition:background .14s,border-color .14s,transform .14s;
+}
+button:hover { background:#25404a; border-color:#91a9ae; }
+button:active { transform:translateY(1px); }
+button:focus-visible, select:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
+button.primary { background:var(--amber); color:#101719; border-color:var(--amber); font-weight:750; }
+button.primary:hover { background:#ffe09a; }
+button[aria-pressed=true] .status { color:var(--mint); }
+.split { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.status { font-size:15px; color:var(--muted); }
+.photo {
+  position:absolute; z-index:-1; inset:0 0 0 37%;
+  background:linear-gradient(90deg,#081219 0%,#08121920 38%,#08121900 70%),linear-gradient(0deg,#081219 0%,#0e273149 28%,#08121917 70%,#08121992 100%),url("../captures/essai_05_salle_bureau.jpg") 51% 44% / auto 123%;
+  background-repeat:no-repeat;
+}
+.photo-label { position:absolute; bottom:107px; right:64px; padding:15px 18px; border-left:3px solid var(--amber); background:#081219e8; }
+.photo-label h2 { margin-bottom:6px; }
+#menu header { margin-top:53px; }
+#menu h1 { font-size:65px; margin:9px 0 13px; }
+#menu .actions { width:368px; margin-top:32px; }
+#menu .actions button { min-height:52px; }
+.title-row { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin:18px 0 28px; }
+.tag { padding:6px 11px; border:1px solid var(--line); color:var(--mint); white-space:nowrap; }
+.intro-grid { display:grid; grid-template-columns:540px 1fr; gap:44px; }
+.panel { border:1px solid var(--line); background:#12232ce8; }
+.floor-plan { padding:19px 25px 14px; }
+.map { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-bottom:13px; }
+.zone { z-index:1; padding:9px 12px; border:1px solid #516f79; background:#1b343e; height:78px; }
+.zone b { display:block; font:700 22px var(--mono); padding-bottom:4px; }
+.zone.safe { border-color:var(--mint); color:var(--mint); background:#1b3c3d; }
+.zone.here { border-color:var(--amber); }
+.zone.danger { border-color:var(--red); color:var(--red); background:#3b2a30; }
+.map-lines { position:absolute; inset:0; width:100%; height:100%; }
+.legend { color:var(--muted); font-size:13px; }
+.brief { list-style:none; padding:0; margin:0; display:grid; gap:11px; }
+.brief li { padding:11px 18px; border-left:2px solid #516e79; background:#12232cb0; }
+.brief strong { color:var(--amber); display:block; margin-bottom:3px; }
+.modes { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:25px; }
+.mode { min-height:106px; border-left:3px solid var(--line); }
+.mode strong { display:block; font-family:var(--mono); font-size:22px; }
+.mode span { display:block; font-size:16px; margin-top:6px; }
+.layout-two { display:grid; grid-template-columns:368px 1fr; gap:40px; }
+.mission { padding:24px; }
+.mission h2 { margin:10px 0 8px; }
+.group-list { list-style:none; padding:0; margin:15px 0 0; }
+.group-list li { display:grid; grid-template-columns:85px 1fr auto; align-items:center; gap:12px; padding:13px 0; border-top:1px solid var(--line); }
+.group { font:700 18px var(--mono); color:var(--amber); white-space:nowrap; }
+.group.g2 { color:var(--blue); }
+.report-toolbar { display:flex; align-items:center; gap:12px; }
+select { color:var(--ink); background:var(--panel); border:1px solid var(--line); padding:7px 9px; }
+.numbers { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.metric { padding:12px 18px; border-top:3px solid #63838a; }
+.metric:first-child { border-top-color:var(--mint); }
+.metric:last-child { border-top-color:var(--red); }
+.metric strong { display:block; font:700 55px/1 var(--mono); margin-top:4px; }
+.report-details { padding:0 20px 15px; margin-top:16px; }
+.report-details .group-list { margin-top:0; }
+.report-actions { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:14px; margin-top:18px; }
+dialog { width:590px; max-width:100%; color:var(--ink); background:#142630; border:1px solid #76959e; padding:30px; box-shadow:0 22px 90px #000b; }
+dialog::backdrop { background:#01070cdd; }
+dialog p { margin:12px 0 20px; }
+dialog dl { display:grid; grid-template-columns:130px 1fr; gap:11px 16px; margin:18px 0 22px; }
+dialog dt { color:var(--amber); }
+dialog dd { margin:0; }
+dialog a { color:var(--blue); }
+dialog .actions { display:flex; }
+dialog .actions button { flex:1; }
+[data-reduced=true] button { transition:none; }
+@media (prefers-reduced-motion:reduce) { button { transition:none; } }
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="frame" aria-label="Maquette des menus de LOCKDOWN.EXE" data-reduced="false">
+  <section id="menu" class="screen" aria-labelledby="menu-title">
+    <div class="photo" role="img" aria-label="Capture du poste de contrôle dans le jeu"></div>
+    <header>
+      <p class="eyebrow">Aile B / Poste de nuit</p>
+      <h1 id="menu-title">LOCKDOWN.EXE</h1>
+      <p class="muted">Deux groupes attendent. Guidez-les vers B4.</p>
+    </header>
+    <nav class="actions" aria-label="Menu principal">
+      <button class="primary" data-open="intro" data-initial>Prendre mon poste <span aria-hidden="true">›</span></button>
+      <button data-dialog="commands">Commandes</button>
+      <button class="split" data-toggle aria-pressed="false">Effets réduits <span class="status">Non</span></button>
+      <button data-dialog="credits">Crédits</button>
+      <button data-confirm="quit">Quitter</button>
+    </nav>
+    <aside class="photo-label"><h2>Poste B1</h2><p class="muted">G1 · 2 personnes &nbsp; / &nbsp; G2 · 3</p></aside>
+    <footer class="footer"><span><kbd>↑ ↓</kbd> Naviguer &nbsp; <kbd>Entrée</kbd> Valider</span><span>Maquette UMG · 1280 × 720</span></footer>
+  </section>
+
+  <section id="intro" class="screen" hidden aria-labelledby="intro-title">
+    <p class="eyebrow">Consignes / Poste B1</p>
+    <div class="title-row"><h1 id="intro-title">Prise de poste</h1><span class="tag">5 personnes · Sortie B4</span></div>
+    <div class="intro-grid">
+      <div class="panel floor-plan" aria-label="Plan de l’aile">
+        <div class="map">
+          <svg class="map-lines" viewBox="0 0 490 186" aria-hidden="true">
+            <path d="M143 39h31m142 0h31M143 147h31m142 0h31m71-69v30" fill="none" stroke="#95adb7" stroke-width="3"/>
+            <path d="m72 147 173-108m-173 0 346 108" fill="none" stroke="#95adb7" stroke-dasharray="4 6"/>
+          </svg>
+          <div class="zone"><b>B6</b>Serveurs</div>
+          <div class="zone"><b>B5</b>G2 · III</div>
+          <div class="zone safe"><b>B4</b>Évacuation</div>
+          <div class="zone here"><b>B1</b>Vous · Radios</div>
+          <div class="zone danger"><b>B2</b>Foyer</div>
+          <div class="zone"><b>B3</b>G1 · II</div>
+        </div>
+        <p class="legend">Trait plein · Porte &nbsp; / &nbsp; Pointillés · Conduit non franchissable</p>
+      </div>
+      <ol class="brief">
+        <li><strong>Isolez le foyer de B2</strong>Visez un levier et appuyez sur E. Un verrou coûte 10 unités.</li>
+        <li><strong>Attendez l’ouverture de B4</strong>À 45 s, rejoignez les radios de B1.</li>
+        <li><strong>Guidez G1 et G2</strong>Visez le talkie du groupe et appuyez sur E.</li>
+      </ol>
+    </div>
+    <div class="modes">
+      <button class="mode primary" data-start="guided" data-initial><strong>Départ guidé</strong><span>B2–B3 déjà fermée · 90 unités restantes</span></button>
+      <button class="mode" data-start="free"><strong>Départ libre</strong><span>Premier verrou à votre charge · 100 unités</span></button>
+    </div>
+    <footer class="footer"><span><kbd>Tab</kbd> Choisir &nbsp; <kbd>Entrée</kbd> Valider</span><button data-open="menu">Retour <kbd>Échap</kbd></button></footer>
+  </section>
+
+  <section id="pause" class="screen" hidden aria-labelledby="pause-title">
+    <p class="eyebrow">Nuit en cours</p>
+    <div class="title-row"><h1 id="pause-title">En pause</h1><span class="tag">00:54 avant l’aube · 64 unités</span></div>
+    <div class="layout-two">
+      <nav class="actions" aria-label="Menu de pause">
+        <button class="primary" data-open="report" data-initial>Reprendre <span aria-hidden="true">›</span></button>
+        <button data-dialog="commands">Commandes</button>
+        <button class="split" data-toggle aria-pressed="false">Effets réduits <span class="status">Non</span></button>
+        <button data-confirm="restart">Recommencer</button>
+        <button data-confirm="menu">Menu principal</button>
+      </nav>
+      <article class="mission panel">
+        <p class="eyebrow">Objectif en cours</p>
+        <h2>B4 ouverte</h2>
+        <p class="muted">Rejoignez les radios en B1 et donnez les ordres de départ.</p>
+        <ul class="group-list">
+          <li><span class="group">G1 · II</span><span>En route vers B4</span><span class="muted">2 personnes</span></li>
+          <li><span class="group g2">G2 · III</span><span>Attend un ordre</span><span class="muted">3 personnes</span></li>
+        </ul>
+      </article>
+    </div>
+    <footer class="footer"><span>Scénario de démonstration · <span id="start-mode">Départ guidé</span></span><span><kbd>Échap</kbd> Reprendre</span></footer>
+  </section>
+
+  <section id="report" class="screen" hidden aria-labelledby="report-title">
+    <p class="eyebrow">Rapport de nuit</p>
+    <div class="title-row">
+      <h1 id="report-title">Évacuation</h1>
+      <div class="report-toolbar">
+        <label for="scenario" class="muted">Exemple</label>
+        <select id="scenario">
+          <option value="partial">Arrivée partielle</option><option value="none">Aucun ordre</option>
+          <option value="full">Arrivée complète</option><option value="dead">Perte totale</option>
+        </select>
+      </div>
+    </div>
+    <div class="numbers" aria-live="polite">
+      <div class="metric panel">À B4 <strong id="evacuated">3</strong></div>
+      <div class="metric panel">Dans l’aile <strong id="inside">0</strong></div>
+      <div class="metric panel">Perdus <strong id="lost">2</strong></div>
+    </div>
+    <article class="panel report-details">
+      <ul class="group-list">
+        <li><span class="group">G1 · II</span><span id="g1">Contact perdu</span><span class="muted">2 personnes</span></li>
+        <li><span class="group g2">G2 · III</span><span id="g2">Arrivée confirmée à B4</span><span class="muted">3 personnes</span></li>
+      </ul>
+      <p class="muted" id="decision">2 signaux sur 3 · Aucun choix à l’aube.</p>
+    </article>
+    <nav class="report-actions" aria-label="Actions après la partie">
+      <button class="primary" data-open="intro" data-initial>Rejouer</button>
+      <button data-open="menu">Menu principal</button>
+      <button data-dialog="credits">Crédits</button>
+    </nav>
+    <footer class="footer"><span>Résultats de démonstration</span><span><kbd>Échap</kbd> Menu principal</span></footer>
+  </section>
+</main>
+</div>
+
+<dialog id="detail" aria-labelledby="dialog-title">
+  <h2 id="dialog-title"></h2>
+  <div id="dialog-body"></div>
+  <div class="actions">
+    <button class="primary" id="close-dialog">Retour</button>
+    <button id="confirm-dialog" hidden>Confirmer</button>
+  </div>
+</dialog>
+<script>
+const frame = document.querySelector("#frame");
+const detail = document.querySelector("#detail");
+const closeDialog = document.querySelector("#close-dialog");
+const confirmDialog = document.querySelector("#confirm-dialog");
+let current = "menu";
+let returnFocus;
+let pendingAction;
+let reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function fitFrame() {
+  frame.style.setProperty("--scale", Math.min(innerWidth / 1280, innerHeight / 720));
+}
+
+function openScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => { screen.hidden = screen.id !== id; });
+  current = id;
+  document.getElementById(id).querySelector("[data-initial]").focus();
+}
+
+function applyReducedEffects() {
+  frame.dataset.reduced = String(reduced);
+  document.querySelectorAll("[data-toggle]").forEach(button => {
+    button.setAttribute("aria-pressed", String(reduced));
+    button.querySelector(".status").textContent = reduced ? "Oui" : "Non";
+  });
+}
+
+const panels = {
+  commands: ["Commandes", "<dl><dt>Z Q S D</dt><dd>Se déplacer dans l’aile</dd><dt>Souris</dt><dd>Regarder et viser</dd><dt>E ou clic</dt><dd>Utiliser l’objet visé</dd><dt>1 · 2 · 3</dt><dd>Répondre à un appel</dd><dt>Échap</dt><dd>Mettre en pause</dd></dl>"],
+  credits: ["Crédits", '<p>LOCKDOWN.EXE · Projet Unreal Engine.</p><p>Les attributions par ressource figurent dans la documentation. <a href="../credits_assets.md">Consulter les crédits détaillés</a>.</p>'],
+  quit: ["Quitter", "<p>La maquette restera ouverte et reviendra à l’accueil.</p>"],
+  restart: ["Recommencer", "<p>Revenir au choix entre départ guidé et départ libre ?</p>"],
+  menu: ["Menu principal", "<p>Abandonner la partie de démonstration ?</p>"]
+};
+
+function openDetail(id, action) {
+  returnFocus = document.activeElement;
+  pendingAction = action;
+  const [title, body] = panels[id];
+  document.querySelector("#dialog-title").textContent = title;
+  document.querySelector("#dialog-body").innerHTML = body;
+  closeDialog.textContent = action ? "Rester" : "Retour";
+  confirmDialog.hidden = !action;
+  detail.showModal();
+  closeDialog.focus();
+}
+
+const reports = {
+  partial: ["Évacuation", 3, 0, 2, "Contact perdu", "Arrivée confirmée à B4", "2 signaux sur 3 · Aucun choix à l’aube."],
+  none: ["Évacuation manquée", 0, 3, 2, "Contact perdu", "Toujours dans l’aile", "0 signal sur 3 · Aucun groupe arrivé à B4."],
+  full: ["Évacuation", 5, 0, 0, "Arrivée confirmée à B4", "Arrivée confirmée à B4", "3 signaux sur 3 · Serveur préservé."],
+  dead: ["Silence radio", 0, 0, 5, "Contact perdu", "Contact perdu", "0 signal sur 3 · Aucun survivant."]
+};
+
+document.querySelector("#scenario").addEventListener("change", event => {
+  const fields = ["report-title", "evacuated", "inside", "lost", "g1", "g2", "decision"];
+  reports[event.target.value].forEach((value, index) => {
+    document.getElementById(fields[index]).textContent = value;
+  });
+});
+
+document.querySelectorAll("[data-open]").forEach(button => button.addEventListener("click", () => openScreen(button.dataset.open)));
+document.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", () => {
+  document.querySelector("#start-mode").textContent = button.dataset.start === "guided" ? "Départ guidé" : "Départ libre";
+  openScreen("pause");
+}));
+document.querySelectorAll("[data-toggle]").forEach(button => button.addEventListener("click", () => {
+  reduced = !reduced;
+  applyReducedEffects();
+}));
+document.querySelectorAll("[data-dialog]").forEach(button => button.addEventListener("click", () => openDetail(button.dataset.dialog)));
+document.querySelectorAll("[data-confirm]").forEach(button => button.addEventListener("click", () => {
+  const kind = button.dataset.confirm;
+  openDetail(kind, kind === "restart" ? "intro" : "menu");
+}));
+closeDialog.addEventListener("click", () => detail.close());
+confirmDialog.addEventListener("click", () => {
+  const target = pendingAction;
+  returnFocus = null;
+  detail.close();
+  openScreen(target);
+});
+detail.addEventListener("close", () => {
+  if (returnFocus && !returnFocus.closest("[hidden]")) returnFocus.focus();
+});
+
+document.addEventListener("keydown", event => {
+  if (detail.open || event.target instanceof HTMLSelectElement) return;
+  if (event.key === "Escape" && current !== "menu") {
+    event.preventDefault();
+    openScreen(current === "pause" ? "report" : "menu");
+  }
+  const steps = { ArrowUp:-1, ArrowLeft:-1, ArrowDown:1, ArrowRight:1 };
+  if (!(event.key in steps)) return;
+  const buttons = [...document.getElementById(current).querySelectorAll("button")];
+  const index = buttons.indexOf(document.activeElement);
+  event.preventDefault();
+  buttons[index < 0 ? 0 : (index + steps[event.key] + buttons.length) % buttons.length].focus();
+});
+
+addEventListener("resize", fitFrame);
+fitFrame();
+applyReducedEffects();
+openScreen("menu");
+</script>
+</body>
+</html>

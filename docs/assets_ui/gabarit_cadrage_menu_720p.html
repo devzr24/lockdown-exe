@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCKDOWN.EXE — Gabarit de cadrage du menu</title>
+<style>
+:root{color-scheme:dark;--bg:#081219;--panel:#12232c;--ink:#f0f1e8;--dim:#adc0c3;--line:#41606a;--amber:#f4c76a;--blue:#a4caed;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{max-width:1392px;margin:auto;padding:22px 24px;color:var(--ink);background:var(--bg)}h1,h2,p,figure{margin:0}h1,h2,output,.mono,svg{font-family:Consolas,monospace}h1{font-size:clamp(24px,4vw,36px);line-height:1.12}p{color:var(--dim);margin-top:7px}a{color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:23px;align-items:start}.box{border:1px solid var(--line);background:var(--panel)}.controls{padding:15px 17px}.controls h2{font-size:18px}.controls label{display:block;margin-top:15px}.value{display:flex;justify-content:space-between;gap:10px}output{color:var(--amber);white-space:nowrap}input[type=range]{width:100%;accent-color:var(--amber)}input[type=file]{display:block;max-width:100%;margin-top:6px;font:inherit;font-size:13px}button{font:inherit;color:var(--ink);background:#1e3642;border:1px solid #68868d;padding:7px 11px;margin-top:12px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+.capture{aspect-ratio:16/9;position:relative;overflow:hidden;background:radial-gradient(ellipse at 74% 40%,#1e3b48,#0a161e 72%)}.capture img,.capture svg{width:100%;height:100%;position:absolute;inset:0;display:block}.capture img{object-fit:contain}.capture img[hidden]{display:none}.capture svg{pointer-events:none}.legend{padding:11px 14px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}.legend strong{color:var(--ink)}.points{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;text-align:left}.points th,.points td{padding:7px 3px;border-bottom:1px solid var(--line)}.points th{color:var(--dim);font-weight:600}.points td:last-child{font-family:Consolas,monospace;text-align:right;white-space:nowrap}.hint{font-size:14px}.warning{color:#f3a195}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.controls{max-width:580px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>LOCKDOWN.EXE · Cadrage du menu</h1>
+  <p>Référence 1280 × 720. Comparez les pivots du décor avec la zone réservée aux commandes.</p>
+</header>
+<main class="layout">
+  <figure class="box">
+    <div class="capture">
+      <img id="capture" alt="Capture Unreal chargée pour comparer le cadrage" hidden>
+      <svg viewBox="0 0 1280 720" role="img" aria-label="Zone UMG à gauche et trois pivots des objets à droite">
+        <defs>
+          <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#7295a0" opacity=".23"/></pattern>
+        </defs>
+        <rect width="1280" height="720" fill="url(#grid)"/>
+        <rect x="0" y="0" width="524" height="720" fill="#061017" fill-opacity=".78"/>
+        <path d="M524 0V720" stroke="#f4c76a" stroke-width="2" stroke-dasharray="9 7"/>
+        <rect x="64" y="117" width="460" height="136" fill="none" stroke="#a4caed" stroke-opacity=".55"/>
+        <rect x="64" y="274" width="368" height="308" fill="none" stroke="#a4caed" stroke-opacity=".55"/>
+        <rect x="536" y="75" width="680" height="552" fill="none" stroke="#a4caed" stroke-opacity=".7" stroke-dasharray="9 7"/>
+        <rect x="64" y="636" width="1152" height="36" fill="#132731" fill-opacity=".7" stroke="#a4caed" stroke-opacity=".55"/>
+        <g fill="#f0f1e8" font-size="21" paint-order="stroke" stroke="#081219" stroke-width="5">
+          <text x="84" y="158">Titre et présentation</text>
+          <text x="84" y="315">Cinq actions</text>
+          <text x="554" y="109">Zone du décor</text>
+          <text x="84" y="662">Commandes clavier</text>
+        </g>
+        <g id="markers" font-size="21" font-weight="700">
+          <g id="crt-marker" fill="#f4c76a"><circle r="9" fill="#081219" stroke="#f4c76a" stroke-width="3"/><text x="0" y="-19" text-anchor="middle" paint-order="stroke" stroke="#081219" stroke-width="5">CRT</text></g>
+          <g id="g1-marker" fill="#f4c76a"><circle r="9" fill="#081219" stroke="#f4c76a" stroke-width="3"/><text x="0" y="-19" text-anchor="middle" paint-order="stroke" stroke="#081219" stroke-width="5">G1</text></g>
+          <g id="g2-marker" fill="#a4caed"><circle r="9" fill="#081219" stroke="#a4caed" stroke-width="3"/><text x="0" y="-19" text-anchor="middle" paint-order="stroke" stroke="#081219" stroke-width="5">G2</text></g>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="legend"><strong>Les points indiquent les pivots.</strong> La taille visible du CRT et la position des antennes se vérifient sur la capture Unreal.</figcaption>
+  </figure>
+  <aside class="box controls" aria-label="Réglages de simulation">
+    <h2>Réglages de la caméra</h2>
+    <label for="shift" class="value">Décalage X avec la cible <output id="shift-value" for="shift">0 cm</output></label>
+    <input id="shift" type="range" min="-45" max="30" value="0" step="1">
+    <label for="fov" class="value">FOV horizontal <output id="fov-value" for="fov">56°</output></label>
+    <input id="fov" type="range" min="48" max="70" value="56" step="1">
+    <p id="transform" class="mono hint"></p>
+    <table class="points"><thead><tr><th scope="col">Pivot</th><th scope="col">X / Y (px)</th></tr></thead><tbody>
+      <tr><th scope="row">CRT</th><td id="crt-point"></td></tr>
+      <tr><th scope="row">Talkie G1</th><td id="g1-point"></td></tr>
+      <tr><th scope="row">Talkie G2</th><td id="g2-point"></td></tr>
+    </tbody></table>
+    <p id="summary" class="hint" aria-live="polite"></p>
+    <button id="reset" type="button">Rétablir le CSV</button>
+    <label for="image-file">Superposer une capture Unreal 16:9</label>
+    <input id="image-file" type="file" accept="image/*">
+    <p id="image-state" class="hint" aria-live="polite">La capture reste dans ce navigateur.</p>
+    <button id="clear" type="button" disabled>Retirer la capture</button>
+  </aside>
+</main>
+<p class="hint"><a href="../placements_menu_3D.csv">Transforms de référence</a> · <a href="../specs/13_placement_decor_menu_3D.md">Fiche de placement et recette</a></p>
+<script>
+const camera = {x:144,y:-330,z:164,targetY:26,targetZ:113,fov:56};
+const pivots = {
+  crt:{x:60,y:20.8,z:132.6},
+  g1:{x:47,y:-33,z:103},
+  g2:{x:21,y:-33,z:103}
+};
+const dom = id => document.getElementById(id);
+const shift = dom("shift");
+const fov = dom("fov");
+const capture = dom("capture");
+const file = dom("image-file");
+let imageUrl;
+let imageGeneration = 0;
+
+function project(point, shiftX, fieldOfView) {
+  const pitch = Math.atan2(camera.targetZ - camera.z, camera.targetY - camera.y);
+  const y = point.y - camera.y;
+  const z = point.z - camera.z;
+  const depth = y * Math.cos(pitch) + z * Math.sin(pitch);
+  const vertical = -y * Math.sin(pitch) + z * Math.cos(pitch);
+  const focal = 640 / Math.tan(fieldOfView * Math.PI / 360);
+  const x = camera.x + shiftX - point.x;
+  return [Math.round(640 + focal * x / depth), Math.round(360 - focal * vertical / depth)];
+}
+
+function refresh() {
+  const offset = Number(shift.value);
+  const angle = Number(fov.value);
+  dom("shift-value").textContent = offset + " cm";
+  dom("fov-value").textContent = angle + "°";
+  dom("transform").textContent = "Caméra : (" + (camera.x + offset) + ", −330, 164) · Cible X : " + (camera.x + offset);
+  let outside = 0;
+  for (const [id, point] of Object.entries(pivots)) {
+    const [x,y] = project(point, offset, angle);
+    dom(id + "-marker").setAttribute("transform", "translate(" + x + " " + y + ")");
+    dom(id + "-point").textContent = x + " / " + y;
+    if (x < 536 || x > 1216 || y < 75 || y > 627) outside++;
+  }
+  dom("summary").classList.toggle("warning", outside > 0);
+  dom("summary").textContent = outside === 0 ? "Les trois pivots sont dans la zone du décor." :
+    outside === 1 ? "Un pivot sort de la zone du décor." : outside + " pivots sortent de la zone du décor.";
+}
+
+function clearCapture() {
+  imageGeneration++;
+  if (imageUrl) URL.revokeObjectURL(imageUrl);
+  imageUrl = undefined;
+  capture.removeAttribute("src");
+  capture.hidden = true;
+  file.value = "";
+  dom("clear").disabled = true;
+  dom("image-state").textContent = "La capture reste dans ce navigateur.";
+}
+
+file.addEventListener("change", async () => {
+  const selected = file.files[0];
+  if (!selected) return;
+  const generation = ++imageGeneration;
+  const url = URL.createObjectURL(selected);
+  const probe = new Image();
+  probe.src = url;
+  try {
+    await probe.decode();
+    if (generation !== imageGeneration) return;
+    if (Math.abs(probe.naturalWidth / probe.naturalHeight - 16 / 9) > .015) {
+      dom("image-state").textContent = "Choisissez une capture 16:9 pour aligner les repères.";
+      return;
+    }
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    imageUrl = url;
+    capture.src = url;
+    capture.hidden = false;
+    dom("clear").disabled = false;
+    dom("image-state").textContent = probe.naturalWidth + " × " + probe.naturalHeight + " · Capture chargée.";
+  } catch {
+    if (generation === imageGeneration) dom("image-state").textContent = "Impossible de lire cette image.";
+  } finally {
+    if (url !== imageUrl) URL.revokeObjectURL(url);
+  }
+});
+
+shift.addEventListener("input", refresh);
+fov.addEventListener("input", refresh);
+dom("reset").addEventListener("click", () => { shift.value = 0; fov.value = camera.fov; refresh(); });
+dom("clear").addEventListener("click", clearCapture);
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCKDOWN.EXE — HUD et écran mural</title>
+<style>
+:root{color-scheme:dark;--bg:#081219;--panel:#12232c;--ink:#f0f1e8;--dim:#adc0c3;--line:#41606a;--amber:#f4c76a;--mint:#a5dcc5;--red:#f3a195;--blue:#a4caed;--mono:"Share Tech Mono",Consolas,monospace;font:16px/1.35 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#04090c}h1,h2,p{margin:0}h1,h2,.mono,.label{font-family:var(--mono)}.label{color:var(--dim);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:9px 20px;min-height:56px;border-bottom:1px solid var(--line);background:var(--bg)}header strong{margin-right:auto}button,select{color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:7px 11px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#101719;background:var(--amber);border-color:var(--amber)}button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#viewport{position:relative;height:calc(100dvh - 60px);min-height:270px;display:grid;place-items:center;overflow:hidden}#stage{position:absolute;width:1280px;height:720px;transform:scale(var(--scale,1));overflow:hidden;border:1px solid var(--line)}
+.view{position:absolute;inset:0}.view[hidden],[hidden]{display:none!important}.panel{border:1px solid var(--line);background:var(--panel)}.g1{color:var(--amber)}.g2{color:var(--blue)}.safe{color:var(--mint)}.danger{color:var(--red)}
+#hud{background:linear-gradient(180deg,#050b10c0 0%,#0b192030 45%,#060d13d9 100%),url("../captures/essai_05_salle_bureau.jpg") center 37%/auto 132%;background-color:#101e26}
+.objective{position:absolute;top:34px;left:36px;width:535px;padding:12px 17px;background:#081219ee;border-left:3px solid var(--amber)}.objective h1{font-size:23px;margin-top:3px}.telemetry{display:flex;gap:4px}.telemetry div{min-width:112px;padding:9px 13px;background:#081219ee;border-top:2px solid var(--line)}.telemetry strong{display:block;font:700 25px var(--mono);margin-top:3px}#hud .telemetry{position:absolute;top:34px;right:36px}
+.aim{position:absolute;left:50%;top:50%;width:6px;height:6px;background:var(--ink);border:1px solid #081219;border-radius:50%;transform:translate(-50%,-50%)}.prompt{position:absolute;top:395px;left:50%;transform:translateX(-50%);padding:9px 14px;background:#081219ef;border:1px solid var(--line);font:18px var(--mono);white-space:nowrap}.prompt kbd,.choices kbd{font:inherit;color:#141a1b;background:var(--amber);padding:2px 6px;margin-right:5px}
+.hud-groups{position:absolute;bottom:34px;left:36px;width:410px;background:#081219ee;border:1px solid var(--line)}.hud-group{padding:11px 14px;display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px}.hud-group+.hud-group{border-top:1px solid var(--line)}.hud-group strong{font:700 17px var(--mono)}.hud-group span:last-child{font-size:18px}
+.radio{position:absolute;width:604px;bottom:34px;right:36px;padding:15px 18px;background:#081219f5;border-left:3px solid var(--blue)}.radio h2{font-size:20px;margin:4px 0 10px}.choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.choices span{background:#172d38;padding:8px;font-size:14px}.choices small{display:block;margin-top:5px;color:var(--dim);font-size:13px}
+#wall{padding:34px 42px;background:repeating-linear-gradient(0deg,#65a7b908 0 1px,transparent 1px 6px),radial-gradient(ellipse at 72% 0%,#1d3a43,#081219 61%)}.wall-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.wall-title h1{font-size:34px;margin-top:1px}.wall-grid{display:grid;grid-template-columns:1.43fr 1fr;gap:20px}.map-panel,.group-panel{padding:17px 19px}.map-panel h2,.group-panel h2{font-size:21px;margin-bottom:12px}.schematic{position:relative;height:354px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:62px 29px}.schematic svg{position:absolute;width:100%;height:100%;inset:0}.zone{display:flex;flex-direction:column;justify-content:space-between;z-index:1;min-width:0;padding:12px 13px;border:1px solid var(--line);background:#172e39}.zone b{font:700 30px/1 var(--mono)}.zone em{font:14px var(--mono);font-style:normal;color:var(--dim)}.zone .place{font-weight:600}.zone.infected{border-color:var(--red);background:repeating-linear-gradient(135deg,#492d32 0 4px,#3a272d 4px 10px)}.zone.exit{border-color:var(--mint);background:#173839}.zone.player{border-color:var(--amber)}.zone-mark{font:700 14px var(--mono);color:var(--amber)}.map-note{margin-top:15px;font-size:14px;color:var(--dim)}
+.group-card{padding:13px 14px;margin-bottom:12px;border:1px solid var(--line);background:#10202a}.group-card h3{font:700 18px var(--mono);margin:0 0 7px}.track{font:17px var(--mono);margin:5px 0 3px}.state{font-size:16px;color:var(--dim)}.totals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:16px}.totals div{padding:8px;background:#10202a;border-top:2px solid var(--line)}.totals b{display:block;font:700 28px var(--mono)}.wall-footer{position:absolute;bottom:39px;left:42px;right:42px;display:flex;justify-content:space-between;gap:20px;padding:12px 0 0;border-top:1px solid var(--line);color:var(--dim)}
+</style>
+</head>
+<body>
+<header aria-label="Commandes de la maquette">
+  <strong class="mono">LOCKDOWN.EXE · 1280 × 720</strong>
+  <button data-view="hud" aria-pressed="true">HUD</button>
+  <button data-view="wall" aria-pressed="false">Écran mural</button>
+  <label for="scenario">Scénario</label>
+  <select id="scenario"><option value="order">Ordres et appel</option><option value="start">Prise de poste</option><option value="result">Arrivée partielle</option></select>
+</header>
+<main id="viewport">
+<div id="stage">
+  <section id="hud" class="view" aria-label="HUD en jeu">
+    <div class="objective"><p class="label" data-field="phase"></p><h1 data-field="objective"></h1></div>
+    <div class="telemetry"><div><span class="label">Aube</span><strong data-field="clock"></strong></div><div><span class="label">Énergie</span><strong data-field="energy"></strong></div><div><span class="label">Signaux</span><strong data-field="signals"></strong></div></div>
+    <div class="aim" aria-hidden="true"></div>
+    <div class="prompt"><kbd>E</kbd><span data-field="interaction"></span></div>
+    <div class="hud-groups">
+      <p class="hud-group"><strong class="g1">G1 · 2</strong><span data-field="g1"></span></p>
+      <p class="hud-group"><strong class="g2">G2 · 3</strong><span data-field="g2"></span></p>
+    </div>
+    <aside class="radio" id="radio" aria-label="Appel entrant">
+      <p class="label">Appel · Central</p>
+      <h2>Le central demande le journal des accès.</h2>
+      <div class="choices">
+        <span><kbd>1</kbd> Envoyer une copie<small>−12 unités · +1 signal</small></span>
+        <span><kbd>2</kbd> Libérer la batterie<small>+8 unités</small></span>
+        <span><kbd>3</kbd> Reporter<small>Sans dépense</small></span>
+      </div>
+    </aside>
+  </section>
+  <section id="wall" class="view" hidden aria-label="Écran mural en lecture seule">
+    <div class="wall-title"><div><p class="label">Surveillance / Aile B</p><h1>Plan et évacuation</h1></div>
+      <div class="telemetry"><div><span class="label">Aube</span><strong data-field="clock"></strong></div><div><span class="label">Énergie</span><strong data-field="energy"></strong></div><div><span class="label">Signaux</span><strong data-field="signals"></strong></div></div>
+    </div>
+    <div class="wall-grid">
+      <div class="panel map-panel">
+        <h2>Plan des six zones</h2>
+        <div class="schematic">
+          <svg viewBox="0 0 600 354" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M180 73h39m161 0h40M180 281h39m161 0h40m88-151v94" fill="none" stroke="#adc0c3" stroke-width="4"/>
+            <path d="M120 208v-22h190v-42M90 144v19h425v46" fill="none" stroke="#93aeb5" stroke-width="3" stroke-dasharray="5 7"/>
+            <path id="route-g1" d="M521 207v-59l-8 9m8-9 8 9" fill="none" stroke="#f4c76a" stroke-width="3" hidden/>
+          </svg>
+          <article class="zone"><b>B6</b><span class="place">Serveurs</span><em data-field="b6"></em></article>
+          <article class="zone"><b>B5</b><span class="place">Archives <span class="zone-mark g2" data-field="b5tag"></span></span><em data-field="b5"></em></article>
+          <article class="zone exit"><b>B4</b><span class="place" data-field="exit"></span><em data-field="b4"></em></article>
+          <article class="zone player"><b>B1</b><span class="place">Vous · Radios</span><em data-field="b1"></em></article>
+          <article class="zone infected"><b>B2</b><span class="place">Foyer</span><em data-field="b2"></em></article>
+          <article class="zone"><b>B3</b><span class="place">Escalier <span class="zone-mark" data-field="b3tag"></span></span><em data-field="b3"></em></article>
+        </div>
+        <p class="map-note">Trait plein · Porte &nbsp; / &nbsp; Pointillés · Conduit &nbsp; / &nbsp; Flèche · Groupe en route</p>
+      </div>
+      <div class="panel group-panel">
+        <h2>Suivi des survivants</h2>
+        <article class="group-card"><h3 class="g1">G1 · II &nbsp; 2 personnes</h3><p class="track" data-field="route1"></p><p class="state" data-field="g1"></p></article>
+        <article class="group-card"><h3 class="g2">G2 · III &nbsp; 3 personnes</h3><p class="track" data-field="route2"></p><p class="state" data-field="g2"></p></article>
+        <div class="totals">
+          <div><span class="label">À B4</span><b class="safe" data-field="arrived"></b></div>
+          <div><span class="label">Dans l’aile</span><b data-field="inside"></b></div>
+          <div><span class="label">Perdus</span><b class="danger" data-field="lost"></b></div>
+        </div>
+      </div>
+    </div>
+    <footer class="wall-footer"><span data-field="wallNote"></span><span>Lecture seule · Ordres aux talkies de B1</span></footer>
+  </section>
+</div>
+</main>
+<script>
+const stage = document.querySelector("#stage");
+const viewport = document.querySelector("#viewport");
+const scenario = document.querySelector("#scenario");
+const samples = {
+  start: {
+    phase:"Contenir / B1", objective:"Isolez le conduit de G2", clock:"01:48", energy:"90 u", signals:"0 / 3",
+    interaction:"Verrouiller B1–B5 · −10 u", g1:"Attend · B4 fermée", g2:"Attend · B4 fermée",
+    route1:"B3 · Escalier", route2:"B5 · Archives", b3tag:"· G1", b5tag:"· G2", exit:"Sortie fermée",
+    b1:"Infection 0 / 3", b2:"Infection 1 / 3", b3:"Infection 0 / 3", b4:"Infection 0 / 3", b5:"Infection 0 / 3", b6:"Infection 0 / 3",
+    arrived:0, inside:5, lost:0, wallNote:"B2–B3 verrouillée · 13 s restantes"
+  },
+  order: {
+    phase:"Évacuer / B1", objective:"Donnez l’ordre de départ à G2", clock:"00:57", energy:"64 u", signals:"2 / 3",
+    interaction:"Talkie G2 · Donner un ordre", g1:"En route vers B4", g2:"Refus · Réessayez au prochain pas",
+    route1:"B3 → B4", route2:"B5 · Archives", b3tag:"· G1", b5tag:"· G2", exit:"Sortie ouverte",
+    b1:"Infection 1 / 3", b2:"Infection 3 / 3", b3:"Infection 1 / 3", b4:"Infection 0 / 3", b5:"Infection 1 / 3", b6:"Infection 1 / 3",
+    arrived:0, inside:5, lost:0, wallNote:"Dernier ordre · G2 a refusé. Réessayez au prochain pas."
+  },
+  result: {
+    phase:"Évacuer / B1", objective:"B4 confirme l’arrivée de G2", clock:"00:12", energy:"18 u", signals:"2 / 3",
+    interaction:"Consulter le plan mural", g1:"Contact perdu", g2:"À B4 · Arrivée confirmée",
+    route1:"B3 · Dernier contact", route2:"B4 · Accueil", b3tag:"", b5tag:"", exit:"Sortie ouverte · G2",
+    b1:"Infection 2 / 3", b2:"Infection 3 / 3", b3:"Infection 3 / 3", b4:"Infection 0 / 3", b5:"Infection 2 / 3", b6:"Infection 2 / 3",
+    arrived:3, inside:0, lost:2, wallNote:"Dernier message · G2 a atteint B4."
+  }
+};
+function render() {
+  const id = scenario.value;
+  const sample = samples[id];
+  document.querySelectorAll("[data-field]").forEach(node => { node.textContent = sample[node.dataset.field]; });
+  document.querySelector("#radio").hidden = id !== "order";
+  document.querySelector("#route-g1").toggleAttribute("hidden", id !== "order");
+  document.querySelector(".prompt").hidden = id === "result";
+}
+document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => {
+  const selected = button.dataset.view;
+  document.querySelectorAll("[data-view]").forEach(item => { item.setAttribute("aria-pressed", String(item === button)); });
+  document.querySelectorAll(".view").forEach(view => { view.hidden = view.id !== selected; });
+}));
+scenario.addEventListener("change", render);
+new ResizeObserver(() => {
+  stage.style.setProperty("--scale", Math.min(viewport.clientWidth / 1280, viewport.clientHeight / 720));
+}).observe(viewport);
+render();
+</script>
+</body>
+</html>

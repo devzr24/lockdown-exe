@@ -30,7 +30,7 @@ Aucun menu ne gère la partie. Les menus servent à jouer, mettre en pause et qu
 | Aube | 120 s | 150 s au plus | « Aube. Choisissez : serveur ou B6 » (si signaux suffisants) | lumière blanc chaud |
 | Fin | fin de partie | — | bilan | — |
 
-Fin anticipée (modifiée le 18/12) : si aucun groupe n'est plus vivant ou en marche, la phase passe à Aube sans attendre 120 s **seulement si** tous les groupes sont morts **ou** si au moins `RequiredSignals` signaux sont relayés. Fin anticipée aussi si l'énergie est inférieure à `RelayCost` (plus aucun relais possible) une fois les groupes évacués ou morts. Avec des groupes évacués, moins de 3 signaux et assez d'énergie pour un relais, la nuit continue jusqu'à 120 s : le joueur peut encore répondre aux appels (DT_Events en prévoit jusqu'à 126 s et au-delà) pour atteindre le choix de l'aube.
+La fin anticipée exige que chaque groupe soit évacué ou mort. Dans ce cas, la phase passe à Aube dès qu’une des trois conditions est remplie. Tous les groupes sont morts, le nombre de signaux atteint `RequiredSignals` ou l’énergie est strictement inférieure à `RelayCost`. Avec au moins un groupe évacué, moins de trois signaux et une énergie suffisante pour un relais, la nuit continue jusqu’à 120 s et les appels restent disponibles jusque-là.
 
 ## 4. Fins
 
@@ -109,7 +109,8 @@ Valeurs déjà présentes et conservées : `ExitOpenSeconds` 45, `DoorHoldSecond
 4. Sans choix : à 0, fin « Serveur sauvé ».
 5. Choix « Sacrifier » avant la fin du délai : fin « B6 sacrifié », nombre de survivants identique à celui d'avant le choix.
 6. `RequestFinalChoice` appelée hors choix (touche sur le rack pendant l'acte 1) : refus, aucun changement.
-7. Les deux groupes évacués, moins de 3 signaux : la nuit continue jusqu'à 120 s (`b_test early`). Les deux groupes évacués avec 3 signaux : Aube immédiate, choix ouvert avant 110 s (`b_test early3`).
+7. Les deux groupes évacués, moins de trois signaux et énergie au moins égale à `RelayCost` → nuit jusqu’à 120 s (`b_test early`). Les deux groupes évacués avec trois signaux → Aube immédiate (`b_test early3`). Un groupe encore en attente ou en marche → aucune fin anticipée.
+8. Les groupes sont évacués ou morts, il reste des rescapés, le seuil de signaux n’est pas atteint et l’énergie est strictement inférieure à `RelayCost` → Aube immédiate (`b_test early_low`).
 8. Relais sans énergie : refus sans coût, `Signals` inchangé.
 9. `ReduceEffects` actif : plus de clignotement ni de parasites ; objectif et chrono toujours lisibles.
 10. `story_test` P=0/1 et mode A inchangés.

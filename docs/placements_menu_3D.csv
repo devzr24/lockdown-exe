@@ -1,0 +1,11 @@
+Acteur;Type ou asset;X_cm;Y_cm;Z_cm;Pitch_deg;Yaw_deg;Roll_deg;Échelle_X;Échelle_Y;Échelle_Z;Cible_X;Cible_Y;Cible_Z;Réglage
+Origine_Menu;Actor vide;0;0;0;0;0;0;1;1;1;;;;Origine au sol sous le pivot du bureau
+Bureau_Menu;Table_m_Table_0;0;0;0;0;0;0;1;1;1;;;;NoCollision. Relever la surface du plateau
+CRT_Menu;crt_monitor;60;20.8;132.6;0;90;0;0.0022;0.0022;0.0022;;;;Repère issu de BP_ControlDesk. Faire face à la caméra
+Talkie_G1_Menu;sci-fi_walkie-talkie;47;-33;103;0;0;0;0.35;0.35;0.35;;;;NoCollision. Z de départ à vérifier contre le plateau
+Talkie_G2_Menu;sci-fi_walkie-talkie;21;-33;103;0;0;0;0.35;0.35;0.35;;;;NoCollision. Z de départ à vérifier contre le plateau
+Camera_Menu;CameraActor;144;-330;164;-8.15;90;0;1;1;1;144;26;113;FOV horizontal 56°. Ratio 16:9
+Lumiere_Principale;RectLight;100;-142;240;-40.23;114.19;0;1;1;1;38;-4;112;1800 lm. 4600 K. Source 100 × 60 cm. Rayon 650 cm. Ombres actives
+Lumiere_Froide;RectLight;-66;43;184;-28.22;-17.07;0;1;1;1;48;8;120;750 lm. 8000 K. Source 55 × 35 cm. Rayon 450 cm. Ombres désactivées
+Lumiere_Radios;SpotLight;114;-52;154;-29.78;167.23;0;1;1;1;39;-35;110;300 lm. 3000 K. Cônes intérieur 17° et extérieur 28°. Rayon 320 cm. Ombres désactivées
+Lumiere_Fond;SpotLight;77;42;223;-49.54;106.07;0;1;1;1;60;101;151;420 lm. 6800 K. Cônes intérieur 25° et extérieur 42°. Rayon 480 cm. Ombres désactivées

@@ -1,0 +1,52 @@
+Id;Lot;Zone;État;Objet ou asset;X;Y;Z;Orientation ou cible;Fonction
+Depart;1;B1;Repère;BP_FPPawn;600;520;92;Mur sud;Conserver la vue initiale sur le plan
+Plan;1;B1;Repère;BP_WallScreen;600;78;195;Vers +Y;Montrer la position et les deux groupes
+Bureau;1;B1;Repère;BP_ControlDesk;115;800;0;Vers +X;Dégager le plateau
+Radio_G1;1;B1;Repère;BP_RadioHandset;155;870;103;Vers +X;G1 orange deux traits
+Radio_G2;1;B1;Repère;BP_RadioHandset;157;728;103;Vers +X;G2 bleu trois traits
+L_B1_B5;1;B1;Repère;BP_DoorLever;800;1124;0;Vers -Y;Isole le conduit vers G2
+L_B1_B2;1;B1;Repère;BP_DoorLever;1124;310;0;Vers -X;Passage du technicien
+L_B2_B3;1;B2;Repère;BP_DoorLever;2324;310;0;Vers -X;Isole le foyer de G1
+L_B3_B4;1;B3;Repère;BP_DoorLever;3290;1124;0;Vers -Y;Afficher le risque pour le trajet G1
+L_B3_B6;1;B3;Repère;BP_DoorLever;2650;1124;0;Vers -Y;Conduit uniquement
+L_B4_B5;1;B4;Repère;BP_DoorLever;2476;1510;0;Vers +X;Afficher le risque pour le trajet G2
+L_B5_B6;1;B5;Repère;BP_DoorLever;1276;1510;0;Vers +X;Passage vers B6
+Serveur;1;B1;Repère;BP_ChoiceSwitch;1100;700;0;Vers -X;Contrôler le dégagement de B1–B2
+Choix_B6;1;B1;Repère;BP_ChoiceSwitch;1100;920;0;Vers -X;Commande distante B6 à confirmer dans Outliner
+Marque_depart;1;B1;Proposition;TextRender;600;300;2;Lisible depuis le départ;G2 derrière vous en guidé
+Chemin_G2;1;B1;Proposition;Platform_Metal;600;1000;0;Dalle existante à remplacer si utile;Repère avant le conduit
+Fleche_G2;1;B1;Proposition;TextRender;700;860;2;Vers 800 1124;Conduit G2
+Lampe_G2;1;B1;Proposition;Prop_Light_Small;800;1090;255;Vers le levier;Éclairer le manche et la plaque
+Sortie_poste;1;B1;Proposition;TextRender;930;550;2;Vers 1200 600;B2 puis levier G1
+Virage_B2;1;B2;Proposition;Prop_Light_Corner;2190;135;290;Vers 2324 310;Repère latéral du levier
+Lampe_G1;1;B2;Proposition;Prop_Light_Small;2290;310;255;Vers le levier;Faire ressortir la poignée
+Fleche_G1;1;B2;Proposition;TextRender;1910;535;2;Vers 2324 310;Levier G1 côté B2
+Retour_B2;1;B2;Proposition;TextRender;1580;660;2;Vers 1200 600;B1 RADIOS
+Retour_B1;1;B1;Proposition;TextRender;720;680;2;Vers 300 800;RADIOS
+Lampe_poste;1;B1;Proposition;Prop_Light_Wide;155;800;315;Vers le plateau;Silhouette du bureau depuis la porte
+Retour_B3;1;B3;Proposition;TextRender;2700;640;2;Vers 2400 600;B2 si passage ouvert
+Retour_B4;1;B4;Proposition;TextRender;3220;1450;2;Vers 3000 1200;B3 si passage ouvert
+Retour_B5;1;B5;Proposition;TextRender;2110;1600;2;Vers 2400 1800;B4 si passage ouvert
+Retour_B6;1;B6;Proposition;TextRender;870;1780;2;Vers 1200 1800;B5 si passage ouvert
+G1_1;2;B3;Repère;BP_Survivor;2940;520;0;B4 par +Y;Attente
+G1_2;2;B3;Repère;BP_Survivor;3060;600;0;B4 par +Y;Attente
+G2_1;2;B5;Repère;BP_Survivor;1720;1860;0;B4 par +X;Attente
+G2_2;2;B5;Repère;BP_Survivor;1800;1740;0;B4 par +X;Attente
+G2_3;2;B5;Repère;BP_Survivor;1880;1840;0;B4 par +X;Attente
+Sas_G1;2;B3;Proposition;Prop_Light_Wide;3000;1100;305;Vers le seuil;Porte G1
+Sas_G2;2;B5;Proposition;Prop_Light_Wide;2300;1800;305;Vers le seuil;Porte G2
+Via_G1_1;2;B4;Proposition;BP_Survivor.Via;2940;1200;0;Vers +Y;Voie gauche
+Via_G1_2;2;B4;Proposition;BP_Survivor.Via;3060;1200;0;Vers +Y;Voie droite
+Via_G2_1;2;B4;Proposition;BP_Survivor.Via;2400;1900;0;Vers +X;Voie haute
+Via_G2_2;2;B4;Proposition;BP_Survivor.Via;2400;1700;0;Vers +X;Voie basse
+Via_G2_3;2;B4;Proposition;BP_Survivor.Via;2400;1800;0;Vers +X;Voie centrale
+Fin_G1_1;2;B4;Proposition;BP_Survivor.Exit;3040;1530;0;Vers le centre B4;Attendre visible
+Fin_G1_2;2;B4;Proposition;BP_Survivor.Exit;3220;1530;0;Vers le centre B4;Attendre visible
+Fin_G2_1;2;B4;Proposition;BP_Survivor.Exit;2800;2110;0;Vers le centre B4;Attendre visible
+Fin_G2_2;2;B4;Proposition;BP_Survivor.Exit;2800;1730;0;Vers le centre B4;Attendre visible
+Fin_G2_3;2;B4;Proposition;BP_Survivor.Exit;2800;1920;0;Vers le centre B4;Attendre visible
+Accueil_B4;2;B4;Proposition;Prop_Light_Wide;3000;1850;390;Vers les cinq places;Lumière chaude de secours
+Cam_G1;3;B3;Proposition;SceneCapture2D;3370;230;315;LookAt 3000 940 100;Départ et seuil G1
+Cam_G2;3;B5;Proposition;SceneCapture2D;1410;1450;320;LookAt 2100 1800 100;Départ et seuil G2
+Cam_B4;3;B4;Proposition;SceneCapture2D;3440;2240;385;LookAt 2820 1620 95;Deux accès et cinq places
+Retour_video;3;B1;Proposition;WidgetComponent;88;800;238;Vers +X;Écran de suivi au-dessus du bureau à ajuster aux plaques

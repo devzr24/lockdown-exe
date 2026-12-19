@@ -1,0 +1,254 @@
+﻿Chemin Unreal;Famille;Octets source;Paquet D;Indice dans les sources;Fichiers citant le chemin ou sa base;Action
+/Game/Audio/SFX_DoorRelay;Audio;12558;Oui;Chemin exact;GM_Lockdown, WBP_Main, WBP_Main3D;Conserver
+/Game/Blueprints/BP_Breaker;Blueprints;173809;Oui;Chemin exact;BP_FPPawn;Verifier la reference du pawn et la commande B6
+/Game/Blueprints/BP_ChoiceSwitch;Blueprints;101326;Oui;Chemin exact;BP_FPPawn, L_Night1_3D;Conserver
+/Game/Blueprints/BP_ControlDesk;Blueprints;46519;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/Blueprints/BP_Door;Blueprints;263531;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/Blueprints/BP_DoorLever;Blueprints;391443;Oui;Chemin exact;BP_FPPawn, L_Night1_3D;Conserver
+/Game/Blueprints/BP_FPPawn;Blueprints;285499;Oui;Chemin exact;BP_ZoneVolume, L_Night1_3D, PC_Lockdown;Conserver
+/Game/Blueprints/BP_RadioHandset;Blueprints;287433;Oui;Chemin exact;BP_FPPawn, L_Night1_3D;Conserver
+/Game/Blueprints/BP_Survivor;Blueprints;411555;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/Blueprints/BP_WallScreen;Blueprints;25487;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/Blueprints/BP_ZoneLight;Blueprints;263615;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/Blueprints/BP_ZoneVolume;Blueprints;43103;Oui;Chemin exact;BP_FPPawn, L_Night1_3D;Conserver
+/Game/Blueprints/GM_Lockdown;Blueprints;6648634;Oui;Chemin exact;BP_Breaker, BP_ChoiceSwitch, BP_DoorLever, BP_FPPawn, BP_RadioHandset, L_Night1_3D, L_VR_Test, PC_Lockdown, WBP_End, WBP_Intro, WBP_Main, WBP_Main3D, WBP_MainMenu;Conserver
+/Game/Blueprints/GS_Lockdown;Blueprints;109575;Oui;Chemin exact;BP_Breaker, BP_ChoiceSwitch, BP_Door, BP_DoorLever, BP_RadioHandset, BP_Survivor, BP_ZoneLight, GM_Lockdown, PC_Lockdown, WBP_End, WBP_Hud, WBP_Main, WBP_Main3D, WBP_MainMenu;Conserver
+/Game/Blueprints/PC_Lockdown;Blueprints;169879;Oui;Chemin exact;GM_Lockdown, WBP_End, WBP_Intro, WBP_Pause;Conserver
+/Game/Characters/Mannequins/Anims/Death/MM_Death_Back_01;Characters;308880;Oui;Chemin exact;BP_Survivor;Conserver
+/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle;Characters;1436554;Oui;Chemin exact;BP_Survivor;Conserver
+/Game/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd;Characters;475783;Oui;Chemin exact;BP_Survivor;Conserver
+/Game/Characters/Mannequins/Materials/M_Mannequin;Characters;59292;Oui;Chemin exact;MI_Manny_01_New;Conserver
+/Game/Characters/Mannequins/Materials/Manny/MI_Manny_01_New;Characters;17963;Oui;Chemin exact;MI_Manny_02_New, MI_Surv_Dead, MI_Surv_G1, MI_Surv_G2, SKM_Manny_Simple;Conserver
+/Game/Characters/Mannequins/Materials/Manny/MI_Manny_02_New;Characters;18706;Oui;Chemin exact;SKM_Manny_Simple;Conserver
+/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple;Characters;15825101;Oui;Chemin exact;BP_Survivor, PA_Mannequin, SK_Mannequin;Conserver
+/Game/Characters/Mannequins/Meshes/SK_Mannequin;Characters;191198;Oui;Chemin exact;MF_Unarmed_Walk_Fwd, MM_Death_Back_01, MM_Idle, SKM_Manny_Simple;Conserver
+/Game/Characters/Mannequins/Rigs/PA_Mannequin;Characters;301538;Oui;Chemin exact;SKM_Manny_Simple;Conserver
+/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_BN;Characters;1422785;Oui;Chemin exact;MI_Manny_01_New, M_Mannequin;Conserver
+/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_D;Characters;699555;Oui;Chemin exact;MI_Manny_01_New, M_Mannequin;Conserver
+/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_MRA;Characters;712594;Oui;Chemin exact;MI_Manny_01_New, M_Mannequin;Conserver
+/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_BN;Characters;20999487;Oui;Chemin exact;MI_Manny_02_New;Conserver
+/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_D;Characters;1036712;Oui;Chemin exact;MI_Manny_02_New;Conserver
+/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_MRA;Characters;1059559;Oui;Chemin exact;MI_Manny_02_New;Conserver
+/Game/Characters/Mannequins/Textures/Shared/T_UE_Logo_M;Characters;59927;Oui;Chemin exact;MI_Manny_02_New, M_Mannequin;Conserver
+/Game/Data/DT_Balance;Data;5245;Oui;Chemin exact;BP_DoorLever, GM_Lockdown;Conserver les types et tables
+/Game/Data/DT_Emails;Data;5542;Oui;Chemin exact;GM_Lockdown;Conserver les types et tables
+/Game/Data/DT_Events;Data;10245;Oui;Chemin exact;GM_Lockdown;Conserver les types et tables
+/Game/Data/E_ControlMode;Data;1792;Non;Aucune citation trouvee;;Conserver les types et tables
+/Game/Data/E_DoorSource;Data;2069;Non;Aucune citation trouvee;;Conserver les types et tables
+/Game/Data/E_FinalChoice;Data;1933;Non;Aucune citation trouvee;;Conserver les types et tables
+/Game/Data/E_GroupStatus;Data;2019;Oui;Chemin exact;BP_RadioHandset, BP_Survivor, GM_Lockdown, S_Group, WBP_End, WBP_Main, WBP_Main3D;Conserver les types et tables
+/Game/Data/E_NightPhase;Data;2215;Non;Aucune citation trouvee;;Conserver les types et tables
+/Game/Data/S_Balance;Data;33768;Oui;Chemin exact;BP_DoorLever, DT_Balance, GM_Lockdown;Conserver les types et tables
+/Game/Data/S_Email;Data;7358;Oui;Chemin exact;DT_Emails, GM_Lockdown;Conserver les types et tables
+/Game/Data/S_Event;Data;12719;Oui;Chemin exact;DT_Events, GM_Lockdown, GS_Lockdown, WBP_Main, WBP_Main3D;Conserver les types et tables
+/Game/Data/S_Group;Data;8827;Oui;Chemin exact;BP_RadioHandset, BP_Survivor, GM_Lockdown, GS_Lockdown, WBP_End, WBP_Main, WBP_Main3D;Conserver les types et tables
+/Game/LOCKDOWN/Audio/Alarms/SW_Alarm;Audio;156465;Oui;Chemin exact;BP_Survivor, BP_ZoneLight, WBP_End, WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/Audio/Alarms/SW_Siren;Audio;4373453;Oui;Chemin exact;WBP_Main;Conserver
+/Game/LOCKDOWN/Audio/Ambience/SW_Amb_BasementHum;Audio;1775221;Oui;Chemin exact;WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/Audio/Ambience/SW_Amb_Factory;Audio;10676324;Oui;Chemin exact;WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/Audio/Ambience/SW_Amb_Joth_Control;Audio;4916364;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Audio/Ambience/SW_Amb_Joth_Depths;Audio;6613530;Oui;Chemin exact;WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/Audio/Doors/SW_Door_Close;Audio;39925;Oui;Chemin exact;BP_Door;Conserver
+/Game/LOCKDOWN/Audio/Doors/SW_Door_Open;Audio;41166;Oui;Chemin exact;BP_Door;Conserver
+/Game/LOCKDOWN/Audio/Doors/SW_Lever_Denied;Audio;13068;Oui;Chemin exact;BP_DoorLever;Conserver
+/Game/LOCKDOWN/Audio/Doors/SW_Lever_Pull;Audio;23651;Oui;Chemin exact;BP_Breaker, BP_DoorLever;Conserver
+/Game/LOCKDOWN/Audio/UI/SW_Radio_Static;Audio;51147;Oui;Chemin exact;BP_RadioHandset, BP_Survivor, BP_ZoneLight, WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/Audio/UI/SW_Sys_PowerOff;Audio;261456;Oui;Chemin exact;BP_Breaker;Conserver
+/Game/LOCKDOWN/Audio/UI/SW_Sys_PowerUp;Audio;72253;Oui;Chemin exact;BP_Breaker, BP_Survivor, GM_Lockdown, WBP_End;Conserver
+/Game/LOCKDOWN/Audio/UI/SW_UI_Click;Audio;18315;Oui;Chemin exact;BP_ChoiceSwitch, WBP_End, WBP_Intro, WBP_Main, WBP_Main3D, WBP_MainMenu, WBP_Pause, WBP_TestScreen;Conserver
+/Game/LOCKDOWN/Audio/UI/SW_UI_Denied;Audio;55851;Oui;Chemin exact;BP_RadioHandset;Conserver
+/Game/LOCKDOWN/Audio/UI/SW_UI_Hover;Audio;58891;Oui;Chemin exact;WBP_Main, WBP_Main3D, WBP_TestScreen;Conserver
+/Game/LOCKDOWN/Blueprints/BP_TestScreenLauncher;Blueprints;45154;Non;Chemin exact;L_TestScreen;Test uniquement
+/Game/LOCKDOWN/Environment/Megakit/M_Mega_Dark;Megakit;4755;Non;Chemin exact;Prop_AccessPoint, Prop_Computer, Prop_Vent_Wide, WallAstra_Straight_Window, WallWindow_Straight;En reserve
+/Game/LOCKDOWN/Environment/Megakit/M_Mega_Decal;Megakit;5280;Oui;Chemin exact;Door_Frame_A, Prop_AccessPoint, Prop_ItemHolder, WallAstra_Corner_Square_Inner, WallAstra_Corner_Square_Outer, WallAstra_Straight, WallBand_Straight;Conserver
+/Game/LOCKDOWN/Environment/Megakit/M_Mega_Light;Megakit;5280;Non;Chemin exact;Prop_AccessPoint, Prop_Computer, Prop_Light_Corner, Prop_Light_Small, Prop_Light_Wide;En reserve
+/Game/LOCKDOWN/Environment/Megakit/M_Mega_Padded;Megakit;9350;Non;Chemin exact;WallWindow_Straight;En reserve
+/Game/LOCKDOWN/Environment/Megakit/M_Mega_Trim01;Megakit;9324;Oui;Chemin exact;Door_DarkMetal, Door_Frame_A, Door_Frame_Square, Door_Frame_SquareTall, Door_Simple, Platform_DarkPlates, Prop_AccessPoint, Prop_Barrel_Large, Prop_Computer, Prop_ItemHolder, Prop_Light_Corner, Prop_Light_Small, Prop_Light_Wide, Prop_Vent_Wide, TopCables_Straight, WallAstra_Corner_Square_Inner, WallAstra_Corner_Square_Outer, WallAstra_Straight, WallBand_Straight, WallWindow_Straight;Conserver
+/Game/LOCKDOWN/Environment/Megakit/M_Mega_Trim02;Megakit;7811;Oui;Chemin exact;Door_Frame_A, Platform_Metal, Platform_Squares, Prop_Barrel_Large, Prop_Cable_1, Prop_Crate3, Prop_Vent_Wide, TopCables_Straight, TopSimple_Straight, WallAstra_Corner_Square_Inner, WallAstra_Corner_Square_Outer, WallAstra_Straight, WallAstra_Straight_Window, WallBand_Straight, WallWindow_Straight;Conserver
+/Game/LOCKDOWN/Environment/Megakit/M_Mega_Trim03;Megakit;7811;Oui;Chemin exact;BottomSimple_Straight, Door_Simple, Platform_Simple, Prop_Cable_1, TopCables_Straight, WallAstra_Corner_Square_Inner, WallAstra_Corner_Square_Outer, WallAstra_Straight, WallAstra_Straight_Window;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Door_DarkMetal;Megakit;74818;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Door_Frame_A;Megakit;86239;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Door_Frame_Square;Megakit;79945;Oui;Chemin exact;BP_Door;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Door_Frame_SquareTall;Megakit;80053;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Door_Simple;Megakit;83098;Oui;Chemin exact;BP_Door;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Platforms/MI_Trim_01;Megakit;59475;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/MI_Trim_02;Megakit;59475;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/MI_Trim_02_Floor;Megakit;59585;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/MI_Trim_03;Megakit;59473;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/MI_Trim_03_Dark;Megakit;59558;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/M_Decal_White;Megakit;59526;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Platform_DarkPlates;Megakit;74168;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Platform_Metal;Megakit;73698;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Platform_Simple;Megakit;73717;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Platforms/Platform_Squares;Megakit;74262;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/MI_Decal_Red;Megakit;59487;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/MI_Trim_01;Megakit;59453;Non;Chemin exact;Prop_Fan_Small;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/MI_Trim_02;Megakit;59451;Non;Chemin exact;Prop_Fan_Small;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/MI_Trim_03_Cables;Megakit;59566;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/M_Black;Megakit;59829;Non;Chemin exact;Prop_Fan_Small;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/M_Decal_Screen;Megakit;59517;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/M_Light;Megakit;59400;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/M_LightFade_Red;Megakit;59969;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_AccessPoint;Megakit;110166;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Barrel_Large;Megakit;93190;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Cable_1;Megakit;166714;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Computer;Megakit;100871;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Crate3;Megakit;78800;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Fan_Small;Megakit;181344;Non;Chemin exact;Prop_Fan_Small_PhysicsAsset, Prop_Fan_Small_Skeleton;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Fan_Small_Anim;Megakit;95366;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Fan_Small_PhysicsAsset;Megakit;3269;Non;Chemin exact;Prop_Fan_Small;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Fan_Small_Skeleton;Megakit;2795;Non;Chemin exact;Prop_Fan_Small, Prop_Fan_Small_Anim;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_ItemHolder;Megakit;88436;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Light_Corner;Megakit;124636;Non;Aucune citation trouvee;;Tester pour le guidage
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Light_Small;Megakit;86260;Non;Aucune citation trouvee;;Tester pour le guidage
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Light_Wide;Megakit;86087;Non;Aucune citation trouvee;;Tester pour le guidage
+/Game/LOCKDOWN/Environment/Megakit/Props/Prop_Vent_Wide;Megakit;85834;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_PaddedWall_BaseColor;Megakit;2119551;Non;Chemin exact;M_Mega_Padded;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_PaddedWall_Normal;Megakit;4107963;Non;Chemin exact;M_Mega_Padded;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_PaddedWall_ORM;Megakit;2758146;Non;Chemin exact;M_Mega_Padded;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_PaddingWall_Emissive;Megakit;18209;Non;Chemin exact;M_Mega_Padded;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_01_BaseColor;Megakit;1023012;Oui;Chemin exact;M_Mega_Trim01;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_01_Emissive;Megakit;15512;Oui;Chemin exact;M_Mega_Trim01;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_01_Normal;Megakit;692376;Oui;Chemin exact;M_Mega_Trim01;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_01_ORM;Megakit;3566828;Oui;Chemin exact;M_Mega_Trim01;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_02_BaseColor;Megakit;1115530;Oui;Chemin exact;M_Mega_Trim02;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_02_Normal;Megakit;769632;Oui;Chemin exact;M_Mega_Trim02;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_02_ORM;Megakit;4270972;Oui;Chemin exact;M_Mega_Trim02;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_03_BaseColor;Megakit;1133030;Oui;Chemin exact;M_Mega_Trim03;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_03_Normal;Megakit;394523;Oui;Chemin exact;M_Mega_Trim03;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Textures/T_Trim_03_ORM;Megakit;3082525;Oui;Chemin exact;M_Mega_Trim03;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Walls/BottomSimple_Straight;Megakit;74436;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/MI_Decal_Red;Megakit;59475;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/MI_PaddedWall;Megakit;59502;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/MI_Trim_01;Megakit;59441;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/MI_Trim_02;Megakit;59441;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/MI_Trim_03;Megakit;59441;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/MI_Trim_03_Cables;Megakit;59582;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/MI_Trim_03_Cables_Blue;Megakit;59653;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/MI_Trim_03_Dark;Megakit;59526;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/M_Decal_White;Megakit;59498;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/M_Glass;Megakit;59841;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/TopCables_Straight;Megakit;115137;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/TopSimple_Straight;Megakit;73842;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Walls/WallAstra_Corner_Square_Inner;Megakit;111871;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/WallAstra_Corner_Square_Outer;Megakit;111188;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/WallAstra_Straight;Megakit;100328;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/LOCKDOWN/Environment/Megakit/Walls/WallAstra_Straight_Window;Megakit;104244;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/WallBand_Straight;Megakit;81543;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Megakit/Walls/WallWindow_Straight;Megakit;100526;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Crt/crt_monitor/Materials/Material;Crt;72076;Oui;Chemin exact;crt_monitor;Conserver
+/Game/LOCKDOWN/Environment/Props/Crt/crt_monitor/StaticMeshes/crt_monitor;Crt;129690;Oui;Chemin exact;BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Crt/crt_monitor/Textures/crt_monitor_texture_0;Crt;836535;Oui;Base sans suffixe (ambigu);Material, crt_monitor_texture_1, crt_monitor_texture_2;Conserver
+/Game/LOCKDOWN/Environment/Props/Crt/crt_monitor/Textures/crt_monitor_texture_1;Crt;898944;Oui;Base sans suffixe (ambigu);Material, crt_monitor_texture_0, crt_monitor_texture_2;Conserver
+/Game/LOCKDOWN/Environment/Props/Crt/crt_monitor/Textures/crt_monitor_texture_2;Crt;138256;Oui;Base sans suffixe (ambigu);Material, crt_monitor_texture_0, crt_monitor_texture_1;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Materials/m_Cactus;Office;65764;Oui;Chemin exact;Cactus_m_Cactus_0;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Materials/m_Chair;Office;65004;Oui;Chemin exact;Chair_Spine_m_Chair_0, Chair_m_Chair_0;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Materials/m_Folder;Office;65764;Non;Chemin exact;Folder_001_m_Folder_0, Folder_002_m_Folder_0, Folder_003_m_Folder_0, Folder_004_m_Folder_0, Folder_m_Folder_0;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Materials/m_PC;Office;65716;Oui;Chemin exact;Case_m_PC_0, Computer_m_PC_0, Keyboard_m_PC_0, Mouse_m_PC_0;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Materials/m_Phone;Office;65097;Non;Chemin exact;B��zierCurve_m_Phone_0, Phone_m_Phone_0, _Tube_m_Phone_0;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Materials/m_Table;Office;65097;Oui;Chemin exact;Table_m_Table_0, drawer2_m_Table_0, drawer3_m_Table_0, drawer_m_Table_0;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/B��zierCurve_m_Phone_0;Office;84649;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Cactus_m_Cactus_0;Office;97703;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Case_m_PC_0;Office;80148;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Chair_Spine_m_Chair_0;Office;95331;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Chair_m_Chair_0;Office;93332;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Computer_m_PC_0;Office;85821;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Folder_001_m_Folder_0;Office;82693;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Folder_002_m_Folder_0;Office;82820;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Folder_003_m_Folder_0;Office;82945;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Folder_004_m_Folder_0;Office;82913;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Folder_m_Folder_0;Office;81964;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Keyboard_m_PC_0;Office;80607;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Mouse_m_PC_0;Office;92128;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Phone_m_Phone_0;Office;92507;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/Table_m_Table_0;Office;82746;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/_Tube_m_Phone_0;Office;82557;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/drawer2_m_Table_0;Office;82013;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/drawer3_m_Table_0;Office;81997;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/StaticMeshes/drawer_m_Table_0;Office;81988;Oui;Base sans suffixe (ambigu);BP_ControlDesk;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Textures/90s_stylized_office_texture_0;Office;135168;Oui;Base sans suffixe (ambigu);90s_stylized_office_texture_1, 90s_stylized_office_texture_2, 90s_stylized_office_texture_3, 90s_stylized_office_texture_4, 90s_stylized_office_texture_5, m_Cactus, m_Chair, m_Folder, m_PC, m_Phone, m_Table;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Textures/90s_stylized_office_texture_1;Office;98131;Oui;Base sans suffixe (ambigu);90s_stylized_office_texture_0, 90s_stylized_office_texture_2, 90s_stylized_office_texture_3, 90s_stylized_office_texture_4, 90s_stylized_office_texture_5, m_Cactus, m_Chair, m_Folder, m_PC, m_Phone, m_Table;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Textures/90s_stylized_office_texture_2;Office;85419;Oui;Base sans suffixe (ambigu);90s_stylized_office_texture_0, 90s_stylized_office_texture_1, 90s_stylized_office_texture_3, 90s_stylized_office_texture_4, 90s_stylized_office_texture_5, m_Cactus, m_Chair, m_Folder, m_PC, m_Phone, m_Table;Conserver
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Textures/90s_stylized_office_texture_3;Office;82027;Non;Base sans suffixe (ambigu);90s_stylized_office_texture_0, 90s_stylized_office_texture_1, 90s_stylized_office_texture_2, 90s_stylized_office_texture_4, 90s_stylized_office_texture_5, m_Cactus, m_Chair, m_Folder, m_PC, m_Phone, m_Table;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Textures/90s_stylized_office_texture_4;Office;83799;Non;Base sans suffixe (ambigu);90s_stylized_office_texture_0, 90s_stylized_office_texture_1, 90s_stylized_office_texture_2, 90s_stylized_office_texture_3, 90s_stylized_office_texture_5, m_Cactus, m_Chair, m_Folder, m_PC, m_Phone, m_Table;En reserve
+/Game/LOCKDOWN/Environment/Props/Office/90s_stylized_office/Textures/90s_stylized_office_texture_5;Office;62443;Oui;Base sans suffixe (ambigu);90s_stylized_office_texture_0, 90s_stylized_office_texture_1, 90s_stylized_office_texture_2, 90s_stylized_office_texture_3, 90s_stylized_office_texture_4, m_Cactus, m_Chair, m_Folder, m_PC, m_Phone, m_Table;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/Materials/Black_Metal;ServerRack;61143;Oui;Chemin exact;Object_10, Object_11, Object_14, Object_16, Object_4, Object_5, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/Materials/Rack_-_Metallic_Gray_002;ServerRack;61299;Oui;Chemin exact;Object_17;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/Materials/Shiney_Metal;ServerRack;61155;Oui;Chemin exact;Object_12;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_10;ServerRack;627313;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_11, Object_12, Object_14, Object_16, Object_17, Object_4, Object_5, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_11;ServerRack;580552;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_12, Object_14, Object_16, Object_17, Object_4, Object_5, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_12;ServerRack;77320;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_14, Object_16, Object_17, Object_4, Object_5, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_14;ServerRack;106014;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_16, Object_17, Object_4, Object_5, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_16;ServerRack;85914;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_14, Object_17, Object_4, Object_5, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_17;ServerRack;142636;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_14, Object_16, Object_4, Object_5, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_4;ServerRack;694653;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_14, Object_16, Object_17, Object_5, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_5;ServerRack;691790;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_14, Object_16, Object_17, Object_4, Object_6, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_6;ServerRack;660985;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_14, Object_16, Object_17, Object_4, Object_5, Object_7, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_7;ServerRack;427698;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_14, Object_16, Object_17, Object_4, Object_5, Object_6, Object_8, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_8;ServerRack;477342;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_14, Object_16, Object_17, Object_4, Object_5, Object_6, Object_7, Object_9;Conserver
+/Game/LOCKDOWN/Environment/Props/ServerRack/server_rack/StaticMeshes/Object_9;ServerRack;442501;Oui;Base sans suffixe (ambigu);L_Night1_3D, Object_10, Object_11, Object_12, Object_14, Object_16, Object_17, Object_4, Object_5, Object_6, Object_7, Object_8;Conserver
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Materials/Dark_Steel_001;Switchboard;69525;Oui;Chemin exact;Boody_002_Dark_Steel_001_0;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Materials/Glass_001;Switchboard;61992;Oui;Chemin exact;Boody_002_Glass_001_0;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Materials/Metal_Galvanized_Steel_Grime_001;Switchboard;74035;Oui;Chemin exact;Boody_002_Metal_Galvanized_Steel_Grime_001_0;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Materials/Red_velvet_001;Switchboard;66567;Oui;Chemin exact;Boody_002_Red_velvet_001_0;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Materials/Scuffed_Copper_001;Switchboard;62100;Oui;Chemin exact;Boody_002_Scuffed_Copper_001_0;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Materials/Yellow_painted_damaged_metal_001;Switchboard;66783;Oui;Chemin exact;Boody_002_Yellow_painted_damaged_metal_001_0;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/StaticMeshes/Boody_002_Dark_Steel_001_0;Switchboard;211774;Oui;Base sans suffixe (ambigu);BP_Breaker;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/StaticMeshes/Boody_002_Glass_001_0;Switchboard;78106;Oui;Base sans suffixe (ambigu);BP_Breaker;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/StaticMeshes/Boody_002_Metal_Galvanized_Steel_Grime_001_0;Switchboard;117771;Oui;Base sans suffixe (ambigu);BP_Breaker;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/StaticMeshes/Boody_002_Red_velvet_001_0;Switchboard;83740;Oui;Base sans suffixe (ambigu);BP_Breaker;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/StaticMeshes/Boody_002_Scuffed_Copper_001_0;Switchboard;79385;Oui;Base sans suffixe (ambigu);BP_Breaker;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/StaticMeshes/Boody_002_Yellow_painted_damaged_metal_001_0;Switchboard;96895;Oui;Base sans suffixe (ambigu);BP_Breaker;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Textures/modular_industrial_electrical_switchboard_texture_0;Switchboard;728411;Oui;Base sans suffixe (ambigu);Dark_Steel_001, Metal_Galvanized_Steel_Grime_001, Red_velvet_001, Yellow_painted_damaged_metal_001, modular_industrial_electrical_switchboard_texture_1, modular_industrial_electrical_switchboard_texture_2, modular_industrial_electrical_switchboard_texture_3;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Textures/modular_industrial_electrical_switchboard_texture_1;Switchboard;981369;Oui;Base sans suffixe (ambigu);Dark_Steel_001, Metal_Galvanized_Steel_Grime_001, Red_velvet_001, Yellow_painted_damaged_metal_001, modular_industrial_electrical_switchboard_texture_0, modular_industrial_electrical_switchboard_texture_2, modular_industrial_electrical_switchboard_texture_3;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Textures/modular_industrial_electrical_switchboard_texture_2;Switchboard;1004826;Oui;Base sans suffixe (ambigu);Dark_Steel_001, Metal_Galvanized_Steel_Grime_001, Red_velvet_001, Yellow_painted_damaged_metal_001, modular_industrial_electrical_switchboard_texture_0, modular_industrial_electrical_switchboard_texture_1, modular_industrial_electrical_switchboard_texture_3;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Switchboard/modular_industrial_electrical_switchboard/Textures/modular_industrial_electrical_switchboard_texture_3;Switchboard;427574;Oui;Base sans suffixe (ambigu);Dark_Steel_001, Metal_Galvanized_Steel_Grime_001, Red_velvet_001, Yellow_painted_damaged_metal_001, modular_industrial_electrical_switchboard_texture_0, modular_industrial_electrical_switchboard_texture_1, modular_industrial_electrical_switchboard_texture_2;Verifier la reference du pawn et la commande B6
+/Game/LOCKDOWN/Environment/Props/Walkie/sci-fi_walkie-talkie/Materials/Walkie;Walkie;76520;Oui;Chemin exact;sci-fi_walkie-talkie;Conserver
+/Game/LOCKDOWN/Environment/Props/Walkie/sci-fi_walkie-talkie/StaticMeshes/sci-fi_walkie-talkie;Walkie;1472160;Oui;Chemin exact;BP_RadioHandset;Conserver
+/Game/LOCKDOWN/Environment/Props/Walkie/sci-fi_walkie-talkie/Textures/sci-fi_walkie-talkie_texture_0;Walkie;606884;Oui;Base sans suffixe (ambigu);Walkie, sci-fi_walkie-talkie_texture_1, sci-fi_walkie-talkie_texture_2, sci-fi_walkie-talkie_texture_3;Conserver
+/Game/LOCKDOWN/Environment/Props/Walkie/sci-fi_walkie-talkie/Textures/sci-fi_walkie-talkie_texture_1;Walkie;279604;Oui;Base sans suffixe (ambigu);Walkie, sci-fi_walkie-talkie_texture_0, sci-fi_walkie-talkie_texture_2, sci-fi_walkie-talkie_texture_3;Conserver
+/Game/LOCKDOWN/Environment/Props/Walkie/sci-fi_walkie-talkie/Textures/sci-fi_walkie-talkie_texture_2;Walkie;69530;Oui;Base sans suffixe (ambigu);Walkie, sci-fi_walkie-talkie_texture_0, sci-fi_walkie-talkie_texture_1, sci-fi_walkie-talkie_texture_3;Conserver
+/Game/LOCKDOWN/Environment/Props/Walkie/sci-fi_walkie-talkie/Textures/sci-fi_walkie-talkie_texture_3;Walkie;1070064;Oui;Base sans suffixe (ambigu);Walkie, sci-fi_walkie-talkie_texture_0, sci-fi_walkie-talkie_texture_1, sci-fi_walkie-talkie_texture_2;Conserver
+/Game/LOCKDOWN/Fonts/FF_ShareTechMono;Fonts;44265;Oui;Chemin exact;F_ShareTechMono;Conserver
+/Game/LOCKDOWN/Fonts/F_ShareTechMono;Fonts;2457;Oui;Chemin exact;WBP_End, WBP_Hud, WBP_Intro, WBP_Main, WBP_Main3D, WBP_MainMenu, WBP_Pause, WBP_TestScreen;Conserver
+/Game/LOCKDOWN/Maps/L_TestScreen;Maps;10935;Non;Aucune citation trouvee;;Test uniquement
+/Game/LOCKDOWN/Materials/MI_Surv_Dead;Materials;3445;Oui;Chemin exact;BP_Survivor;Conserver
+/Game/LOCKDOWN/Materials/MI_Surv_G1;Materials;3433;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/LOCKDOWN/Materials/MI_Surv_G2;Materials;3433;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/LOCKDOWN/Materials/M_Gray;Materials;5285;Oui;Chemin exact;BP_DoorLever, L_Night1_3D;Conserver
+/Game/LOCKDOWN/Materials/M_LampGreen;Materials;5254;Oui;Chemin exact;BP_DoorLever;Conserver
+/Game/LOCKDOWN/Materials/M_LampRed;Materials;5242;Oui;Chemin exact;BP_DoorLever;Conserver
+/Game/LOCKDOWN/Materials/M_LeverYellow;Materials;4747;Oui;Chemin exact;BP_DoorLever;Conserver
+/Game/LOCKDOWN/Textures/Wear/T_Wear_Fingerprints;Textures;605501;Oui;Chemin exact;M_UI_Overlay;Conserver
+/Game/LOCKDOWN/Textures/Wear/T_Wear_Imperfections;Textures;923326;Oui;Chemin exact;M_UI_Overlay;Conserver
+/Game/LOCKDOWN/UI/Materials/MI_UI_Overlay_Fx;UI;3828;Oui;Chemin exact;WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/UI/Materials/MI_UI_Overlay_Wear;UI;3840;Oui;Chemin exact;WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/UI/Materials/MPC_Corruption;UI;1990;Oui;Chemin exact;M_UI_Overlay, WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/UI/Materials/M_UI_Overlay;UI;34302;Oui;Chemin exact;MI_UI_Overlay_Fx, MI_UI_Overlay_Wear;Conserver
+/Game/LOCKDOWN/UI/Textures/Icons/T_Icon_Locked;UI;11500;Non;Chemin exact;WBP_TestScreen;Tester pour le guidage
+/Game/LOCKDOWN/UI/Textures/Icons/T_Icon_Warning;UI;11730;Non;Chemin exact;WBP_TestScreen;Tester pour le guidage
+/Game/LOCKDOWN/UI/Textures/T_Btn_Primary_Default;UI;12885;Oui;Chemin exact;WBP_Main, WBP_Main3D, WBP_TestScreen;Conserver
+/Game/LOCKDOWN/UI/Textures/T_Btn_Primary_Disabled;UI;13188;Oui;Chemin exact;WBP_Main, WBP_Main3D, WBP_TestScreen;Conserver
+/Game/LOCKDOWN/UI/Textures/T_Btn_Primary_Focus;UI;13262;Non;Aucune citation trouvee;;En reserve
+/Game/LOCKDOWN/UI/Textures/T_Btn_Primary_Hover;UI;13200;Oui;Chemin exact;WBP_Main, WBP_Main3D, WBP_TestScreen;Conserver
+/Game/LOCKDOWN/UI/Textures/T_Btn_Primary_Pressed;UI;14295;Oui;Chemin exact;WBP_Main, WBP_Main3D, WBP_TestScreen;Conserver
+/Game/LOCKDOWN/UI/Textures/T_Focus_Ring;UI;11755;Non;Aucune citation trouvee;;Tester pour le guidage
+/Game/LOCKDOWN/UI/Textures/T_Panel_Card;UI;13978;Oui;Chemin exact;WBP_Main, WBP_Main3D;Conserver
+/Game/LOCKDOWN/UI/Textures/T_Panel_Main;UI;17918;Non;Chemin exact;WBP_TestScreen;En reserve
+/Game/LOCKDOWN/UI/Widgets/WBP_TestScreen;UI;91238;Non;Chemin exact;BP_TestScreenLauncher;Test uniquement
+/Game/LOCKDOWN/VR/Meshes/cc0_-_lever/Materials/Material_26;VR;71908;Non;Base sans suffixe (ambigu);cc0_-_lever;Variante de levier facultative
+/Game/LOCKDOWN/VR/Meshes/cc0_-_lever/StaticMeshes/cc0_-_lever;VR;110868;Non;Aucune citation trouvee;;Variante de levier facultative
+/Game/LOCKDOWN/VR/Meshes/cc0_-_lever/Textures/cc0_-_lever_texture_0;VR;83733;Non;Base sans suffixe (ambigu);Material_26, cc0_-_lever_texture_1, cc0_-_lever_texture_2;Variante de levier facultative
+/Game/LOCKDOWN/VR/Meshes/cc0_-_lever/Textures/cc0_-_lever_texture_1;VR;813135;Non;Base sans suffixe (ambigu);Material_26, cc0_-_lever_texture_0, cc0_-_lever_texture_2;Variante de levier facultative
+/Game/LOCKDOWN/VR/Meshes/cc0_-_lever/Textures/cc0_-_lever_texture_2;VR;319692;Non;Base sans suffixe (ambigu);Material_26, cc0_-_lever_texture_0, cc0_-_lever_texture_1;Variante de levier facultative
+/Game/Maps/L_MainMenu;Maps;8443;Oui;Aucune citation trouvee;;Conserver
+/Game/Maps/L_Night1;Maps;20788;Oui;Chemin exact;GM_Lockdown, L_Night1_3D, L_TestScreen, L_VR_Test;Conserver
+/Game/Maps/L_Night1_3D;Maps;673676;Oui;Chemin exact;GM_Lockdown;Conserver
+/Game/Maps/L_VR_Test;Maps;15728;Non;Aucune citation trouvee;;Test uniquement
+/Game/UI/WBP_End;UI;347170;Oui;Chemin exact;PC_Lockdown;Conserver
+/Game/UI/WBP_Hud;UI;159950;Oui;Chemin exact;PC_Lockdown;Conserver
+/Game/UI/WBP_Intro;UI;109318;Oui;Chemin exact;PC_Lockdown;Conserver
+/Game/UI/WBP_Main;UI;3971841;Oui;Chemin exact;BP_WallScreen, PC_Lockdown;Conserver
+/Game/UI/WBP_Main3D;UI;4478390;Oui;Chemin exact;L_Night1_3D;Conserver
+/Game/UI/WBP_MainMenu;UI;110028;Oui;Chemin exact;PC_Lockdown;Conserver
+/Game/UI/WBP_Pause;UI;100121;Oui;Chemin exact;PC_Lockdown;Conserver

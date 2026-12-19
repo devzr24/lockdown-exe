@@ -1,0 +1,7 @@
+Repere;Zone;X_cm;Y_cm;Z_cm;Support;Texte;Direction XY;Activation
+Plaque_depart;B1;735;83;170;TextRender sur mur sud;B2–B3 déjà verrouillée · Faites demi-tour pour protéger G2;Vers le joueur;Guidé au départ si le verrou est confirmé
+Fleche_conduit;B1;700;860;2;Chevron au sol;CONDUIT G2;800 1124;Guidé avant verrou B1–B5
+Fleche_sortie_poste;B1;930;550;2;Chevron au sol;B2 · LEVIER G1;1200 600;Guidé vers B2–B3 et passage B1–B2 ouvert
+Fleche_levier_G1;B2;1910;535;2;Chevron au sol;LEVIER G1;2324 310;Guidé vers B2–B3
+Retour_depuis_B2;B2;1580;660;2;Chevron au sol;RADIOS · B1;1200 600;Guidé après ouverture B4 et passage B1–B2 ouvert
+Retour_dans_B1;B1;720;680;2;Chevron au sol;RADIOS;300 800;Guidé après ouverture B4 si un groupe attend
