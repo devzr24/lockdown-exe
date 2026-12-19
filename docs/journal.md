@@ -380,3 +380,11 @@ Sauvegarde : `%TEMP%\lockdown_s4\bk_N\GM_Lockdown_pre_early.uasset`. Scripts `n_
 | 60 | 1 u | 2 | 2 à 5 (≈ moitié des parties à 2) |
 Le plan complet coûte environ 66-74 u. Sous 70 u, le joueur doit renoncer à un signal ; sous 65 u, il perd un groupe. Le levier qui fait gagner reste la connaissance des portes (B2-B3 seul : 2,8 à 3,4 survivants), pas l'énergie.
 - **Limites.** Le script suit un plan parfait : un humain perd de l'énergie en ordres refusés et en erreurs de verrou. Les valeurs entre 65 et 75 u sont à départager par test humain. Décision non prise : `DT_Balance.StartEnergy` reste à 100.
+
+## 2026-12-18 (nuit, fin) — Point 3 : plus de temps mort sans énergie (dérogation .uasset)
+Sauvegarde : `bk_N\GM_Lockdown_pre_energy_end.uasset`. Script `tools/tests/n_early2.py`.
+- **Changement.** `GM.CheckEarlyEnd` : ancienne condition ET (tous morts OU signaux ≥ requis OU `Energy` < `RelayCost`). Une fois les groupes évacués ou morts, si l'énergie ne permet plus un relais, la nuit se termine sans attendre 120 s.
+- **Test.** Nouveau `b_test early_low` (`StartEnergy` = 10, ordres dès 46 s) : fin à 48 s, ÉVACUATION, énergie 4 u : PASS. Rejoués : `early`, `early3`, `passive`, `choice_sac`, `choice_timeout`, `modeA`, `radio_test`, `d_keytest`, `silence_test`, `d_endtest`, `lever_test`, `d_test` : PASS.
+- **Exe** reconstruit (22:40) ; lancé, menu affiché : `docs/captures/nuit_build_fin_anticipee_menu.jpg`. Aucune nuit jouée à la main dans cette version.
+- **Limite connue.** Un choix « Réserve » d'un appel tardif peut rendre de l'énergie ; avec moins de 12 u et les groupes évacués, la nuit se termine avant. Non mesuré.
+- **Point 4 (message permanent d'énergie épuisée) : non fait.** Chaque action refusée affiche déjà « Énergie insuffisante… » (levier, radio, sortie) ; un message permanent écrirait dans `RadioMessage` et risquerait d'écraser un appel. Avec le point 3, le temps mort disparaît. À rouvrir si un testeur ne comprend pas pourquoi rien ne se passe.

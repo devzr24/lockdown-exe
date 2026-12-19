@@ -30,7 +30,7 @@ Aucun menu ne gère la partie. Les menus servent à jouer, mettre en pause et qu
 | Aube | 120 s | 150 s au plus | « Aube. Choisissez : serveur ou B6 » (si signaux suffisants) | lumière blanc chaud |
 | Fin | fin de partie | — | bilan | — |
 
-Fin anticipée (modifiée le 18/12) : si aucun groupe n'est plus vivant ou en marche, la phase passe à Aube sans attendre 120 s **seulement si** tous les groupes sont morts **ou** si au moins `RequiredSignals` signaux sont relayés. Avec des groupes évacués et moins de 3 signaux, la nuit continue jusqu'à 120 s : le joueur peut encore répondre aux appels (DT_Events en prévoit jusqu'à 126 s et au-delà) pour atteindre le choix de l'aube.
+Fin anticipée (modifiée le 18/12) : si aucun groupe n'est plus vivant ou en marche, la phase passe à Aube sans attendre 120 s **seulement si** tous les groupes sont morts **ou** si au moins `RequiredSignals` signaux sont relayés. Fin anticipée aussi si l'énergie est inférieure à `RelayCost` (plus aucun relais possible) une fois les groupes évacués ou morts. Avec des groupes évacués, moins de 3 signaux et assez d'énergie pour un relais, la nuit continue jusqu'à 120 s : le joueur peut encore répondre aux appels (DT_Events en prévoit jusqu'à 126 s et au-delà) pour atteindre le choix de l'aube.
 
 ## 4. Fins
 

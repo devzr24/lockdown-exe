@@ -2,6 +2,7 @@ import unreal as u,time,traceback,os,csv,io
 SCN=os.environ.get('SCN','passive');P='0'
 dt=u.load_asset('/Game/Data/DT_Balance');s_=u.load_asset('/Game/Data/S_Balance')
 rows=list(csv.reader(io.StringIO(dt.export_to_csv_string())));rows[1][rows[0].index('SpreadProbability')]=P
+if SCN=='early_low':rows[1][rows[0].index('StartEnergy')]='10'
 o=io.StringIO();csv.writer(o,lineterminator='\n').writerows(rows);tmp=os.path.join(os.environ['TEMP'],'bal_b.csv');open(tmp,'w',encoding='utf-8').write(o.getvalue())
 assert dt.fill_from_csv_file(tmp,s_)  # en memoire seulement
 level=u.get_editor_subsystem(u.LevelEditorSubsystem);ed=u.get_editor_subsystem(u.UnrealEditorSubsystem)
@@ -39,14 +40,15 @@ def check():
         gm.call_method('RequestMove',('G1','B4'));gm.call_method('RequestMove',('G2','B4'));st['next']=now+3;st['tries']+=1
     if SCN=='early3' and st['phase']==2 and p('ChoiceOpen'):
         s=snap();print('LK early3 choix ouvert el=%.1f'%el,s);assert el<110 and s['ph']==3 and s['open'] and s['relay']==3,s;print('LK PASS early3');end();return
-    if SCN=='early' and st['phase']==1 and el>=46 and not p('Finished') and now>=st['next'] and st['tries']<14:
+    if SCN in ('early','early_low') and st['phase']==1 and el>=46 and not p('Finished') and now>=st['next'] and st['tries']<14:
         gm.call_method('RequestMove',('G1','B4'));gm.call_method('RequestMove',('G2','B4'));st['next']=now+3;st['tries']+=1
     if not p('Finished'):return
     s=snap()
-    if SCN=='passive' or SCN=='early':
+    if SCN in ('passive','early','early_low'):
         print('LK end el=%.1f'%el,s)
         assert s['ph']==4 and s['fc']==1 and not s['dec'] and not s['open'] and 'VACUATION' in s['epi'],s
-        if SCN=='early':assert el>=118,el
+        if SCN=='early_low':assert 46<=el<110 and s['en']<12,(el,s['en'])
+        elif SCN=='early':assert el>=118,el
         else:assert 118<=el<=123,el
         print('LK PASS',SCN);end();return
     # choice scenarios : aube a 120 s, choix ouvert
