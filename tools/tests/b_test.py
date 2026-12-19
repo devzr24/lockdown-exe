@@ -40,16 +40,30 @@ def check():
         gm.call_method('RequestMove',('G1','B4'));gm.call_method('RequestMove',('G2','B4'));st['next']=now+3;st['tries']+=1
     if SCN=='early3' and st['phase']==2 and p('ChoiceOpen'):
         s=snap();print('LK early3 choix ouvert el=%.1f'%el,s);assert el<110 and s['ph']==3 and s['open'] and s['relay']==3,s;print('LK PASS early3');end();return
-    if SCN in ('early','early_low') and st['phase']==1 and el>=46 and not p('Finished') and now>=st['next'] and st['tries']<14:
-        gm.call_method('RequestMove',('G1','B4'));gm.call_method('RequestMove',('G2','B4'));st['next']=now+3;st['tries']+=1
+    if SCN in ('early','early_low','early_g1') and st['phase']==1 and el>=46 and not p('Finished') and now>=st['next'] and st['tries']<14:
+        gm.call_method('RequestMove',('G1','B4'))
+        if SCN!='early_g1':gm.call_method('RequestMove',('G2','B4'))
+        st['next']=now+3;st['tries']+=1
     if not p('Finished'):return
     s=snap()
-    if SCN in ('passive','early','early_low'):
+    if SCN in ('passive','early','early_low','early_g1'):
         print('LK end el=%.1f'%el,s)
         assert s['ph']==4 and s['fc']==1 and not s['dec'] and not s['open'] and 'VACUATION' in s['epi'] and 'arrive à l’aube' in s['epi'] and 'à B4' not in s['epi'],s
         if SCN=='early_low':assert 46<=el<110 and s['en']<12,(el,s['en'])
+        elif SCN=='early_g1':assert el>=118,el
         elif SCN=='early':assert el>=118,el
         else:assert 118<=el<=123,el
+        if SCN in ('passive','early','early_g1'):
+            WL=u.get_default_object(u.load_class(None,'/Script/UMG.WidgetBlueprintLibrary'))
+            ws=WL.call_method('GetAllWidgetsOfClass',(world,u.load_class(None,'/Game/UI/WBP_End.WBP_End_C'),False))[0]
+            if not ws:
+                if st.get('wend',0)<60:st['wend']=st.get('wend',0)+1;return
+                raise RuntimeError('WBP_End introuvable')
+            w=ws;tw=str(w.get_editor_property('TitleWin').get_text());s1=str(w.get_editor_property('Stats1').get_text());s2=str(w.get_editor_property('Stats2').get_text())
+            print('LK bilan',tw,'|',s1,'|',s2)
+            if SCN=='passive':assert 'MANQU' in tw.upper() and s1=='À B4 : 0 · Dans l’aile : 5' and s2=='Perdus : 0',(tw,s1,s2)
+            elif SCN=='early_g1':assert 'MANQU' not in tw.upper() and s1=='À B4 : 2 · Dans l’aile : 3' and s2=='Perdus : 0',(tw,s1,s2)
+            else:assert 'MANQU' not in tw.upper() and s1=='À B4 : 5 · Dans l’aile : 0' and s2=='Perdus : 0',(tw,s1,s2)
         print('LK PASS',SCN);end();return
     # choice scenarios : aube a 120 s, choix ouvert
     if st['phase']==2:
