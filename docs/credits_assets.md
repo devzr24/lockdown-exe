@@ -16,11 +16,12 @@ Tableau à tenir à jour avant tout ajout dans le projet. Un modèle CC BY impos
 | Modular SciFi MegaKit [Standard] (pièces importées : murs, sols, cadres et portes, lampes, props) | Quaternius | quaternius.com | CC0 1.0 (License_Standard.txt) | https://quaternius.com | Décor de la salle 3D (Content/LOCKDOWN/Environment/Megakit) | importé (FBX ; matériaux recréés à partir des textures du kit) |
 | Mannequin Manny (SKM_Manny_Simple, MM_Idle, MF_Unarmed_Walk_Fwd, MM_Death_Back_01) | Epic Games | Contenu du modèle UE 5.8 (Templates/TemplateResources) | Licence Epic (contenu Unreal Engine) | — | Survivants 3D (Content/Characters/Mannequins) | importé (copie locale, aucun téléchargement) |
 | Kenney Sci-fi Sounds, Interface Sounds, Impact Sounds (doorOpen_000, doorClose_000, error_004, impactMetal_heavy_001) | Kenney | kenney.nl | CC0 1.0 (License.txt des archives) | https://kenney.nl | Sons de portes et de levier (Content/LOCKDOWN/Audio/Doors) | importé (OGG, 4 sons utilisés) |
-| 90s Stylized Office (bureau, chaise, ordinateur, clavier, armoire ; 11 pièces utilisées) | non lisible dans le .glb | Fab / Sketchfab (fichier `90s_stylized_office.glb`) | **à confirmer** (fiche d'origine illisible dans les métadonnées) | — | Bureau de contrôle (Content/LOCKDOWN/Environment/Props/Office, `BP_ControlDesk`) | importé (GLB) ; auteur et licence à relire avant diffusion |
+| FREE 90s Stylized Office pack (bureau, chaise, ordinateur, clavier, armoire ; 11 pièces utilisées) | ilyagum | Fab | Licence standard Fab (fiche lue le 2026-12-18) : usage en jeu autorisé, crédit facultatif | https://www.fab.com/listings/4883976c-e69a-44fe-bd51-df6d59395121 | Bureau de contrôle (Content/LOCKDOWN/Environment/Props/Office, `BP_ControlDesk`) | importé (GLB) ; crédit facultatif, ajouté au bilan par courtoisie |
 | CRT Monitor | James.Harness | Sketchfab | CC BY 4.0 (métadonnées du .glb) | https://sketchfab.com/3d-models/crt-monitor-e2dd2887a8904e4fa3d5a32e2935adb9 | Moniteur du bureau de contrôle (Props/Crt) | importé (GLB) ; crédit à afficher : « CRT Monitor » par James.Harness, CC BY 4.0 |
 | Modular Industrial Electrical Switchboard | readmftah517 | Sketchfab | CC BY 4.0 (métadonnées du .glb) | https://sketchfab.com/3d-models/modular-industrial-electrical-switchboard-31b3fa1beafd42a6ba73a83631bc38de | Disjoncteur `BP_Breaker` (Props/Switchboard) | importé (GLB) ; crédit à afficher : « Modular Industrial Electrical Switchboard » par readmftah517, CC BY 4.0 |
 | Sci-Fi Walkie-Talkie | CraigG124 | Sketchfab (fichier `sci-fi_walkie-talkie.glb`) | CC BY 4.0 (métadonnées du .glb) | — | Combinés radio `BP_RadioHandset` (Props/Walkie) | importé (GLB, 2 214 triangles à l'import) ; crédit à afficher : « Sci-Fi Walkie-Talkie » par CraigG124, CC BY 4.0 |
 | CC0 - Lever (titre trompeur) | plaggy | Sketchfab | CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/) | https://sketchfab.com/3d-models/cc0-lever-1d4a93a0427a43ffabb5cc47c8a819be | Test d import (S1), puis levier de porte | telecharge (GLB 1k), credit : "CC0 - Lever" (https://skfb.ly/orKWS) by plaggy is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). |
+| Server Rack | Full Barrel Productions | Fab | Creative Commons CC BY (fiche Fab, lue le 2026-12-18) | https://www.fab.com/listings/6e2a0847-cfbe-47d1-860a-c1e1c73c6043 | Commande « Préserver » de l'aube (`BP_ChoiceSwitch`, Props/ServerRack) | importé (GLB, 12 maillages) ; crédit à afficher : « Server Rack » par Full Barrel Productions, CC BY |
 
 ## Déjà dans le projet
 
@@ -34,7 +35,7 @@ Données lues dans les métadonnées des .glb (auteur, licence, triangles). Un �
 |---|---|---|---|---|
 | cc0_-_lever.glb | plaggy | CC BY 4.0 | 660 | Importé en S1 (256 triangles après import) |
 | crt_monitor.glb | James.Harness | CC BY 4.0 | 1 106 | |
-| low_poly_-_sci-fi_control_room_free_download.glb | TRUTH_319 | CC BY 4.0 | 1 808 | Tableau ci-dessus : « IQINISO », à corriger |
+| low_poly_-_sci-fi_control_room_free_download.glb | TRUTH_319 | CC BY 4.0 | 1 808 | Non utilisé dans le jeu ; tableau ci-dessus : « IQINISO », à corriger si le modèle est ajouté |
 | modular_industrial_electrical_switchboard.glb | readmftah517 | CC BY 4.0 | 5 936 | |
 | old_computer.glb | Norah | CC BY 4.0 | 24 179 | Lourd pour un seul objet |
 | portable_radio__walkie_talkie_dual_band.glb | oblivionhero | CC BY 4.0 | 4 841 | Tableau ci-dessus : « KrylatovKim », à corriger |
