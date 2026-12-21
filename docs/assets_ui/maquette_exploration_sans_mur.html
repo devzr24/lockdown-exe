@@ -56,6 +56,12 @@
       linear-gradient(270deg, #0a1014 0%, transparent 18%);
   }
   .scene.airlock img { object-position: center; }
+  .scene.group img { inset: 0; width: 100%; height: 100%; }
+  .scene.pickup img { inset: -5%; width: 110%; height: 110%; filter: brightness(.74) saturate(.68); }
+  .scene.pickup::after {
+    background: linear-gradient(#05090cd9, transparent 36%, transparent 58%, #06090c 92%),
+      linear-gradient(270deg, #06090c9e, transparent 34%);
+  }
   .scene.end img { inset: -10%; width: 120%; height: 120%; filter: blur(4px); }
   .scene.end::after { background: #060a0cbd; }
   .menu {
@@ -105,11 +111,50 @@
   }
   .sas-status { top: 25%; left: 50%; min-width: 33cqw; transform: translateX(-50%); text-align: center; background: #141a1d; }
   .sas-status em { display: block; color: var(--gold); margin-top: .26cqw; font-style: normal; }
+  .sas-status::before {
+    content: ""; position: absolute; left: 1.1cqw; top: 50%; translate: 0 -50%;
+    width: .7cqw; height: .7cqw; border-radius: 50%; background: #e57369;
+  }
+  .sas-status.running::before { background: var(--gold); }
+  .sas-status.powered::before { background: var(--green); }
+  .sas-status.powered em { color: var(--green); }
   .reticle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: .45cqw; height: .45cqw; border-radius: 50%; background: #f5f7f5; box-shadow: 0 0 0 1px #111; }
   .interaction {
     position: absolute; top: 54%; left: 50%; transform: translateX(-50%); white-space: nowrap;
     padding: .6cqw .9cqw; border: 1px solid #65787c; border-radius: .3cqw;
     background: #10191ef5; font-size: clamp(9px, 1.35cqw, 19px);
+  }
+  .interaction-row { display: flex; gap: .5cqw; padding: 0; border: 0; background: none; }
+  .interaction-row button {
+    background: #10191ef5; border: 1px solid #65787c; border-radius: .3cqw;
+    padding: .6cqw .9cqw; touch-action: none; user-select: none;
+  }
+  .interaction-row button:hover { border-color: var(--gold); }
+  .skip-pickup { inset: auto auto 13% 50%; }
+  .battery {
+    position: absolute; top: 38%; left: 50%; width: 15cqw; height: 8cqw;
+    transform: translateX(-50%); pointer-events: none; border: 1px solid #4b6668;
+    border-radius: 1cqw; background: linear-gradient(156deg, #465659 0%, #292f32 38%, #141d1f 40%, #253033 87%, #171c1d 88%);
+    box-shadow: inset -.9cqw 0 #10171988, 0 1.4cqw 2cqw #000c;
+  }
+  .battery::before {
+    content: ""; position: absolute; inset: -1.65cqw 31% auto; height: 1.8cqw;
+    border: .48cqw solid #576767; border-bottom: 0; border-radius: .7cqw .7cqw 0 0;
+  }
+  .battery::after {
+    content: ""; position: absolute; left: 1.1cqw; top: .8cqw; width: .6cqw; height: .6cqw;
+    background: #a1fac5; border-radius: 50%; box-shadow: 0 0 1cqw #66ffc0;
+  }
+  .battery .terminal {
+    position: absolute; top: -.7cqw; width: 1.25cqw; height: 1cqw;
+    border-radius: .25cqw .25cqw 0 0; background: #b4b6a2;
+  }
+  .battery .positive { left: 11%; background: #bd6754; }
+  .battery .negative { right: 11%; }
+  .battery strong {
+    position: absolute; inset: 43% 13% auto; padding: .28cqw; text-align: center;
+    background: #0d1519; color: #d1f8df; border: 1px solid #5a786a;
+    font: 700 1.04cqw Consolas, monospace;
   }
   .key { color: var(--gold); padding: .06em .45em; border: 1px solid #77664a; border-radius: .2em; margin-right: .45em; font: 700 1em Consolas, monospace; }
   .manual-state {
@@ -119,11 +164,13 @@
   }
   .manual-state div { display: flex; justify-content: space-between; gap: .5em; }
   .manual-state progress { width: 100%; height: .68cqw; margin-top: .6cqw; accent-color: var(--gold); }
+  .manual-state p { margin: .5cqw 0 0; color: var(--muted); }
   .event {
     position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); max-width: 78%;
     padding: .58cqw 1.2cqw; background: #0c1418f5; border: 1px solid #56696b;
     border-radius: .3cqw; text-align: center; font-size: clamp(9px, 1.28cqw, 18px);
   }
+  .event.denied { color: #ffe5e1; border-color: #d57f75; }
   .outcome, .dialog {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     width: 61%; background: #111a1eec; border: 1px solid #526268; border-top: .35cqw solid var(--green);
@@ -162,7 +209,11 @@
   <nav class="tabs" aria-label="Vues de la maquette">
     <button data-view="menu" aria-pressed="true" type="button">Accueil</button>
     <button data-view="explore" aria-pressed="false" type="button">Explorer B1</button>
+    <button data-view="pickup" aria-pressed="false" type="button">Batterie B2</button>
     <button data-view="sas" aria-pressed="false" type="button">Ouvrir le sas</button>
+    <button data-view="sasDenied" aria-pressed="false" type="button">Refus</button>
+    <button data-view="sasManual" aria-pressed="false" type="button">Manuel en cours</button>
+    <button data-view="firstGroup" aria-pressed="false" type="button">Envoyer G1</button>
     <button data-view="group" aria-pressed="false" type="button">Envoyer G2</button>
     <button data-view="end" aria-pressed="false" type="button">Bilan</button>
   </nav>
@@ -181,7 +232,10 @@
   const office = '../captures/essai_05_salle_bureau.jpg';
   const corridor = '../captures/paquet_2af7cf1_01_sortie_B2_depuis_B1.jpg';
   const airlock = 'fond_exploration_sas.png';
-  const exit = '../captures/paquet_4721f37_01_plaque_B4_depuis_B3.jpg';
+  const exit = '../captures/exploration_sas_3m_ouvert.png';
+  const batteryRoom = '../captures/paquet_D_ouverte_B2_face_passage.jpg';
+  const groupOne = '../captures/exploration_ordre_G1.png';
+  const groupTwo = '../captures/exploration_ordre_G2.png';
   const viewport = document.getElementById('viewport');
   const scene = document.getElementById('scene');
   const background = document.getElementById('background');
@@ -189,14 +243,23 @@
   const dialog = document.getElementById('dialog');
   const caption = document.getElementById('caption');
   let current = 'menu';
-  let manualTimer;
-  let manualSeconds = 12;
+  let manualTimer = null;
+  let manualSeconds = 0;
+  let energy = 20;
+  let batteryTaken = false;
   let sasPowered = false;
+  let message = '';
+  let denied = false;
+  const deniedText = 'Énergie insuffisante. Utilisez la commande manuelle.';
   const views = {
     menu: ['office', office, '<strong>Accueil.</strong> Deux actions. Le bureau et le CRT posent le décor.'],
-    explore: ['corridor', corridor, '<strong>Exploration.</strong> Une plaque dans la salle indique la direction. Le HUD tient dans les deux coins.'],
-    sas: ['airlock', airlock, '<strong>Sas.</strong> La progression a une place fixe. Appuyez sur E pour annuler ou relancer la simulation.'],
-    group: ['group', exit, '<strong>Ordre local.</strong> L’invite se montre à portée du groupe. Appuyez sur E pour simuler le dernier sauvetage. Image du passage B4 utilisée comme fond.'],
+    explore: ['corridor', corridor, '<strong>Exploration.</strong> Suivez la plaque vers B2 en appuyant sur E.'],
+    pickup: ['pickup', batteryRoom, '<strong>Batterie B2.</strong> Proposition de boîtier avec poignée, bornes et voyant. Appuyez sur E pour la prendre.'],
+    sas: ['airlock', airlock, '<strong>Sas.</strong> Cliquez pour payer, ou maintenez E ou la commande à l’écran pendant 20 s. Relâchez avant le terme pour voir l’annulation.'],
+    sasDenied: ['airlock', airlock, '<strong>Refus du paiement.</strong> Vue de référence à 20 unités. Le bandeau indique la commande disponible.'],
+    sasManual: ['airlock', airlock, '<strong>Commande manuelle en cours.</strong> Vue fixe à 12 s restantes. Pour essayer le maintien, ouvrez l’onglet « Ouvrir le sas ».'],
+    firstGroup: ['group', groupOne, '<strong>G1.</strong> Envoyez les deux personnes en B4.'],
+    group: ['group', groupTwo, '<strong>G2.</strong> Envoyez les trois personnes depuis les archives pour déclencher le bilan.'],
     end: ['end', exit, '<strong>Bilan.</strong> Les trois chiffres disent immédiatement ce qui s’est passé.']
   };
   function hud(location, objective, energy, time, saved) {
@@ -209,10 +272,16 @@
     return '<button type="button" class="action' + (primary ? ' primary' : '') +
       '" data-action="' + command + '">' + label + '</button>';
   }
+  function prompt(label, command) {
+    return '<button class="interaction" data-action="' + command + '" type="button"><span class="key">E</span>' + label + '</button>';
+  }
+  function feedback() {
+    return message ? '<div class="event' + (denied ? ' denied' : '') + '" role="status">' + message + '</div>' : '';
+  }
   function render() {
     const [type, image, note] = views[current];
     scene.className = 'scene ' + type;
-    const source = current === 'sas' && sasPowered ? exit : image;
+    const source = type === 'airlock' && sasPowered ? exit : image;
     if (background.getAttribute('src') !== source) background.src = source;
     caption.innerHTML = note;
     document.querySelectorAll('[data-view]').forEach(button => {
@@ -223,14 +292,18 @@
         action('Jouer', 'play', true) + action('Quitter', 'quit') + '</div></div>';
     } else if (current === 'explore') {
       content.innerHTML = hud('B1 · Accueil', 'Trouvez une batterie en B2', 20, '04:55', 0) +
-        '<div class="sign">B2 · COULOIR →</div><span class="reticle" aria-hidden="true"></span>';
-    } else if (current === 'sas') {
+        '<div class="sign">B2 · COULOIR →</div><span class="reticle" aria-hidden="true"></span>' + prompt('Aller en B2', 'corridor');
+    } else if (current === 'pickup') {
+      const model = '<div class="battery" role="img" aria-label="Batterie avec poignée, deux bornes et voyant vert"><i class="terminal positive"></i><i class="terminal negative"></i><strong>BATTERIE +25</strong></div>';
+      content.innerHTML = hud('B2 · Couloir', batteryTaken ? 'Remettez le sas B4 en service' : 'Prenez la batterie', energy, '04:44', 0) +
+        (batteryTaken ? prompt('Aller au sas', 'approach') : model + prompt('Prendre · +25 unités', 'take') +
+          '<button class="interaction skip-pickup" data-action="approach" type="button">Continuer sans batterie</button>') + feedback();
+    } else if (type === 'airlock') {
       updateSas();
-    } else if (current === 'group') {
-      content.innerHTML = hud('B5 · Archives', 'Rejoignez le groupe des archives', 20, '03:47', 2) +
-        '<span class="reticle" aria-hidden="true"></span>' +
-        '<button class="interaction" data-action="send" type="button"><span class="key">E</span>Envoyer vers le sas</button>' +
-        '<div class="event">G1 évacué.</div>';
+    } else if (current === 'firstGroup' || current === 'group') {
+      const first = current === 'firstGroup';
+      content.innerHTML = hud(first ? 'B3 · Escalier' : 'B5 · Archives', first ? 'Rejoignez le groupe de l’escalier' : 'Rejoignez le groupe des archives', energy, first ? '04:13' : '03:47', first ? 0 : 2) +
+        '<span class="reticle" aria-hidden="true"></span>' + prompt('Envoyer vers le sas', first ? 'sendFirst' : 'send') + feedback();
     } else {
       content.innerHTML = '<section class="outcome"><h2>Évacuation</h2><dl>' +
         '<div><dt>Sortis</dt><dd>5</dd></div><div><dt>Dans l’aile</dt><dd>0</dd></div><div><dt>Perdus</dt><dd>0</dd></div>' +
@@ -239,31 +312,36 @@
   }
   function updateSas() {
     const state = sasPowered ? 'EN SERVICE' : 'HORS TENSION';
+    const stateClass = sasPowered ? ' powered' : manualSeconds > 0 ? ' running' : '';
     const objective = sasPowered ? 'Rejoignez le groupe de l’escalier' : 'Remettez le sas B4 en service';
     let detail = '';
     if (manualSeconds > 0) {
       detail = '<div class="manual-state"><div><strong>Commande manuelle</strong><span>' +
         manualSeconds + ' s</span></div><progress aria-label="Progression de la commande manuelle" max="20" value="' +
-        (20 - manualSeconds) + '"></progress></div>';
-    } else if (sasPowered) {
-      detail = '<div class="event">Sas en service.</div>';
+        (20 - manualSeconds) + '"></progress><p>Relâcher E · Annuler</p></div>';
     }
-    const label = manualSeconds > 0 ? 'Annuler' : 'Commande manuelle · 20 s';
-    const control = sasPowered ? '' : '<button class="interaction" data-action="manual" type="button"><span class="key">E</span>' + label + '</button>';
-    content.innerHTML = hud('B3 · Escalier', objective, 35, '04:17', 0) +
-      '<div class="sas-status">SAS B4<em>' + state + '</em></div>' +
-      '<span class="reticle" aria-hidden="true"></span>' + control + detail;
+    const control = sasPowered ? prompt('Rejoindre G1', 'findFirst') : manualSeconds > 0 ? '' :
+      '<div class="interaction interaction-row">' + action('Alimenter · 30 u', 'pay') +
+      action('Maintenir E · 20 s', 'manual') + '</div>';
+    content.innerHTML = hud('B3 · Escalier', objective, energy, '04:17', 0) +
+      '<div class="sas-status' + stateClass + '">SAS B4<em>' + state + '</em></div>' +
+      '<span class="reticle" aria-hidden="true"></span>' + control + detail + feedback();
   }
-  function startManual(seconds) {
+  function stopManual() {
     clearInterval(manualTimer);
-    manualSeconds = seconds;
+    manualTimer = null;
+    manualSeconds = 0;
+  }
+  function startManual() {
+    if (views[current][0] !== 'airlock' || sasPowered || manualSeconds > 0) return;
+    message = '';
+    denied = false;
+    manualSeconds = 20;
     render();
     manualTimer = setInterval(() => {
       manualSeconds -= 1;
       if (manualSeconds === 0) {
-        clearInterval(manualTimer);
-        sasPowered = true;
-        render();
+        powerSas();
       } else {
         const progress = content.querySelector('progress');
         progress.value = 20 - manualSeconds;
@@ -271,19 +349,58 @@
       }
     }, 1000);
   }
-  function changeView(view) {
-    clearInterval(manualTimer);
+  function powerSas() {
+    stopManual();
+    sasPowered = true;
+    denied = false;
+    message = 'Sas en service.';
+    render();
+  }
+  function releaseManual() {
+    if (manualTimer === null) return;
+    stopManual();
+    message = 'Commande manuelle interrompue.';
+    render();
+  }
+  function changeView(view, nextMessage = '') {
+    stopManual();
     dialog.hidden = true;
     current = view;
-    sasPowered = false;
-    manualSeconds = 0;
-    if (view === 'sas') startManual(12);
-    else render();
+    denied = view === 'sasDenied';
+    message = denied ? deniedText : nextMessage;
+    if (view === 'sasManual') manualSeconds = 12;
+    render();
+  }
+  function jumpTo(view) {
+    batteryTaken = !['menu', 'explore', 'pickup', 'sasDenied', 'sasManual'].includes(view);
+    energy = view === 'sas' ? 35 : batteryTaken ? 15 : 20;
+    sasPowered = ['firstGroup', 'group', 'end'].includes(view);
+    changeView(view, view === 'group' ? 'G1 évacué.' : '');
   }
   function interact(command) {
-    if (command === 'play') changeView('explore');
+    if (command === 'play') jumpTo('explore');
+    if (command === 'corridor') changeView('pickup');
+    if (command === 'take' && !batteryTaken) {
+      batteryTaken = true;
+      energy += 25;
+      message = 'Batterie : +25. Réserve 45/100.';
+      render();
+    }
+    if (command === 'approach') changeView('sas');
+    if (command === 'pay' && !sasPowered && manualTimer === null) {
+      if (energy >= 30) {
+        energy -= 30;
+        powerSas();
+      } else {
+        denied = true;
+        message = deniedText;
+        render();
+      }
+    }
+    if (command === 'findFirst') changeView('firstGroup');
+    if (command === 'sendFirst') changeView('group', 'G1 évacué.');
     if (command === 'send') changeView('end');
-    if (command === 'menu' || command === 'exit') changeView('menu');
+    if (command === 'menu' || command === 'exit') jumpTo('menu');
     if (command === 'quit') {
       dialog.hidden = false;
       dialog.querySelector('[data-action=stay]').focus();
@@ -292,37 +409,51 @@
       dialog.hidden = true;
       content.querySelector('[data-action=quit]').focus();
     }
-    if (command === 'manual' && !sasPowered) {
-      if (manualSeconds > 0) {
-        clearInterval(manualTimer);
-        manualSeconds = 0;
-        render();
-      } else {
-        startManual(20);
-      }
-    }
   }
   document.querySelector('.tabs').addEventListener('click', event => {
     const button = event.target.closest('[data-view]');
-    if (button) changeView(button.dataset.view);
+    if (button) jumpTo(button.dataset.view);
   });
   viewport.addEventListener('click', event => {
     const button = event.target.closest('[data-action]');
     if (button) interact(button.dataset.action);
   });
-  document.getElementById('width').addEventListener('click', event => {
-    const active = viewport.classList.toggle('narrow');
-    event.currentTarget.setAttribute('aria-pressed', String(active));
-    event.currentTarget.textContent = active ? 'Revenir à 1280 px' : 'Tester à 920 px';
+  viewport.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.target.closest('[data-action="manual"]')) return;
+    viewport.setPointerCapture(event.pointerId);
+    startManual();
+  });
+  viewport.addEventListener('pointerup', releaseManual);
+  viewport.addEventListener('pointercancel', releaseManual);
+  window.addEventListener('blur', releaseManual);
+  const widthControl = document.getElementById('width');
+  function setNarrow(active) {
+    viewport.classList.toggle('narrow', active);
+    widthControl.setAttribute('aria-pressed', String(active));
+    widthControl.textContent = active ? 'Revenir à 1280 px' : 'Tester à 920 px';
+  }
+  widthControl.addEventListener('click', () => {
+    setNarrow(widthControl.getAttribute('aria-pressed') !== 'true');
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !dialog.hidden) interact('stay');
     if (event.key.toLowerCase() !== 'e' || event.repeat || !dialog.hidden) return;
-    if (current === 'sas') interact('manual');
+    if (current === 'explore') interact('corridor');
+    if (current === 'pickup') interact(batteryTaken ? 'approach' : 'take');
+    if (views[current][0] === 'airlock') {
+      if (sasPowered) interact('findFirst');
+      else startManual();
+    }
+    if (current === 'firstGroup') interact('sendFirst');
     if (current === 'group') interact('send');
   });
-  const requestedView = new URLSearchParams(location.search).get('vue');
-  if (Object.hasOwn(views, requestedView)) changeView(requestedView);
+  document.addEventListener('keyup', event => {
+    if (event.key.toLowerCase() === 'e') releaseManual();
+  });
+  const params = new URLSearchParams(location.search);
+  const requestedView = params.get('vue');
+  setNarrow(params.get('largeur') === '920');
+  if (Object.hasOwn(views, requestedView)) jumpTo(requestedView);
   else render();
 </script>
 </body>

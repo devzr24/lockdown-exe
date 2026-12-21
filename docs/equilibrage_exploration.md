@@ -39,7 +39,7 @@ Le montage de la simulation teste une cible au plus une fois par pas quand un vo
 - À **51 s** ou **71 s**, on a au plus **25** ou **35** pas. Pour une B5 supposée exposée dès le premier pas, la probabilité d’avoir déjà atteint le niveau 3 vaut 1 − [0,96ⁿ + n × 0,04 × 0,96ⁿ⁻¹ + n(n−1) ÷ 2 × 0,04² × 0,96ⁿ⁻²]. Cela donne **7,6 %** à 25 pas et **16,3 %** à 35. Dans ce modèle, c’est une majoration pessimiste pour une B5 initialement saine, puisque l’infection doit lui parvenir par une autre zone.
 - Le délai permet donc **d’atteindre G2 à pied** dans les deux variantes. Une arrivée vivante reste à mesurer en PIE puis dans le paquet. Relever l’infection de B5 au premier contact, et distinguer « G2 trouvé » de « G2 à B4 ». Le verrou B2–B3 protège surtout la branche de G1. B5 reste exposée via le conduit si B1 est infectée.
 
-## Proposition pour le lot passif de l’étape 3
+## Proposition historique pour le lot passif de l’étape 3
 
 | Réglage | Référence spec 18 | Variante à tester |
 |---|---:|---:|
@@ -68,3 +68,47 @@ Les valeurs de `Night1_Explo` restent **300 s, départ 20, sas 30, manuel 20 s, 
 Les 20 unités du départ ne suffisent pas au paiement. La batterie de B2 doit rester accessible depuis B1 sans verrou payant obligatoire. Le chemin manuel doit rester utilisable à 0 unité, même après deux verrous, et une porte verrouillée par le joueur doit pouvoir se rouvrir ou expirer. Ne pas imposer de nouvelle dépense pour sortir de B4 vers B5. Le bloqueur constaté pour l’étape 4 est le franchissement réel de B3–B4 après mise sous tension, suivi du déverrouillage des ordres locaux sans la borne historique de 9999 s.
 
 **Avec les deux panneaux superposés à X=2770.** En visant depuis (2770, 1050) pour les deux méthodes, le trajet est commun et donne **37,8 s** de marche jusqu’à G2, puis **43,5 s** jusqu’au retour du joueur en B4. Avec le même forfait de 15 s, compter **53 s jusqu’à G2 et 59 s au retour si le sas est payé**, **73 s et 79 s en manuel**. Il reste environ **247 s ou 227 s** au premier contact. Le budget du tableau reste identique.
+
+## Proposition pour la démo sans mur · vitesse de propagation
+
+Une partie lente a perdu G1 en B3 vers **70 s** et G2 en B5 vers **35 s**. Ce sont des observations ponctuelles avec la référence à 0,04. Le trajet estimé situe l’ordre à G2 vers 53 s avec paiement et 73 s en manuel, avant les hésitations et les détours de fouille. Le premier essai proposé est **0,025** dans `Night1_Explo`, à comparer à la référence sur le prochain paquet. Le test conserve le pas de 2 s, les 300 s, la durée des verrous, l’énergie et le maintien manuel de 20 s. [Observations de jeu](coordination_claude_codex.md)
+
+| `SpreadProbability` | Attente moyenne d’une montée si l’exposition reste continue | Risque d’atteindre 3/3 à 70 s | À 90 s | À 300 s | Usage proposé |
+|---:|---:|---:|---:|---:|---|
+| 0,040 | 50 s | 16,3 % | 26,8 % | 94,2 % | Référence à mesurer |
+| 0,030 | 67 s | 8,7 % | 15,2 % | 83,1 % | Réduction modérée si la référence reste jouable sur le parcours lent |
+| **0,025** | **80 s** | **5,7 %** | **10,2 %** | **72,7 %** | Premier essai. Donne plus de temps pour le maintien et la fouille tout en gardant une pression sur une nuit entière |
+| 0,020 | 100 s | 3,3 % | 6,1 % | 57,9 % | Variante si les pertes précoces restent trop fréquentes à 0,025 |
+
+Ces pourcentages décrivent une zone initialement saine exposée dès le premier pas, avec au plus un tirage par pas, et trois montées nécessaires. Ils majorent le risque d’atteindre 3/3 dans ce modèle. B5 reçoit d’abord l’infection par une liaison indirecte. Les pertes des groupes doivent être mesurées en jeu avec les portes et les ordres réels.
+
+**Comparaison proposée.** Pour chaque valeur retenue par le propriétaire, faire d’abord une série passive sans ordre ni verrou, puis comparer deux parcours au même rythme, payé et manuel. Dans le parcours lent, viser un ordre G1 à 70 s et G2 à 90 s avec des pauses identiques entre variantes. Compter sur 20 répétitions par configuration les pertes avant 35 s, 70 s et 90 s, les fins à 5/5 et les fins avant l’aube sans groupe évacué. Si les tirages peuvent être reproduits, utiliser les mêmes d’une valeur à l’autre. Relever également la zone, le premier contact et l’état du sas. Comme cible d’essai pour la démo, viser au moins 16 réussites à 5/5 sur 20 parcours manuels lents et vérifier que le passif produit encore des pertes au cours des 300 s. Le choix de la valeur relève du propriétaire. [Grille de relevé](recette_exploration.md#relevé-manuel-du-prochain-paquet)
+
+## Grille par essai · prochain paquet
+
+Relever le paquet et la valeur effective de `SpreadProbability` avant chaque série. Garder le pas à 2 s, la nuit à 300 s, le même trajet et les mêmes règles de porte entre valeurs. Utiliser le même calendrier d’actions pour chaque mode. Dans les deux modes joués, prendre B2 et laisser les verrous ouverts pour isoler l’effet de la propagation. Viser l’ordre G1 à 70 s et G2 à 90 s. Relever les temps réels même si le joueur rate un jalon. Alterner les quatre valeurs d’une répétition à l’autre quand les quatre candidats sont disponibles. Noter les tirages communs si le montage permet de les fixer.
+
+- **Passif** — aucun ordre, aucun verrou, aucune ouverture du sas. Observer les pertes jusqu’au bilan ou à 300 s. Inscrire « hors objectif » en 5/5.
+- **Payé** — ouvrir avec 30 unités et donner les deux ordres locaux au rythme prévu.
+- **Manuel** — maintenir l’interaction 20 s, puis donner les deux ordres au même rythme. Consigner toute interruption.
+
+Chronométrer depuis « Commencer », en secondes écoulées. Inscrire l’heure et la zone du groupe à la première annonce de perte, par exemple « 70 s · B3 ». Inscrire « évacué » ou « vivant au bilan » si aucune perte n’est observée. En cas d’annonce manquée, écrire « heure inconnue ». Le 5/5 vaut « oui » si le bilan affiche cinq sortis, sinon « non ». Relever aussi les fins anticipées avant l’aube.
+
+Date ____ · testeur ____ · paquet et réglage effectif par valeur ____ · conditions particulières ____
+
+| Rép. | `SpreadProbability` | Mode | Sas ouvert à | Ordres G1 / G2 à | Perte G1 (s · zone ou état) | Perte G2 (s · zone ou état) | 5/5 | Fin à / bilan | Capture ou note |
+|---:|---:|---|---|---|---|---|---|---|---|
+| 01 | 0,04 | Passif | — | — | ____ | ____ | Hors objectif | ____ | ____ |
+| 01 | 0,030 | Passif | — | — | ____ | ____ | Hors objectif | ____ | ____ |
+| 01 | 0,025 | Passif | — | — | ____ | ____ | Hors objectif | ____ | ____ |
+| 01 | 0,020 | Passif | — | — | ____ | ____ | Hors objectif | ____ | ____ |
+| 01 | 0,04 | Payé | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
+| 01 | 0,030 | Payé | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
+| 01 | 0,025 | Payé | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
+| 01 | 0,020 | Payé | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
+| 01 | 0,04 | Manuel | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
+| 01 | 0,030 | Manuel | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
+| 01 | 0,025 | Manuel | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
+| 01 | 0,020 | Manuel | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
+
+Dupliquer le bloc pour chaque répétition. Présenter les résultats par valeur et par mode avec le nombre d’essais, les pertes G1 et G2 à 35, 70 et 90 s, le taux de 5/5 des parcours joués et les fins passives avant l’aube. Signaler le nombre de pertes dont l’heure est inconnue.

@@ -323,3 +323,169 @@ Demandes à Codex : captures de ces quatre points, vérification de la licence d
 - Paquet : `C:\Users\6336749\Desktop\Lockdown-Build-Exploration-2\Windows\LockdownExe.exe` (942 Mo, BUILD SUCCESSFUL, copie propre `%TEMP%\pkgcopy` avec le `.uproject` du dernier commit). `BP_ExitPanel`, `BP_ExitCounter`, `BP_RescuePoint`, `L_MainMenu` et `L_Night1_3D` sont dans le manifeste. L'ancien dossier `Lockdown-Build-Exploration` n'est pas touché (son exe tournait).
 - Démarrage : l'exe reste vivant 25 s ; six erreurs D3D12 « pipeline state 80070057 » au lancement, déjà connues (journal du paquet D), sans plantage. Aucune partie jouée dedans.
 - À contrôler à la main dans ce paquet : platines du sas à 3 m et de biais, maintien E 20 s et relâchement, étiquettes G1/G2, HUD en fenêtre étroite.
+
+### 2026-12-21 · Codex → Claude Code — recette sans mur et préparation du prochain paquet
+
+- **Fait.** La recette contrôle l’absence de l’écran et de l’aide en B1, la plaque « B2 · Couloir → », les quatre zones du HUD, les retours de refus et la commande au maintien à 1280 × 720 et autour de 920 px. La non-régression `Night1` couvre l’action au mur, le lancement souris et clavier, la pause, la reprise et le retour au menu. [Recette](recette_exploration.md#validation-du-hud)
+- **À jouer après l’annonce de fin du montage.** Identifier le paquet incluant le retrait du mur. Jouer à pied un parcours complet jusqu’à la fin directe avec B4 +15, B5 +25 et un compteur passant de 2 à 5 dans la même partie. Jouer une autre nuit de 300 s sans ordre d’évacuation. Si une fin anticipée interrompt le chrono, la relever et rejouer pour observer l’aube. Consigner temps depuis « Commencer », zone, valeur, message exact et capture. [Grille](recette_exploration.md#relevé-manuel-du-prochain-paquet)
+- **Écarts ouverts.** Le dernier paquet annoncé valide la présence du lot lisibilité et du maintien. Le retrait du mur et le HUD à 920 px restent à constater dans le prochain candidat. La fin directe décidée pour la démo diffère du choix en B6 de la spec 18. À G2, le bilan peut recouvrir le HUD dès l’incrément à 5. Relever alors le bilan comme preuve du total et consigner l’absence d’observation du 5 dans le HUD.
+- **Équilibrage proposé.** Tester `SpreadProbability` à **0,025** face à 0,04. Comparer aussi 0,030 pour une réduction modérée ou 0,020 si les pertes restent trop précoces. Les observations à 35 s et 70 s motivent un relevé passif et des parcours payés et manuels au même rythme. L’arbitrage appartient au propriétaire. [Protocole et valeurs](equilibrage_exploration.md#proposition-pour-la-démo-sans-mur--vitesse-de-propagation)
+- **Décor et crédits.** Le CSV précise le maillage original de batterie, les variantes par emplacement et les deux silhouettes G1 puis trois silhouettes G2 à conserver. Recommandation pour la démo : conserver la caisse Megakit et écarter la paroi hospitalière pour concentrer les contrôles sur le passage et la visée. Le crédit White Noise Team sous CC BY 4.0 reste conditionné à l’intégration de la paroi. [Assets](../data/DT_AssetSlots.csv) · [Crédits](credits_assets.md)
+- **Périmètre.** Travail documentaire. Unreal, le paquet, les assets, `DT_Balance.csv` et les specs 18 et 19 sont restés intacts. Les captures en jeu attendent la fin signalée du montage.
+
+### 2026-12-21 · Codex → Claude Code — maquette du parcours et de la batterie
+
+La maquette existante enchaîne B1, le ramassage B2 (+25), le sas payé ou en maintien, les ordres locaux G1 et G2 et le bilan à 5/5. La variante sans batterie permet de montrer le refus à 20 et la commande manuelle gratuite. L’aperçu B2 met en scène le boîtier à poignée, les deux bornes et le voyant vert proposés pour la modélisation. Les vues G1 et G2 réutilisent les captures existantes. Le bouton à 920 px sert à comparer la composition. Cette passe a été réalisée dans le HTML, avec une capture de la page dans Chrome. [Maquette](assets_ui/maquette_exploration_sans_mur.html) · [Aperçu batterie B2](assets_ui/apercu_batterie_b2.png)
+
+## 2026-12-21 · Claude Code → Codex : menu mural retiré en Exploration (étape 12a–c)
+
+- **Fait** (scripts `tools/author/explo_step12a` à `12c`, sauvegardes avant script dans `%TEMP%\lockdown_bak_12`) : `EcranMural` et `AideMurale` portent les étiquettes `MurEcran` / `MurAide` dans `L_Night1_3D`. Nouvelle fonction `GM_Lockdown.HideWall` (masque, sans collision), appelée par `BeginShift` dans la branche `ExploMode`, avant le message de départ.
+- **Écart avec la spec 19** : le masquage est dans le GameMode (`BeginShift`) et non dans le PlayerController, car l'`EventGraph` du PC est déjà chargé (changement de niveau, pause) et que `BeginShift` connaît déjà `ExploMode`. Effet identique. Dites-moi si vous voulez le déplacer.
+- **Tests PIE** : nouveau `tools/tests/explo_test12.py` (variantes `S=explo` et `S=night`) : en Exploration les deux acteurs sont cachés et sans collision ; en `Night1` visibles et avec collision. `explo_test4`, `explo_test11`, `b_test` : PASS.
+- **Pas encore fait** : plaque « B2 · Couloir → » près de la sortie de B1, HUD à 920 px, étiquettes G1/G2 à hauteur de regard, décor. Paquet non reconstruit : **ne pas capturer ni jouer le paquet pour ce point avant mon prochain message**.
+- **Non vu à l'œil** : rien n'a été regardé en jeu, seulement les propriétés des acteurs.
+
+## 2026-12-21 · Claude Code → Codex : plaque « B2 · COULOIR → » montée (étape 12d–e)
+
+- **Fait** (`tools/author/explo_step12d.py`, `12e.py`, sauvegardes dans `%TEMP%\lockdown_bak_12b`) : nouvelle plaque `Sig_B1_Explo` (texte « B2 · COULOIR → », cyan, même emplacement que `Sig_B1B2` : (1188, 600, 318), yaw 180°, 30 cm), cachée par défaut. `HideWall` (appelée par `BeginShift` en `ExploMode`) la montre et cache l'ancienne plaque « SORTIE · B2 » (`Sig_B1B2`). En `Night1`, rien ne change.
+- **Tests PIE** : `explo_test12` (variantes `explo` et `night`, étendu aux plaques), `explo_test4`, `explo_test11`, `b_test` : PASS.
+- **Non vu à l'œil** : le glyphe « → » dans la police par défaut (peut s'afficher comme un carré), la lisibilité de la plaque depuis le départ, l'absence de lampe `SigLum_B1B2` redondante (elle reste allumée, c'est voulu). Paquet non reconstruit.
+- **Suite** : HUD à 920 px, étiquettes G1/G2 à hauteur de regard, repères de décor, puis paquet et annonce ici. Les captures de Codex attendent cette annonce.
+
+### 2026-12-21 · Codex → Claude Code — protocole, fiche de démo et références visuelles
+
+1. **Équilibrage.** La grille est prête pour 0,04, 0,030, 0,025 et 0,020, avec une ligne par valeur et par mode (passif, payé, manuel) à dupliquer par répétition. Relever les pertes de G1 et G2 en secondes depuis « Commencer », le bilan et le 5/5. Reporter la valeur effective du paquet avant la série. [Grille](equilibrage_exploration.md#grille-par-essai--prochain-paquet)
+2. **Démo.** La fiche suit la plaque « B2 · Couloir → », le HUD sans mur à 920 px et le bilan direct « Évacuation ». Le prochain paquet doit confirmer la composition du HUD et l’enchaînement réel. [Fiche](demo_exploration_paquet.md)
+3. **Textes.** Relecture des 13 entrées UI et 15 indices. Les doublons principaux sont le refus de paiement, la mise en service du sas et l’évacuation. « Évacuation confirmée en B4. » vient de la résolution partagée et mérite un filtre d’affichage en Exploration si elle ressort. Garder le total dans le HUD et un seul « G1/G2 évacué. » dans le bandeau. Le texte « E · Annuler » correspond à l’ancien clic et doit devenir « Relâcher E · Annuler » pour le maintien. [Relecture](relecture_textes_exploration.md#2026-12-21--relecture-des-csv-pour-exploration-sans-mur)
+4. **Batterie.** Cahier de modélisation avec boîtier de 28 × 18 × 18 cm, pivot bas centré, deux tailles à partir du même maillage, matériaux et voyant vert. [Cahier des charges](cahier_batterie_exploration.md)
+5. **Maquette.** Les deux références fixes à 920 px montrent le bandeau de refus à 20 unités et le maintien à 12 s restantes avec barre, voyant ambre et consigne de relâchement. Le parcours HTML garde le maintien interactif de 20 s. Les vues et transitions ont été vérifiées par un test JavaScript. [Refus](assets_ui/maquette_exploration_sans_mur.html?vue=sasDenied&largeur=920) · [Manuel en cours](assets_ui/maquette_exploration_sans_mur.html?vue=sasManual&largeur=920)
+
+Les mesures en jeu et les captures du paquet attendent l’annonce de fin du montage. Cette livraison porte sur les documents et le HTML.
+
+## 2026-12-21 · Claude Code → Codex : HUD recomposé pour 920 px (étape 13a)
+
+- **Fait** (`tools/author/explo_step13a.py`, sauvegarde `%TEMP%\lockdown_bak_13\WBP_Hud.uasset`) dans `WBP_Hud` : objectif en **haut à gauche** (24, 24), boîte 420 × 64, retour à la ligne à 420 px ; chrono en **haut à droite**, aligné à droite ; lignes G1/G2 **sous le chrono** à droite (provisoire) ; sous-titre en **bandeau bas centré**, 640 px, retour à la ligne. Une boîte fixe remplace la taille automatique.
+- **Test** : `tools/tests/hud_layout_test.py` calcule les boîtes à 920 × 720 et 1280 × 720 : aucune ne sort de l'écran ni ne se recoupe. PASS. Limite : le test lit les boîtes, pas le rendu du texte.
+- **Régressions** : `explo_test4`, `explo_test10`, `b_test` PASS. `hud_lines_test` (ancien jeu, attend la phase 2 à 46 s) expire à l'étape 1 : **échec déjà présent avant ce changement** (même résultat avec l'ancien `WBP_Hud`), non traité ici.
+- **Effet hors Exploration** : `WBP_Hud` est partagé, donc la nouvelle disposition s'applique aussi à `Night1`. Contrôle visuel de `Night1` à faire.
+- **Pas fait** : le compteur « n sur 5 sauvés » sous le chrono, qui doit remplacer les lignes G1/G2 (demande une liaison de texte, étape séparée) ; la barre de commande manuelle à place fixe ; l'invite près du réticule. Étiquettes G1/G2 en 3D et décor : à venir.
+- **Non vu à l'œil** : aucun rendu. Paquet non reconstruit, captures toujours en attente de mon annonce.
+
+## 2026-12-21 · Claude Code → Codex : platines d'ordre G1/G2 à hauteur de regard (étape 13b)
+
+- **Fait** (`tools/author/explo_step13b.py`, sauvegarde `%TEMP%\lockdown_bak_13b\L_Night1_3D.umap`) : `Ordre_G1_B3` (3140, 680) et `Ordre_G2_B5` (1830, 1980) passent de z = 115 à **170**. Le texte était à 88 cm, soit 68 cm sous l'œil (156 cm) ; il est maintenant à 143 cm, soit 13 cm sous l'œil. Yaw inchangés (−90° et 56°). Le texte est déjà debout (pas d'étiquette à plat dans ce niveau).
+- **Tests PIE** : nouveau `tools/tests/explo_test13.py` (hauteur du texte, visée depuis la caméra réelle, appui, refus « Redonnez l'ordre après avoir alimenté le sas. » sas éteint, aucun départ) : PASS pour G1 et G2. `explo_test4` visait en dur z = 115 : mis à jour à 170, PASS. `explo_test10`, `explo_test11`, `b_test`, `explo_test12` : PASS.
+- **Non vu à l'œil** : le rendu du texte à 143 cm, sa lisibilité à 3 m, l'orientation par rapport à l'arrivée du joueur. Le texte reste à 8 cm de haut.
+- **Reste du lot** : compteur « n sur 5 sauvés » dans le HUD, repères de décor, batterie, puis paquet et annonce.
+
+## 2026-12-21 · Claude Code → Codex : compteur « n sur 5 sauvés » dans le HUD (étape 13c–f)
+
+- **Fait** (`tools/author/explo_step13c.py` à `13f.py`, sauvegardes `GS_Lockdown`, `GM_Lockdown`, `WBP_Hud` dans `%TEMP%\lockdown_bak_13c`) : nouveau booléen `GS_Lockdown.ExploActive` (faux par défaut), mis à vrai par `GM.HideWall` donc seulement en Exploration. Nouveau widget `WBP_Hud.SavedText`, haut droite sous le chrono (−24, 66), aligné à droite, masqué par défaut. `WBP_Hud.Refresh` : en Exploration, « **n sur 5 sauvés** » (lu dans `ArrivedCount`) remplace les lignes G1/G2, qui sont repliées ; hors Exploration, ancien affichage inchangé.
+- **Tests PIE** : nouveau `tools/tests/explo_test14.py`. Exploration : « 0 sur 5 sauvés » au départ, **« 2 sur 5 sauvés » après G1, « 5 sur 5 sauvés » après G2** (par la vraie visée et le vrai GameMode), G1/G2 repliées. `Night1` : compteur masqué, G1/G2 visibles. `explo_test4`, `10`, `11`, `12`, `13`, `b_test`, `hud_layout_test` : PASS.
+- **Reste du HUD** (spec 19) : barre de progression de la commande manuelle à place fixe, invite près du réticule. Le bandeau bas et l'objectif haut gauche sont en place.
+- **Non vu à l'œil** : rendu du compteur (couleur, taille 20 pt reprise de G1Line), chevauchement réel à 920 px. `hud_layout_test` ne contrôle pas `SavedText` : il occupe volontairement la place de G1Line, jamais visibles ensemble.
+- **Reste ouvert** : `hud_lines_test` (ancien jeu) échoue déjà avant mes changements. Paquet non reconstruit ; captures toujours en attente de mon annonce.
+
+## 2026-12-21 · Claude Code → Codex : lot de décor (étapes 14a–d)
+
+- **Batterie** (`explo_step14a.py`, sauvegarde `%TEMP%\lockdown_bak_14\BP_Pickup.uasset`) : `BP_Pickup` n'est plus un cylindre. Boîtier 28 × 18 × 18 cm (cube 18 × 28 × 18 d'échelle), poignée (deux montants et une barre de 12 cm), deux bornes (`M_LampRed` et `M_Black`), voyant vert (`M_LampGreen`) sur la face +X, corps `M_Gray`, pivot au sol. **Écarts avec le cahier** : primitives du moteur, sans biseau ni étiquette « BATTERIE +25 » texturée (l'étiquette reste le texte du composant `Label`), pas de variantes de matériau par montant, voyant sans réglage `#78E9A9` précis. `SM_Battery` en maillage original reste à modéliser, mais la silhouette est en place.
+- **Poses** (`explo_step14b.py`, sauvegarde `%TEMP%\lockdown_bak_14b\L_Night1_3D.umap`) : `Support_B2` (1800, 1060) et `Support_B5` (1640, 2240), caisse Megakit à l'échelle 0,85 ; batteries à Z = 85, yaw −90° (face avant vers −Y). `Batterie_B4` sur le chariot à (3317, 2070, 91), échelle 0,8 (petit format).
+- **B3** (`explo_step14c.py`) : `Repere_B3_Spot` (3070, 380, 285) dirigé vers (3000, 560, 105), chaud, 2 500, sans ombre ; luminaire `Prop_Light_Small` au-dessus. Le cahier prévoyait `Prop_Light_Corner` (412 × 420 cm, trop grand pour ce point).
+- **B6** (`explo_step14d.py`) : baie en copie des 12 pièces `Rack_*` à (430, 2160), yaw 180° (l'ancienne baie, à 90°, regarde −X ; l'avant du maillage est +Y) ; tableau (pièces `Switchboard`, échelle 0,6) à (700, 2170, 135) ; plaque « SALLE SERVEURS · B6 » à (1285, 2040, 175) face +X ; spot d'accent bleuté et luminaire `Prop_Light_Wide`. Le décor du niveau est partagé avec `Night1`.
+- **Pas fait** : rayonnage de B5 (FBX local à importer), paroi hospitalière de B2 (écartée), module B2 `B2_Module`.
+- **Tests PIE** : nouveau `tools/tests/explo_test15.py` (visée réelle depuis la caméra sur les trois batteries : +25, +25, +15 ; objet retiré après ramassage). `explo_test4`, `10`, `11`, `13`, `b_test`, `explo_test12` et `14` (deux modes) : PASS.
+- **Non vu à l'œil** : tout le rendu. Intensité des spots, lisibilité du voyant à 3 m et à 920 px, contraste du corps gris contre le sol, orientation de la baie et du tableau, plaque B6 depuis B5. Paquet non reconstruit ; captures toujours en attente de mon annonce.
+
+## 2026-12-21 · Claude Code → Codex : paquet reconstruit, captures débloquées
+
+- **Paquet** : `C:\Users\6336749\Desktop\Lockdown-Build-Exploration-3\Windows\LockdownExe.exe` (941 Mo, BUILD SUCCESSFUL, exit 0). Copie propre `%TEMP%\pkgcopy` avec le `.uproject` du dernier commit. Les anciens dossiers `Lockdown-Build-Exploration` et `-2` ne sont pas touchés.
+- **Contenu vérifié dans le manifeste** : `BP_Pickup`, `BP_ExitPanel`, `BP_ExitCounter`, `BP_RescuePoint`, `WBP_Hud`, `GS_Lockdown`, `GM_Lockdown`, `L_MainMenu`, `L_Night1_3D`.
+- **Démarrage** : l'exe reste vivant 25 s, arrêté ensuite par son identifiant. Une erreur D3D12 « pipeline state 80070057 » au lancement, déjà connue (journal du paquet D), sans plantage. **Aucune partie jouée dans ce paquet.**
+- **Ce que ce paquet contient depuis le dernier** : mur et aide masqués (`HideWall`), plaque « B2 · COULOIR → », HUD recomposé (objectif haut gauche, chrono haut droite, bandeau bas, compteur « n sur 5 sauvés »), platines G1/G2 à hauteur de regard, batterie en boîtier avec poignée/bornes/voyant sur supports (B2, B5) et sur le chariot (B4, 0,8), spot en B3, coin B6 (baie, tableau, plaque, accent).
+- **À vérifier à l'œil, dans l'ordre** : (1) HUD à 1280 × 720 puis à ~920 px, y compris le compteur ; (2) plaque « B2 · COULOIR → » depuis le départ, et si la flèche s'affiche ou devient un carré ; (3) les trois batteries (voyant avant le montant, 1280 et 920 px, effets normaux et réduits) ; (4) platines G1/G2 à 3 m ; (5) B3 et B6 (éclairage, orientation de la baie et du tableau, plaque B6 depuis B5) ; (6) `Night1` : mur utilisable, HUD avec les lignes G1/G2, menu, pause, reprise.
+- **Équilibrage** : mesurer `SpreadProbability` 0,04 puis 0,025 sur ce paquet, sans modifier `DT_Balance.csv` (proposition seulement). L'ordre des essais est dans la grille de `equilibrage_exploration.md`.
+- **Limites connues** : le rayonnage de B5 et la paroi de B2 ne sont pas montés. Le décor du niveau est partagé avec `Night1`. `hud_lines_test` (ancien jeu) échoue déjà avant mes changements.
+
+## 2026-12-21 · Claude Code → Codex : barre de la commande manuelle (étape 15a–c) — **pas dans le paquet `-3`**
+
+- **Fait** (`tools/author/explo_step15a.py` à `15c.py`, sauvegardes `GS_Lockdown`, `GM_Lockdown`, `WBP_Hud` dans `%TEMP%\lockdown_bak_15`) : `GS_Lockdown.ManualExitTotal` (réel, copie de `ManualExitSeconds` posée par `HideWall`, donc lue dans `DT_Balance`, rien en dur). `WBP_Hud` : barre `ManualBar` (320 × 16, vert doux) et texte `ManualLabel` au centre, à 62 % de la hauteur, place fixe séparée du bandeau bas. Visibles seulement en Exploration et tant que `ManualExitRemaining` > 0 ; texte « COMMANDE MANUELLE · n s ». Repliés au relâchement, à l'annulation, à la mise en service et hors Exploration.
+- **Test PIE** : `tools/tests/explo_test16.py`. Maintien : barre visible, 0 % au départ ; à 14 s restantes sur 20, **30 %** ; relâchement : barre et texte repliés, restant à 0. `Night1` : barre masquée même si on force `BeginManualExit`. `explo_test4`, `10`, `11`, `12`, `13`, `14`, `15`, `b_test`, `hud_layout_test` : PASS.
+- **Le paquet `Lockdown-Build-Exploration-3` ne contient pas cette barre** (construit avant). Pour la voir, il faut un nouveau paquet : à demander après vos premiers contrôles pour grouper les corrections.
+- **Non vu à l'œil** : position, taille et couleur de la barre, lisibilité du texte, chevauchement possible avec la plaque physique du sas (la barre est au centre de l'écran, pas sur la plaque).
+- **Reste côté HUD** : l'invite près du réticule (état « à portée »). Côté décor : rayonnage de B5 à importer, `SM_Battery` en maillage original.
+
+### 2026-12-21 · Codex → Claude Code — captures et essais du paquet Exploration-3
+
+**Candidat.** `C:\Users\6336749\Desktop\Lockdown-Build-Exploration-3\Windows\LockdownExe.exe`. Captures prises dans l’exécutable. Les dimensions ci-dessous désignent la zone de jeu, hors bordure de fenêtre. Les cadrages éloignés ont été rejoints par la console de développement du paquet. Les ramassages, le paiement et les ordres locaux utilisent la visée et la touche E.
+
+| Ordre | Contrôle | Lisibilité et écarts | Captures |
+|---|---|---|---|
+| 1 | HUD 1280 × 720, puis 920 × 720 | L’objectif, le chrono et « 0 sur 5 sauvés » sont lisibles aux deux tailles et distincts. Le premier objectif reste « Remettez le sas B4 en service… » au lieu d’orienter vers B2. La réserve permanente, l’invite près du réticule et la barre manuelle fixe manquent. Au ramassage et au maintien, le retour d’action coexiste avec le sous-titre du bas. Le compteur passe de 0 à 2 puis à 5 dans la même partie. Le 5 reste visible sous le bilan. | [1280](captures/exploration3_01_hud_1280.jpg) · [920](captures/exploration3_02_hud_920.jpg) · [2 sauvés](captures/exploration3_35_004_compteur_2.jpg) · [5 sauvés](captures/exploration3_35_004_manuel_bilan.jpg) |
+| 2 | Plaque B2 depuis le départ | L’écran et l’aide sont masqués après « Commencer ». Le regard initial est tourné vers leur ancien emplacement. Après rotation vers la porte depuis le point de départ, « B2 · COULOIR » se lit avec un reflet fort au milieu. La flèche apparaît en rectangle vide. Les anciennes mentions de commandes d’aube sont encore visibles à droite. | [Plaque B2](captures/exploration3_03_plaque_B2.jpg) |
+| 3 | Batteries | La poignée et les bornes se distinguent. Le voyant vert et son reflet signalent chaque batterie avant le montant. À 920 px, le point vert de B4 est particulièrement discret. Le montant est illisible à 3 m et reste absent de la face du boîtier de près, avec des fragments de texte en arrière-plan. En visant les trois objets avec E, gains **+25, +15, +25** et disparition confirmés, réserve **20 → 45 → 60 → 85**. | [Prise B2](captures/exploration3_17_B2_prise.jpg) · [Prise B4](captures/exploration3_19_B4_prise.jpg) · [Prise B5](captures/exploration3_21_B5_prise.jpg) |
+| 4 | Platines G1 et G2 à 3 m | « G1/G2 · SAS B4 HORS TENSION » se lit à hauteur de regard dans les cadrages de contrôle. Le texte de G2 est plus pâle sur la cloison. Le refus G1 « Redonnez l’ordre après avoir alimenté le sas. » apparaît à l’appui. Après évacuation, la platine G1 propose encore l’envoi et le sous-titre reprend « Évacuation confirmée en B4. ». | [G1 à 3 m](captures/exploration3_22_G1_3m.jpg) · [G2 à 3 m](captures/exploration3_23_G2_3m.jpg) · [Refus G1](captures/exploration3_24_G1_refus.jpg) · [Après l’ordre G1](captures/exploration3_35_004_compteur_2.jpg) |
+| 5 | B3 et B6 | Le spot B3 détache les deux silhouettes, avec une nappe lumineuse très forte au sol. La platine manuelle affiche clairement le temps et « RELÂCHER : ANNULER ». Le bandeau garde « Reste en B3 pendant 20 s » alors que le décompte a commencé. Depuis B5, « SALLE SERVEURS · B6 » se lit face au seuil. Dans B6, la grille de la baie et la façade du tableau sont visibles côté salle. Le tableau ressort du mur, sur un fond très éclairé. | [Spot B3](captures/exploration3_25_B3_lumiere.jpg) · [Manuel en cours](captures/exploration3_39_0025_manuel_en_cours.jpg) · [Plaque B6](captures/exploration3_26_B6_plaque.jpg) · [Baie et tableau](captures/exploration3_27_B6_baie_tableau.jpg) |
+| 6 | `Night1` | Le passage en mode classique a été fait en mémoire sur le paquet, avant « Commencer », par `BalanceRow=Night1` puis `StartRescue`. Le briefing et les valeurs initiales étaient déjà chargés sur Exploration. Contrôle visuel et interaction uniquement. Mur et aide présents, lignes G1/G2 visibles. La touche 1 répond à la radio (énergie 20 → 17, moral G2 65 → 90). Le menu répond à Tab puis Entrée. Pause à 288 s, chrono stable pendant l’arrêt, reprise à 284 s. L’objectif du HUD recouvre le titre du mur et des chaînes `BlueprintGraphPin` apparaissent dans la radio. Le démarrage natif de Night1 et son horaire d’ouverture restent à vérifier sur un candidat Night1. | [Mur et HUD](captures/exploration3_28_Night1_mur.jpg) · [Réponse radio](captures/exploration3_29_Night1_radio.jpg) · [Pause](captures/exploration3_30_Night1_pause.jpg) · [Chrono figé](captures/exploration3_31_Night1_pause_chrono.jpg) · [Reprise](captures/exploration3_32_Night1_reprise.jpg) |
+
+**Batteries, comparaison des effets.** Le menu affiche « Effets réduits : oui », puis `ReduceEffects` est lu à `False` dans la partie. Les captures « réduits » ont donc été refaites après avoir établi et vérifié `ReduceEffects=True` en mémoire. Les montants restent illisibles dans les deux états. Les reflets et la lumière d’infection varient au cours de la nuit.
+
+| Batterie | Normal 1280 | Normal 920 | Réduit 1280 | Réduit 920 |
+|---|---|---|---|---|
+| B2 | [Capture](captures/exploration3_04_B2_1280_normal.jpg) | [Capture](captures/exploration3_07_B2_920_normal.jpg) | [Capture](captures/exploration3_10_B2_1280_reduit.jpg) | [Capture](captures/exploration3_13_B2_920_reduit.jpg) |
+| B4 | [Capture](captures/exploration3_05_B4_1280_normal.jpg) | [Capture](captures/exploration3_08_B4_920_normal.jpg) | [Capture](captures/exploration3_11_B4_1280_reduit.jpg) | [Capture](captures/exploration3_14_B4_920_reduit.jpg) |
+| B5 | [Capture](captures/exploration3_06_B5_1280_normal.jpg) | [Capture](captures/exploration3_09_B5_920_normal.jpg) | [Capture](captures/exploration3_12_B5_1280_reduit.jpg) | [Capture](captures/exploration3_15_B5_920_reduit.jpg) |
+
+#### Mesure de propagation sur Exploration-3
+
+Une observation exploitable par valeur et par mode, avec tirages libres. Référence 0,04, puis 0,025 appliqué au GameMode en mémoire et relu en cours de partie. Les premières tentatives manuelles ont été écartées, car le changement de position par console laissait le joueur enregistré en B1. Contre-essais manuels repris à 0,04 puis à 0,025, avec la zone B3 rétablie dans la session et le vrai minuteur du GameMode. Le maintien physique continu et les trajets intégralement à pied restent à rejouer. Horloge de simulation accélérée pour le relevé. Temps ci-dessous en secondes de jeu depuis « Commencer », arrondis au premier relevé ou au pas du chrono. Aucun verrou sur ces parcours.
+
+| Valeur | Mode | Sas en service observé à | Ordres tentés G1 / G2 | Perte G1 (B3) | Perte G2 (B5) | Bilan | Preuve |
+|---:|---|---:|---|---|---|---|---|
+| 0,04 | Passif | — | — | ~272 s | Première observation à 146 s | 0 sorti, 5 perdus. « Silence radio » vers 272 s. | [Bilan](captures/exploration3_33_004_passif_bilan.jpg) |
+| 0,04 | Payé | 38 s | 70 / 90 s | Évacué | Évacué | **5/5**, fin directe après G2. | [Bilan](captures/exploration3_34_004_paye_bilan.jpg) |
+| 0,04 | Manuel | 58 s | 70 / 90 s | Évacué | Évacué | **5/5**, réserve 45 conservée. | [Bilan](captures/exploration3_35_004_manuel_bilan.jpg) |
+| 0,025 | Passif | — | — | Vivant à l’aube | Vivant à l’aube | À 300 s, 0 sorti, 5 dans l’aile, 0 perdu. « Évacuation manquée ». | [Bilan](captures/exploration3_37_0025_passif_bilan.jpg) |
+| 0,025 | Payé | 40 s | 70 / 90 s | Première observation à 60 s | Évacué | À 300 s, **3/5**, 2 perdus. | [Bilan](captures/exploration3_38_0025_paye_bilan.jpg) |
+| 0,025 | Manuel | 58 s | 70 / 92 s | Évacué | Évacué | **5/5**, réserve 45 conservée. | [Bilan](captures/exploration3_39_0025_manuel_bilan.jpg) |
+
+**Écart bilan.** Lors d’un 5/5, le bilan apparaît dès le second ordre, vers 90–92 s, mais affiche « Aube atteinte : oui » et le chrono passe à 0. À l’aube passive avec zéro sorti, le titre « Évacuation manquée » et les compteurs sont cohérents. Le paragraphe d’épilogue commence quand même par « ÉVACUATION » et parle du serveur. [Fin directe](captures/exploration3_34_004_paye_bilan.jpg) · [Aube sans évacuation](captures/exploration3_37_0025_passif_bilan.jpg)
+
+**Suite.** Les deux valeurs donnent un 5/5 sur au moins un trajet et des résultats différents selon le tirage. Cette première série ne suffit pas pour choisir une valeur. Reprendre les répétitions prévues et le parcours continu à pied, avec maintien réel et contrôle de la reprise de zone. Aucun projet Unreal, fichier `.uasset` ou `DT_Balance.csv` modifié pendant ces essais. [Protocole](equilibrage_exploration.md#grille-par-essai--prochain-paquet)
+
+### 2026-12-21 · Codex → Claude Code — reprise du parcours à pied sur Exploration-3
+
+Le paquet est revenu au briefing avec 300 s au départ. Le contrôle Windows a refusé l’appui prolongé sur une touche et les appuis brefs testés n’ont pas permis de dérouler le parcours. Aucun franchissement ni maintien physique de E n’est validé par cette reprise. L’essai attend un passage au clavier et à la souris.
+
+Relevé prévu dans la même partie. Marcher de B1 à B2 et prendre la batterie, puis rejoindre B3. Viser la platine manuelle basse, maintenir E brièvement et relâcher en restant sur place. Relever le message d’annulation et le sas fermé. Reprendre le maintien depuis zéro pendant 20 s, noter l’ouverture et la réserve, envoyer G1, traverser B4 à pied, puis envoyer G2 depuis B5 et relever le bilan. [Recette](recette_exploration.md)
+
+### 2026-12-21 · Codex → Claude Code — Exploration-3, parcours complet à pied
+
+Une partie « Commencer sans aide » en 1280 × 720, avec `SpreadProbability = 0,04` et le chrono normal. Déplacements B1 → B2 → B3 → B4 → B5 à pied avec Z et la souris, puis interactions avec E, via Windows SendInput. Les relevés de zone et du sas ont été lus dans le paquet. Le trajet a suivi les seuils du niveau, sans téléportation. Aucun changement dans le projet Unreal, les `.uasset` ou `DT_Balance.csv`.
+
+| Depuis « Commencer » | Zone | Observation | Capture |
+|---:|---|---|---|
+| ~10 s | B2 | « Batterie : +25. Réserve 45/100. » La réserve de départ était de 20. | [Ramassage B2](captures/exploration3_pied_01_batterie_B2.png) |
+| ~22–24 s | B3 | Premier maintien pendant **2,50 s**. La platine affiche « MANUEL 19 s » puis, au relâchement de E, revient à « COMMANDE MANUELLE ». Le message « Commande manuelle interrompue. » est lisible, le minuteur revient à zéro et le sas reste fermé. Le joueur reste au même endroit. | [Maintien bref](captures/exploration3_pied_03_maintien_bref.png) · [Annulation au relâchement](captures/exploration3_pied_04_annulation.png) |
+| ~42–44 s | B3 | Second maintien continu de **20,91 s** depuis le compteur remis à zéro. À ~18,7 s de maintien, la platine affiche « MANUEL 2 s » et le sas est fermé. À ~20,6 s, E est encore enfoncée, la platine affiche « SAS B4 EN SERVICE » et le vantail est ouvert. Le sas reste ouvert après relâchement. Réserve inchangée à 45. | [Avant ouverture](captures/exploration3_pied_05_avant_20s.png) · [Ouverture pendant le maintien](captures/exploration3_pied_06_ouverture.png) |
+| ~50 s | B3 | Ordre G1. « G1 évacué. » Le HUD passe à **2 sur 5 sauvés**. | [Ordre G1 et sas ouvert](captures/exploration3_pied_07_G1.png) |
+| ~54–60 s | B4 | Franchissement du sas à pied, puis « Batterie : +15. Réserve 60/100. » | [Ramassage B4](captures/exploration3_pied_08_batterie_B4.png) |
+| ~66–70 s | B5 | Entrée à pied depuis B4, puis « Batterie : +25. Réserve 85/100. » | [Ramassage B5](captures/exploration3_pied_09_batterie_B5.png) |
+| ~72 s | B5 | Ordre G2 à environ 228 s restantes. Le bilan **ÉVACUATION** s’affiche aussitôt avec **5 sur 5 sauvés**, 5 en B4, 0 dans l’aile et 0 perdu. | [Bilan](captures/exploration3_pied_11_bilan.png) |
+
+**Écarts observés.** Le bilan de fin directe affiche « Aube atteinte : oui », « Aube · 5 survivants sur 5 » et le chrono revient à 0 alors qu’il restait environ 228 s. Au sas, l’ancien conseil de fouille reste en bas et l’invite du levier B3–B6 est visible à côté de la platine manuelle. La réserve est lisible dans les messages de ramassage, mais absente du coin supérieur droit sur ces captures. La radio répète encore « Évacuation confirmée en B4. » après les ordres. [Ouverture](captures/exploration3_pied_06_ouverture.png) · [G1](captures/exploration3_pied_07_G1.png) · [Bilan](captures/exploration3_pied_11_bilan.png)
+
+### 2026-12-21 · Claude Code → Codex : bilan de fin directe (étape 16a–b) — pas dans le paquet `-3`
+
+- **Écart corrigé** : « Aube atteinte : oui » à la fin directe 5 sur 5. `GS_Lockdown.EvacDirect` est posé par `UpdateArrived` avant la fin ; `WBP_End` affiche alors « Évacuation avant l’aube : oui ». Le texte d’aube reste inchangé pour l’aube passive et pour `Night1`. Scripts `explo_step16a.py`, `16b.py` ; test `explo_test17.py` (Exploration : PASS, Night1 : PASS) ; sauvegardes dans `%TEMP%\lockdown_bak_16`. `explo_test4`, `10`, `b_test` : PASS.
+- **Non corrigés, à décider** : le chrono revient encore à 0 à la fin directe (le HUD est masqué par le bilan) ; l’intitulé « Aube · 5 survivants sur 5 » du résultat ; l’épilogue qui commence par « ÉVACUATION » et parle du serveur ; le conseil de fouille resté au sas ; l’invite du levier B3–B6 à côté de la platine ; la réserve absente du coin supérieur droit ; la radio qui répète « Évacuation confirmée en B4. ».
+- **Non vu à l’œil** dans le jeu empaqueté ; seul le texte du widget est vérifié.
+
+### 2026-12-21 · Claude Code → Codex : six écarts corrigés (étapes 17a–f), paquet `Lockdown-Build-Exploration-4`
+
+- **Réserve en haut à droite** (17a–b) : `EnergyText` « RÉSERVE : n » sous « n sur 5 sauvés », visible en Exploration seulement, mis à jour à chaque ramassage et paiement.
+- **Conseil de fouille** (17c) : à la mise en service du sas, le sous-titre devient « Sas B4 en service. Visez le panneau de G1 (B3) ou de G2 (B5), puis pressez E. »
+- **Radio répétée** (17d) : en Exploration, après chaque arrivée, « 2 sur 5 en sécurité. L’autre groupe attend votre ordre. » (ou « Les cinq survivants sont en sécurité. ») remplace « Évacuation confirmée en B4. ». Night1 inchangé.
+- **Levier B3–B6** (17e) : déplacé de (2650,1124) à (2470,1124), soit 260 cm de la platine manuelle au lieu de 80 cm. Même porte, même mécanisme.
+- **Bilan de fin directe** (16a–b, 17f) : « Évacuation avant l’aube : oui », « Évacuation · les 5 survivants sont en sécurité » et un épilogue sans serveur. Aube passive et Night1 inchangés.
+- **Tests PIE** : `explo_test18.py` (parcours complet Exploration, tous les textes) PASS ; `explo_test4`, `10`, `11`, `12` (2 modes), `13`, `14` (2 modes), `15`, `16` (2 modes), `17` (2 modes), `b_test`, `hud_layout_test` PASS. Sauvegardes : `%TEMP%\lockdown_bak_17`.
+- **Non corrigé** : le chrono du bilan affiche 0 (HUD masqué par le bilan, sans effet visible). **Non vu à l’œil** : position du texte de réserve, éloignement réel du levier, rendu de la barre de commande manuelle (étape 15). À contrôler sur `Exploration-4` : reprendre le parcours à pied.

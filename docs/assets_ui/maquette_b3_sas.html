@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCKDOWN.EXE · Commande du sas B4</title>
+<link rel="preload" as="image" href="../captures/exploration3_pied_06_ouverture.png">
+<style>
+@font-face {
+  font-family: Plex;
+  src: url("b3/IBM-Plex-Mono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  color: #edf4ef;
+  background: #101513;
+  --muted: #a6b5ae;
+  --line: #34423c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1280px, calc(100% - 32px)); margin: 32px auto; }
+header { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 16px; }
+.kicker, .mono { font-family: Plex, monospace; }
+.kicker { margin: 0; color: #a8cfb7; font-size: .83rem; letter-spacing: .12em; }
+h1 { margin: 3px 0 0; font-size: clamp(1.6rem, 4vw, 2.55rem); letter-spacing: -.045em; line-height: 1.04; }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #e0f6eb; outline-offset: 4px; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.controls button { border: 1px solid var(--line); border-radius: 4px; background: #19211d; padding: .55rem .85rem; font-size: .85rem; }
+.controls button:hover { border-color: #92aa9e; }
+.controls button[aria-pressed="true"] { background: #d4ebdb; color: #15221c; border-color: #d4ebdb; }
+.scene {
+  position: relative; isolation: isolate; width: 100%; max-width: 1280px; margin: auto;
+  aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size;
+  outline: 1px solid var(--line); background: #161d20;
+  --signal: #ffcf88;
+}
+.scene[data-width="920"] { max-width: 920px; }
+.scene[data-state="cancelled"] { --signal: #ffab99; }
+.scene[data-state="open"] { --signal: #a9f5c7; }
+.capture, .shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.capture { object-fit: cover; }
+.shade {
+  background:
+    linear-gradient(180deg, #0a1113 0%, #0a1113 13%, #0a111399 21%, transparent 37%, transparent 70%, #0a1113 78%, #0a1113 100%);
+}
+.hud { position: absolute; inset: 4.4% 3.1% auto; display: flex; align-items: start; justify-content: space-between; gap: 2cqw; }
+.hud p, .hud dl, .hud dd { margin: 0; }
+.objective { max-width: 39cqw; border-left: 2px solid var(--signal); padding-left: 1.1cqw; }
+.tag { color: #abc0b7; font: clamp(8px, 1.02cqw, 13px) Plex, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.objective strong { display: block; margin-top: .32cqw; font-size: clamp(10px, 1.66cqw, 22px); font-weight: 650; }
+.hud dl { display: flex; gap: 1.55cqw; text-align: right; }
+.hud dl div + div { border-left: 1px solid #577067; padding-left: 1.55cqw; }
+.hud dd { margin-top: .3cqw; font: clamp(10px, 1.55cqw, 20px) Plex, monospace; white-space: nowrap; }
+.hud dd span { color: #abc0b7; font-size: .74em; }
+.panel {
+  position: absolute; left: 50%; top: 39%; transform: translateX(-50%); width: 35cqw;
+  padding: 1.65cqw 1.8cqw; min-height: 15.7cqw; border: 1px solid #62716a;
+  border-top: 2px solid var(--signal); background: #101918; box-shadow: 0 .9cqw 3cqw #0009;
+}
+.panel-line, .readout { display: flex; justify-content: space-between; align-items: center; gap: 1cqw; }
+.state { color: var(--signal); white-space: nowrap; }
+.state::before { content: ""; width: .65cqw; height: .65cqw; border-radius: 50%; background: currentColor; display: inline-block; margin-right: .65cqw; }
+.panel h2 { font-size: clamp(12px, 2.6cqw, 35px); line-height: 1; letter-spacing: -.045em; margin: 1.15cqw 0; }
+.readout { font: clamp(8px, 1.15cqw, 15px) Plex, monospace; }
+.readout output { color: var(--signal); font-size: 1.27em; font-variant-numeric: tabular-nums; }
+progress {
+  appearance: none; display: block; width: 100%; height: max(3px, .5cqw); margin-top: .6cqw;
+  border: 0; background: #384440; color: var(--signal);
+}
+progress::-webkit-progress-bar { background: #384440; }
+progress::-webkit-progress-value { background: var(--signal); }
+progress::-moz-progress-bar { background: var(--signal); }
+.hold {
+  display: inline-flex; align-items: center; gap: .65cqw; padding: .25cqw .7cqw .25cqw .35cqw; margin-top: 1.08cqw;
+  background: #26352f; border: 1px solid #536e62; border-radius: 3px; user-select: none; touch-action: none;
+  font-size: clamp(8px, 1.12cqw, 15px);
+}
+.hold img { width: max(14px, 2.35cqw); height: max(14px, 2.35cqw); object-fit: contain; }
+.hold:active, .scene[data-state="holding"] .hold { border-color: var(--signal); }
+.hold:disabled { cursor: default; }
+.banner {
+  position: absolute; inset: auto 0 5.4%; width: max-content; max-width: 93%; margin: auto;
+  padding: .9cqw 1.35cqw; background: #172521; border-left: 2px solid var(--signal);
+  font-size: clamp(8px, 1.35cqw, 17px); line-height: 1.3;
+}
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; color: var(--muted); font-size: .85rem; }
+@media (max-width: 575px) {
+  main { margin-top: 18px; }
+  .panel { width: 43cqw; }
+  .hud dl { gap: .9cqw; }
+  .hud dl div + div { padding-left: .9cqw; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="kicker">LOCKDOWN.EXE / EXPLORATION</p>
+      <h1>B3 · Commande du sas</h1>
+    </div>
+    <div class="controls" aria-label="Commandes de la maquette">
+      <button type="button" data-size="1280" aria-pressed="true">1280 px</button>
+      <button type="button" data-size="920" aria-pressed="false">920 px</button>
+      <button type="button" id="reset">Recommencer</button>
+    </div>
+  </header>
+
+  <section class="scene" id="scene" data-width="1280" data-state="ready" aria-label="Vue en jeu devant le sas B4">
+    <img class="capture" id="capture" alt="" src="../captures/exploration3_pied_04_annulation.png">
+    <div class="shade"></div>
+    <div class="hud">
+      <p class="objective"><span class="tag">Objectif</span><strong id="objective">Remettre le sas B4 en service</strong></p>
+      <dl>
+        <div><dt class="tag">Réserve</dt><dd>45 <span>/ 100</span></dd></div>
+        <div><dt class="tag">Aube</dt><dd id="clock">04:36</dd></div>
+        <div><dt class="tag">Sauvés</dt><dd>0 <span>sur 5</span></dd></div>
+      </dl>
+    </div>
+    <div class="panel">
+      <div class="panel-line"><span class="tag">Sas B4</span><span class="tag state" id="state">Fermé</span></div>
+      <h2 id="title">Commande manuelle</h2>
+      <div class="readout"><span id="timerLabel">Temps à maintenir</span><output id="timer" aria-live="off">20,0 s</output></div>
+      <progress id="progress" max="20" value="0" aria-label="Progression de la commande manuelle"></progress>
+      <button class="hold" type="button" id="hold" aria-label="Maintenir pour activer le sas">
+        <img src="b3/kenney-key-e.png" alt="E"><span id="holdText">Maintenir</span>
+      </button>
+    </div>
+    <p class="banner" id="banner" role="status">Maintiens E pendant 20 s pour ouvrir le sas.</p>
+  </section>
+  <footer>
+    <span>Maintiens E ou garde la touche à l’écran enfoncée.</span>
+    <span>Captures Exploration-3 · <output id="resolution"></output></span>
+  </footer>
+</main>
+<script>
+const duration = 20;
+const initialClock = 276;
+const closedCapture = "../captures/exploration3_pied_04_annulation.png";
+const openCapture = "../captures/exploration3_pied_06_ouverture.png";
+const el = (id) => document.getElementById(id);
+const scene = el("scene");
+const hold = el("hold");
+const widthButtons = document.querySelectorAll("[data-size]");
+const display = {
+  ready: ["Fermé", "Commande manuelle", "Temps à maintenir", "Maintenir", "Maintiens E pendant 20 s pour ouvrir le sas."],
+  holding: ["Fermé", "Commande en cours", "Temps restant", "Relâcher pour annuler", "Reste en B3 jusqu’à la fin du décompte."],
+  cancelled: ["Fermé", "Commande interrompue", "Temps à maintenir", "Réessayer", "Commande manuelle interrompue."],
+  open: ["En service", "Sas ouvert", "Temps restant", "Activé", "Sas en service. Envoie G1 et G2 vers B4."]
+};
+const seconds = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+let activeInput = null;
+let measuringFrom = 0;
+let nightFrom = null;
+let frame = 0;
+
+function show(state) {
+  scene.dataset.state = state;
+  const [status, title, label, action, message] = display[state];
+  el("state").textContent = status;
+  el("title").textContent = title;
+  el("timerLabel").textContent = label;
+  el("holdText").textContent = action;
+  el("banner").textContent = message;
+  el("capture").src = state === "open" ? openCapture : closedCapture;
+  el("objective").textContent = state === "open" ? "Évacuer G1 et G2" : "Remettre le sas B4 en service";
+  hold.disabled = state === "open";
+}
+
+function updateClock(now) {
+  const remaining = Math.max(0, initialClock - (nightFrom === null ? 0 : Math.floor((now - nightFrom) / 1000)));
+  el("clock").textContent = [Math.floor(remaining / 60), remaining % 60].map(n => String(n).padStart(2, "0")).join(":");
+}
+
+function updateTimer(elapsed) {
+  const remaining = Math.max(0, duration - elapsed);
+  el("progress").value = duration - remaining;
+  el("timer").textContent = seconds.format(Math.ceil(remaining * 10) / 10) + " s";
+}
+
+function draw(now) {
+  updateClock(now);
+  if (activeInput !== null) {
+    const elapsed = (now - measuringFrom) / 1000;
+    updateTimer(Math.max(0, elapsed));
+    if (elapsed >= duration) {
+      activeInput = null;
+      show("open");
+    }
+  }
+  frame = requestAnimationFrame(draw);
+}
+
+function start(input) {
+  if (activeInput !== null || scene.dataset.state === "open") return false;
+  activeInput = input;
+  measuringFrom = performance.now();
+  nightFrom ??= measuringFrom;
+  updateTimer(0);
+  show("holding");
+  if (!frame) frame = requestAnimationFrame(draw);
+  return true;
+}
+
+function stop(input, interrupted = false) {
+  if (activeInput === null || (input !== null && input !== activeInput)) return;
+  const completed = !interrupted && performance.now() - measuringFrom >= duration * 1000;
+  activeInput = null;
+  updateTimer(completed ? duration : 0);
+  show(completed ? "open" : "cancelled");
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.code !== "KeyE" || event.altKey || event.ctrlKey || event.metaKey) return;
+  event.preventDefault();
+  if (!event.repeat) start("keyboard");
+});
+document.addEventListener("keyup", (event) => {
+  if (event.code === "KeyE") stop("keyboard");
+});
+hold.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  if (start(event.pointerId)) {
+    event.preventDefault();
+    hold.setPointerCapture(event.pointerId);
+  }
+});
+hold.addEventListener("pointerup", (event) => stop(event.pointerId));
+hold.addEventListener("pointercancel", (event) => stop(event.pointerId, true));
+hold.addEventListener("lostpointercapture", (event) => stop(event.pointerId, true));
+window.addEventListener("blur", () => stop(null, true));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stop(null, true);
+});
+el("reset").addEventListener("click", () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  activeInput = null;
+  nightFrom = null;
+  updateClock(0);
+  updateTimer(0);
+  show("ready");
+});
+for (const button of widthButtons) {
+  button.addEventListener("click", () => {
+    scene.dataset.width = button.dataset.size;
+    for (const choice of widthButtons) choice.setAttribute("aria-pressed", String(choice === button));
+  });
+}
+new ResizeObserver(([entry]) => {
+  const { width, height } = entry.contentRect;
+  el("resolution").textContent = Math.round(width) + " × " + Math.round(height) + " px affichés";
+}).observe(scene);
+</script>
+</body>
+</html>

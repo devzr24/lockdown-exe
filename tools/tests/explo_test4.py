@@ -21,7 +21,7 @@ def run(world,gm,gs):
         pawn.call_method('PointerPress',());yield 3;pawn.call_method('PointerRelease',());yield 6
     def show(tag):print('LK',tag,'energy',P('Energy'),'powered',P('ExitPowered'),'arrived',P('ArrivedCount'),'g1w',P('G1Waiting'),'g2w',P('G2Waiting'),'finished',P('Finished'),'choice',P('ChoiceOpen'),'phase',P('Phase'),'hint',repr(str(P('HintText'))),'radio',repr(str(P('RadioMessage'))))
     gm.call_method('BeginShift',(False,));yield 5
-    G1=((3140,560,92),(3140,680,115));G2=((1830,1860,92),(1830,1980,115))
+    G1=((3140,560,92),(3140,680,170));G2=((1830,1860,92),(1830,1980,170))
     aim(world,pawn,G1[0],G1[1]);yield 10
     yield from press();show('G1 sas ferme');assert P('ArrivedCount')==0 and not P('G1Waiting') and 'Redonnez' in str(P('HintText')),'refus attendu'
     gm.call_method('RequestPickup',('B2_Armoire',25.0));yield 3
