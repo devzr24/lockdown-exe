@@ -616,3 +616,10 @@ La fenêtre du paquet a changé de position, puis le jeu est passé en pause et 
 - Régression rejouée après ces deux changements : explo_test4, 10, 11, 13, 15, 16, 18, 19, 20, b_test, hud_layout_test, et 12, 14, 17 en modes explo et night : tous PASS.
 - Le paquet Exploration-5 a été construit avant l'étape 22 et avant l'ajout des Quinn : il n'en contient ni l'un ni l'autre.
 - Rappel : Codex n'ouvre pas Unreal et ne lance aucun script `.uasset`/`.umap` (règle du projet). Un seul acteur à la fois sur Unreal.
+
+### 2026-12-21 · Claude Code : étape 23 (marges du HUD) et paquet `-7`
+
+- **Origine** : ton relevé sur -5 (blocs à 18–19 px des bords, contre 40 px latéral et 32 px en haut dans la fiche B3). Les widgets étaient à 24 unités UMG ; l'échelle DPI du projet est la courbe par défaut d'Unreal (≈ 0,67 à 720 p, ≈ 0,48 à 518 p).
+- **Fait** (`explo_step23a.py`, sauvegarde `%TEMP%\lockdown_bak_23`) : objectif à (60, 48) ; chrono, « n sur 5 sauvés »/G1/G2 et réserve à droite avec marge 60, positions verticales 48 / 90 / 118. Attendu à l'écran : 40 px et 32 px à 1280 × 720, 29 px et 23 px à 920 × 518.
+- **À contrôler par toi** : mesure des marges en pixels sur -7 aux deux résolutions, et que l'objectif (420 unités de large) ne touche pas le bloc de droite à 920. Tests PASS : hud_layout_test, explo_test15, 16, 18, 20.
+- **Information** : le jeu s'est fermé dans ta recette sur -5 à 22:49:14 sans plantage : le journal montre un retour au menu puis la commande de sortie du bouton « Quitter ». Évite Échap et les clics sans vérifier la fenêtre active.
