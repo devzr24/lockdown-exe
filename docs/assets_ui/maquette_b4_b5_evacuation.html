@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCKDOWN.EXE · Évacuation</title>
+<style>
+@font-face {
+  font-family: Plex;
+  src: url("b3/IBM-Plex-Mono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  color: #edf4ef;
+  background: #101513;
+  --signal: #a9f5c7;
+  --muted: #abc0b7;
+  --line: #34423c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1280px, calc(100% - 32px)); margin: 32px auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
+.mono, .tag, output { font-family: Plex, monospace; }
+.kicker { color: var(--signal); font-size: .83rem; letter-spacing: .12em; margin: 0; }
+h1 { margin: 3px 0 0; font-size: clamp(1.6rem, 4vw, 2.55rem); line-height: 1.04; letter-spacing: -.045em; }
+.controls, .views { display: flex; flex-wrap: wrap; gap: 6px; }
+.views { margin-bottom: 12px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.controls button, .views button { background: #19211d; border: 1px solid var(--line); border-radius: 4px; padding: .55rem .85rem; font-size: .85rem; }
+button:hover { border-color: #92aa9e; }
+button[aria-pressed="true"] { color: #15221c; background: #d4ebdb; border-color: #d4ebdb; }
+button:focus-visible, a:focus-visible, .result:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+.scene {
+  position: relative; isolation: isolate; width: 100%; margin: auto;
+  aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size;
+  outline: 1px solid var(--line); background: #161d20;
+}
+.scene[data-width="920"] { max-width: 920px; }
+.capture, .shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.capture { object-fit: cover; }
+.shade { background: linear-gradient(180deg,#0a1113 0%,#0a111399 14%,transparent 34%,transparent 65%,#0a1113 100%); }
+.hud { position: absolute; inset: 4.4% 3.1% auto; display: flex; justify-content: space-between; align-items: start; gap: 2cqw; }
+.hud :is(p, dl, dd), .result :is(dl, dd) { margin: 0; }
+.objective { max-width: 46cqw; padding-left: 1.1cqw; border-left: 2px solid var(--signal); }
+.objective strong { display: block; margin-top: .32cqw; font-size: clamp(10px, 1.66cqw, 22px); }
+.tag { color: var(--muted); font-size: clamp(8px, 1.02cqw, 13px); letter-spacing: .08em; text-transform: uppercase; }
+.hud dl { display: flex; gap: 1.55cqw; text-align: right; }
+.hud dl div + div { border-left: 1px solid #577067; padding-left: 1.55cqw; }
+.hud dd { margin-top: .3cqw; font: clamp(10px, 1.55cqw, 20px) Plex, monospace; white-space: nowrap; }
+.hud dd span { color: var(--muted); font-size: .74em; }
+.reticle {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: max(3px,.38cqw); aspect-ratio: 1; border-radius: 50%;
+  background: #edf4ef; box-shadow: 0 0 0 1px #101918;
+}
+.action {
+  position: absolute; left: 50%; top: 55%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .75cqw; max-width: 90%;
+  border: 1px solid #536e62; border-radius: 4px; padding: .35cqw .9cqw .35cqw .45cqw;
+  background: #192822; box-shadow: 0 .4cqw 1.6cqw #0008; white-space: nowrap;
+  font-size: clamp(9px, 1.3cqw, 17px);
+}
+.action img { width: max(16px, 2.35cqw); aspect-ratio: 1; }
+.action span { color: var(--signal); font-family: Plex, monospace; }
+.scene[data-view="group"] .reticle { left: 46%; top: 37%; }
+.scene[data-view="group"] .action { left: 46%; top: 42%; }
+.banner {
+  position: absolute; inset: auto 0 5.4%; width: max-content; max-width: 93%; margin: auto;
+  padding: .9cqw 1.35cqw; background: #172521; border-left: 2px solid var(--signal);
+  font-size: clamp(9px, 1.35cqw, 17px);
+}
+.finish { position: absolute; inset: 0; display: grid; place-items: center; background: #0a1113d9; }
+.result { width: min(76%, 49cqw); padding: 2.5cqw; border: 1px solid #62716a; border-top: 2px solid var(--signal); background: #101918; }
+.result h2 { margin: .4cqw 0 1.2cqw; font-size: clamp(16px, 3.4cqw, 44px); line-height: 1; letter-spacing: -.045em; }
+.result p { margin: 0 0 1.8cqw; font-size: clamp(9px, 1.55cqw, 20px); }
+.result dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; padding-top: 1.2cqw; border-top: 1px solid #536e62; }
+.result dd { font: clamp(12px, 2.8cqw, 36px) Plex, monospace; color: var(--signal); }
+[hidden] { display: none !important; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; color: var(--muted); font-size: .85rem; }
+footer a { color: var(--signal); text-underline-offset: .2em; }
+@media (max-width: 575px) {
+  main { margin-top: 18px; }
+  .hud dl { gap: .7cqw; }
+  .hud dl div + div { padding-left: .7cqw; }
+  .result { width: 70%; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="kicker mono">LOCKDOWN.EXE / EXPLORATION</p>
+      <h1>B4 → B5 · Évacuation</h1>
+    </div>
+    <div class="controls" aria-label="Format de la maquette">
+      <button type="button" data-size="1280" aria-pressed="true">1280 px</button>
+      <button type="button" data-size="920" aria-pressed="false">920 px</button>
+      <button type="button" id="reset">Recommencer</button>
+    </div>
+  </header>
+  <nav class="views" aria-label="Cadrage">
+    <button type="button" data-view="exit" aria-pressed="true">B4 · Seuil</button>
+    <button type="button" data-view="counter" aria-pressed="false">B4 · Compteur</button>
+    <button type="button" data-view="trolley" aria-pressed="false">B4 · Chariot</button>
+    <button type="button" data-view="archives" aria-pressed="false">B5 · Archives</button>
+    <button type="button" data-view="group" aria-pressed="false">B5 · Panneau G2</button>
+  </nav>
+  <section class="scene" id="scene" data-width="1280" aria-label="Vue de l’évacuation">
+    <img class="capture" id="capture" alt="">
+    <div class="shade"></div>
+    <div class="hud" id="hud">
+      <p class="objective"><span class="tag">Objectif</span><strong>Envoyez G2 depuis les archives</strong></p>
+      <dl>
+        <div><dt class="tag">Réserve</dt><dd><output id="energy">45</output> <span>/ 100</span></dd></div>
+        <div><dt class="tag">Aube</dt><dd id="clock">04:10</dd></div>
+        <div><dt class="tag">Sauvés</dt><dd>2 <span>sur 5</span></dd></div>
+      </dl>
+    </div>
+    <div class="reticle" id="reticle" aria-hidden="true"></div>
+    <button class="action" type="button" id="action" hidden>
+      <img src="b3/kenney-key-e.png" alt="E">
+      <strong id="actionLabel"></strong>
+      <span id="actionDetail"></span>
+    </button>
+    <p class="banner" id="banner" role="status">G1 est à l’abri. G2 attend votre ordre en B5.</p>
+    <div class="finish" id="finish" hidden>
+      <section class="result" id="result" tabindex="-1" aria-labelledby="resultTitle">
+        <h2 id="resultTitle">Évacuation</h2>
+        <p>Les cinq survivants sont en sécurité avant l’aube.</p>
+        <dl>
+          <div><dt class="tag">À B4</dt><dd>5</dd></div>
+          <div><dt class="tag">Dans l’aile</dt><dd>0</dd></div>
+          <div><dt class="tag">Perdus</dt><dd>0</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+  <footer>
+    <a href="maquette_b3_sas.html">Retour · B3</a>
+    <a href="maquette_b6_serveurs.html">Suite · B6</a>
+    <a href="../credits_assets.md">Crédits des assets</a>
+    <span>Appuyez sur E lorsque l’invite apparaît.</span>
+    <span><output id="resolution"></output></span>
+  </footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const scene = el("scene");
+const action = el("action");
+const viewButtons = document.querySelectorAll("[data-view]");
+const sizeButtons = document.querySelectorAll("[data-size]");
+const views = {
+  exit: {
+    image: "b4_b5/b4-seuil.webp",
+    collectedImage: "b4_b5/b4-seuil-sans-batterie.webp",
+    clock: "04:10",
+    message: "G1 est à l’abri. G2 attend votre ordre en B5."
+  },
+  counter: {
+    image: "b4_b5/b4-compteur.webp",
+    clock: "04:10",
+    message: "2 personnes sur 5 sont en sécurité."
+  },
+  trolley: {
+    image: "b4_b5/b4-chariot.webp",
+    collectedImage: "b4_b5/b4-chariot-vide.webp",
+    clock: "04:08",
+    message: "La batterie du chariot est disponible.",
+    action: "Prendre la batterie",
+    detail: "+15"
+  },
+  archives: {
+    image: "b4_b5/b5-seuil.webp",
+    clock: "04:01",
+    message: "Les trois personnes de G2 attendent dans les archives."
+  },
+  group: {
+    image: "b4_b5/b5-g2.webp",
+    clock: "03:58",
+    message: "G2 attend près de son panneau.",
+    action: "Envoyer G2 vers B4",
+    detail: "3 personnes"
+  }
+};
+let view = "exit";
+let collected = false;
+let finished = false;
+
+function render() {
+  const current = views[view];
+  const image = collected && current.collectedImage ? current.collectedImage : current.image;
+  el("capture").src = image;
+  scene.dataset.view = view;
+  el("clock").textContent = current.clock;
+  el("energy").textContent = collected ? "60" : "45";
+  el("hud").hidden = finished;
+  el("reticle").hidden = finished || !current.action;
+  el("finish").hidden = !finished;
+  el("banner").hidden = finished;
+  el("banner").textContent = view === "trolley" && collected
+    ? "Batterie récupérée. Réserve portée à 60."
+    : current.message;
+  action.hidden = finished || !current.action || (view === "trolley" && collected);
+  el("actionLabel").textContent = current.action ?? "";
+  el("actionDetail").textContent = current.detail ?? "";
+  for (const button of viewButtons) {
+    button.disabled = finished;
+    button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  }
+}
+
+function interact() {
+  if (action.hidden) return;
+  if (view === "trolley") {
+    collected = true;
+  } else {
+    finished = true;
+  }
+  render();
+  if (finished) el("result").focus();
+}
+
+for (const button of viewButtons) {
+  button.addEventListener("click", () => {
+    view = button.dataset.view;
+    render();
+  });
+}
+for (const button of sizeButtons) {
+  button.addEventListener("click", () => {
+    scene.dataset.width = button.dataset.size;
+    for (const choice of sizeButtons) choice.setAttribute("aria-pressed", String(choice === button));
+  });
+}
+el("reset").addEventListener("click", () => {
+  view = "exit";
+  collected = false;
+  finished = false;
+  render();
+});
+action.addEventListener("click", interact);
+document.addEventListener("keydown", event => {
+  if (event.code !== "KeyE" || event.repeat || event.altKey || event.ctrlKey || event.metaKey || action.hidden) return;
+  event.preventDefault();
+  interact();
+});
+new ResizeObserver(([entry]) => {
+  const { width, height } = entry.contentRect;
+  el("resolution").textContent = Math.round(width) + " × " + Math.round(height) + " px affichés";
+}).observe(scene);
+render();
+</script>
+</body>
+</html>

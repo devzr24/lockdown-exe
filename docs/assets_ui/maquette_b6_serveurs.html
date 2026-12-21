@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCKDOWN.EXE · Salle des serveurs</title>
+<style>
+@font-face {
+  font-family: Plex;
+  src: url("b3/IBM-Plex-Mono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  color: #edf4ef;
+  background: #101513;
+  --muted: #abc0b7;
+  --green: #a9f5c7;
+  --line: #34423c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1280px, calc(100% - 32px)); margin: 32px auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
+.kicker, .tag, dd, output { font-family: Plex, monospace; }
+.kicker { margin: 0; color: var(--green); font-size: .83rem; letter-spacing: .12em; }
+h1 { margin: 3px 0 0; font-size: clamp(1.6rem, 4vw, 2.55rem); line-height: 1.04; letter-spacing: -.045em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: .56; cursor: default; }
+button:focus-visible, a:focus-visible, .result:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.controls, .views { display: flex; flex-wrap: wrap; gap: 6px; }
+.views { margin-bottom: 12px; }
+.controls button, .views button { background: #19211d; border: 1px solid var(--line); border-radius: 4px; padding: .55rem .85rem; font-size: .85rem; }
+.controls button:not(:disabled):hover, .views button:not(:disabled):hover { border-color: var(--green); }
+button[aria-pressed="true"] { color: #15221c; background: #d4ebdb; border-color: #d4ebdb; }
+.controls .dawn { border-color: #a6804c; color: #ffdeaf; }
+.scene {
+  position: relative; isolation: isolate; width: 100%; margin: auto;
+  aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size;
+  outline: 1px solid var(--line); background: #161d20; --signal: #b9d0d6;
+}
+.scene[data-width="920"] { max-width: 920px; }
+.scene[data-phase="choice"] { --signal: #ffcf88; }
+.scene[data-phase="finished"] { --signal: var(--green); }
+.scene[data-outcome="cut"] { --signal: #ffcf88; }
+.capture, .shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.capture { object-fit: cover; }
+.shade { background: linear-gradient(180deg,#0a1113 0%,#0a111399 14%,transparent 35%,transparent 63%,#0a1113 100%); }
+.hud { position: absolute; inset: 4.4% 3.1% auto; display: flex; justify-content: space-between; align-items: start; gap: 2cqw; }
+.hud :is(p,dl,dd), .result :is(dl,dd) { margin: 0; }
+.objective { max-width: 46cqw; padding-left: 1.1cqw; border-left: 2px solid var(--signal); }
+.objective strong { display: block; margin-top: .32cqw; font-size: clamp(10px,1.66cqw,22px); }
+.tag { color: var(--muted); font-size: clamp(8px,1.02cqw,13px); letter-spacing: .08em; text-transform: uppercase; }
+.hud dl { display: flex; gap: 1.55cqw; text-align: right; }
+.hud dl div + div { border-left: 1px solid #577067; padding-left: 1.55cqw; }
+.hud dd { margin-top: .3cqw; font-size: clamp(10px,1.55cqw,20px); white-space: nowrap; }
+.hud dd span { color: var(--muted); font-size: .74em; }
+.scene[data-phase="choice"] #clock { color: var(--signal); }
+.reticle {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: max(3px,.38cqw); aspect-ratio: 1; border-radius: 50%;
+  background: #edf4ef; box-shadow: 0 0 0 1px #101918;
+}
+.command {
+  position: absolute; left: 50%; top: 55%; transform: translateX(-50%); width: max-content; max-width: 86%;
+  border: 1px solid #536e62; border-top: 2px solid var(--signal); background: #101918;
+  padding: .7cqw 1.05cqw; box-shadow: 0 .4cqw 2cqw #0009; text-align: center;
+}
+.command button {
+  display: inline-flex; align-items: center; gap: .65cqw; padding: .22cqw .64cqw .22cqw .32cqw;
+  border: 1px solid #536e62; border-radius: 3px; background: #26352f;
+  font-size: clamp(9px,1.25cqw,16px); font-weight: 650;
+}
+.command button:hover { border-color: var(--signal); }
+.command img { width: max(15px,2.15cqw); aspect-ratio: 1; }
+.command p { margin: .45cqw 0 0; color: var(--muted); font-size: clamp(9px,1.1cqw,14px); }
+.command strong { font-size: clamp(10px,1.3cqw,17px); }
+.banner {
+  position: absolute; inset: auto 0 5.4%; width: max-content; max-width: 93%; margin: auto;
+  background: #172521; border-left: 2px solid var(--signal); padding: .9cqw 1.35cqw;
+  font-size: clamp(9px,1.35cqw,17px);
+}
+.finish { position: absolute; inset: 0; display: grid; place-items: center; background: #0a1113d9; }
+.result { width: min(85%,51cqw); padding: 2.5cqw; border: 1px solid #62716a; border-top: 2px solid var(--signal); background: #101918; }
+.result h2 { margin: .4cqw 0 1.2cqw; color: var(--signal); font-size: clamp(16px,3.4cqw,44px); line-height: 1; letter-spacing: -.045em; }
+.result p { margin: 0 0 1.8cqw; font-size: clamp(9px,1.55cqw,20px); }
+.result dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 1cqw; padding-top: 1.2cqw; border-top: 1px solid #536e62; }
+.result dd { color: var(--signal); font-size: clamp(12px,2.8cqw,36px); }
+[hidden] { display: none !important; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; color: var(--muted); font-size: .85rem; }
+footer a { color: var(--green); text-underline-offset: .2em; }
+@media (max-width: 575px) {
+  main { margin-top: 18px; }
+  .hud dl { gap: .7cqw; }
+  .hud dl div + div { padding-left: .7cqw; }
+  .result { width: 72%; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="kicker">LOCKDOWN.EXE / NIGHT1</p>
+      <h1>B6 · Salle des serveurs</h1>
+    </div>
+    <div class="controls" aria-label="Commandes de la maquette">
+      <button type="button" data-size="1280" aria-pressed="true">1280 px</button>
+      <button type="button" data-size="920" aria-pressed="false">920 px</button>
+      <button type="button" class="dawn" id="dawn">Passer à l’aube</button>
+      <button type="button" id="reset">Recommencer</button>
+    </div>
+  </header>
+  <nav class="views" aria-label="Cadrage">
+    <button type="button" data-view="threshold" aria-pressed="true">B6 · Seuil</button>
+    <button type="button" data-view="room" aria-pressed="false">B6 · Salle</button>
+    <button type="button" data-view="rack" aria-pressed="false">B6 · Baie</button>
+    <button type="button" data-view="breaker" aria-pressed="false">B6 · Disjoncteur</button>
+  </nav>
+  <section class="scene" id="scene" data-width="1280" data-phase="waiting" aria-label="Vue de la salle des serveurs">
+    <img class="capture" id="capture" alt="">
+    <div class="shade"></div>
+    <div class="hud" id="hud">
+      <p class="objective"><span class="tag">Objectif</span><strong id="objective">Rejoignez la salle des serveurs</strong></p>
+      <dl>
+        <div><dt class="tag">Signaux</dt><dd>3 <span>/ 3</span></dd></div>
+        <div><dt class="tag" id="clockLabel">Aube</dt><dd id="clock">00:14</dd></div>
+        <div><dt class="tag">Sauvés</dt><dd>2 <span>sur 5</span></dd></div>
+      </dl>
+    </div>
+    <div class="reticle" id="reticle" aria-hidden="true" hidden></div>
+    <div class="command" id="command" hidden>
+      <strong id="locked">Commande verrouillée jusqu’à l’aube</strong>
+      <button type="button" id="action" hidden><img src="b3/kenney-key-e.png" alt="E"><span id="actionLabel"></span></button>
+      <p id="consequence"></p>
+    </div>
+    <p class="banner" id="banner" role="status">Le choix s’ouvre à l’aube.</p>
+    <div class="finish" id="finish" hidden>
+      <section class="result" id="result" tabindex="-1" aria-labelledby="resultTitle">
+        <span class="tag">Fin de nuit</span>
+        <h2 id="resultTitle"></h2>
+        <p id="resultMessage"></p>
+        <dl>
+          <div><dt class="tag">À B4</dt><dd>2</dd></div>
+          <div><dt class="tag">Dans l’aile</dt><dd>3</dd></div>
+          <div><dt class="tag">Perdus</dt><dd>0</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+  <footer>
+    <a href="maquette_b4_b5_evacuation.html">Retour · B4 et B5</a>
+    <a href="../credits_assets.md">Crédits des assets</a>
+    <span>Scénario Night1 · E pour valider à l’aube</span>
+    <output id="resolution"></output>
+  </footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const scene = el("scene");
+const viewButtons = document.querySelectorAll("[data-view]");
+const widthButtons = document.querySelectorAll("[data-size]");
+const choiceSeconds = 30;
+const views = {
+  threshold: { image: "seuil", dawn: "seuil-aube" },
+  room: { image: "salle-attente", dawn: "salle-aube" },
+  rack: { image: "baie-attente", dawn: "baie", option: "save" },
+  breaker: { image: "disjoncteur-attente", dawn: "disjoncteur", option: "cut" }
+};
+const outcomes = {
+  save: {
+    action: "Préserver les preuves",
+    consequence: "L’aile reste isolée. Les preuves sont conservées.",
+    title: "Serveur sauvé"
+  },
+  cut: {
+    action: "Sacrifier B6",
+    consequence: "Le réseau est rétabli. Les preuves sont effacées.",
+    title: "B6 sacrifié"
+  }
+};
+let view = "threshold";
+let phase = "waiting";
+let outcome = null;
+let expired = false;
+let deadline = 0;
+let timer = 0;
+
+function render() {
+  const current = views[view];
+  const option = outcomes[current.option];
+  const active = phase === "choice";
+  const finished = phase === "finished";
+  const image = phase === "waiting" ? current.image : current.dawn ?? current.image;
+  scene.dataset.phase = phase;
+  scene.dataset.outcome = outcome ?? "";
+  el("capture").src = "b6/" + image + ".webp";
+  el("hud").hidden = finished;
+  el("objective").textContent = active ? "Choisissez le sort des preuves" : "Rejoignez la salle des serveurs";
+  el("clockLabel").textContent = active ? "Choix" : "Aube";
+  el("clock").textContent = active ? choiceSeconds + " s" : "00:14";
+  el("reticle").hidden = finished || !option;
+  el("command").hidden = finished || !option;
+  el("locked").hidden = active;
+  el("action").hidden = !active || !option;
+  el("actionLabel").textContent = option?.action ?? "";
+  el("consequence").textContent = option?.consequence ?? "";
+  el("banner").hidden = finished;
+  el("banner").textContent = active
+    ? "Baie à droite, disjoncteur à gauche."
+    : "Le choix s’ouvre à l’aube.";
+  el("dawn").disabled = phase !== "waiting";
+  el("finish").hidden = !finished;
+  if (finished) {
+    el("resultTitle").textContent = outcomes[outcome].title;
+    el("resultMessage").textContent = (expired ? "Délai écoulé. " : "") + outcomes[outcome].consequence;
+  }
+  for (const button of viewButtons) {
+    button.disabled = finished;
+    button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  }
+}
+
+function finish(option, timedOut = false) {
+  if (phase !== "choice") return;
+  clearInterval(timer);
+  outcome = option;
+  expired = timedOut;
+  phase = "finished";
+  render();
+  el("result").focus();
+}
+
+function updateClock() {
+  const remaining = Math.ceil((deadline - performance.now()) / 1000);
+  if (remaining <= 0) {
+    finish("save", true);
+  } else {
+    el("clock").textContent = remaining + " s";
+  }
+}
+
+function beginChoice() {
+  if (phase !== "waiting") return;
+  phase = "choice";
+  deadline = performance.now() + choiceSeconds * 1000;
+  render();
+  timer = setInterval(updateClock, 200);
+}
+
+function interact() {
+  const option = views[view].option;
+  if (phase !== "choice" || !option) return;
+  if (performance.now() >= deadline) {
+    finish("save", true);
+  } else {
+    finish(option);
+  }
+}
+
+for (const button of viewButtons) {
+  button.addEventListener("click", () => {
+    view = button.dataset.view;
+    render();
+    if (phase === "choice") updateClock();
+  });
+}
+for (const button of widthButtons) {
+  button.addEventListener("click", () => {
+    scene.dataset.width = button.dataset.size;
+    for (const choice of widthButtons) choice.setAttribute("aria-pressed", String(choice === button));
+  });
+}
+el("dawn").addEventListener("click", beginChoice);
+el("reset").addEventListener("click", () => {
+  clearInterval(timer);
+  view = "threshold";
+  phase = "waiting";
+  outcome = null;
+  expired = false;
+  render();
+});
+el("action").addEventListener("click", interact);
+document.addEventListener("keydown", event => {
+  if (event.code !== "KeyE" || event.repeat || event.altKey || event.ctrlKey || event.metaKey || el("action").hidden) return;
+  event.preventDefault();
+  interact();
+});
+new ResizeObserver(([entry]) => {
+  const { width, height } = entry.contentRect;
+  el("resolution").textContent = Math.round(width) + " × " + Math.round(height) + " px affichés";
+}).observe(scene);
+render();
+</script>
+</body>
+</html>

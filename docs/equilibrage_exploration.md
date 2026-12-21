@@ -112,3 +112,32 @@ Date ____ · testeur ____ · paquet et réglage effectif par valeur ____ · cond
 | 01 | 0,020 | Manuel | ____ | ____ / ____ | ____ | ____ | ____ | ____ | ____ |
 
 Dupliquer le bloc pour chaque répétition. Présenter les résultats par valeur et par mode avec le nombre d’essais, les pertes G1 et G2 à 35, 70 et 90 s, le taux de 5/5 des parcours joués et les fins passives avant l’aube. Signaler le nombre de pertes dont l’heure est inconnue.
+
+## Série comparative à pied · cinq parties par valeur
+
+Faire cinq nouvelles parties pour chaque valeur. Alterner 0,04 et 0,025 dans les cinq premiers blocs, puis 0,030 et 0,020 pour les variantes. Utiliser le même paquet de référence, le même départ sans aide et le parcours B1 → B2 → B3 → B4 → B5. Prendre la batterie B2, ouvrir le sas par maintien continu, donner l’ordre à G1 puis rejoindre G2. Garder un parcours et un rythme comparables, sans verrou et avec le chrono à vitesse normale. Consigner la valeur réellement chargée à chaque essai et le paquet utilisé.
+
+Relever les heures au moment de l’appui qui donne l’ordre depuis « Commencer » (mm:ss écoulés). Si l’ordre est refusé ou impossible, noter l’heure de la tentative et le motif. Pour le bilan, relever l’intitulé exact, le nombre de sauvés sur 5 et, s’il y a lieu, l’heure de perte de G1 ou G2. Inclure les échecs dans les résultats. Après les cinq parties, comparer le nombre de 5/5 et les temps d’ordre avec les temps de perte. Le tableau reste à renseigner en jeu.
+
+| Valeur chargée | Essai | Ordre G1 | Ordre G2 | Perte G1 / G2 | État final | Sauvés / 5 | Capture ou remarque |
+|---:|---:|---|---|---|---|---:|---|
+| 0,04 | 1 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,025 | 1 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,04 | 2 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,025 | 2 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,04 | 3 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,025 | 3 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,04 | 4 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,025 | 4 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,04 | 5 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,025 | 5 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,030 | 1 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,020 | 1 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,030 | 2 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,020 | 2 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,030 | 3 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,020 | 3 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,030 | 4 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,020 | 4 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,030 | 5 | ___ | ___ | ___ | ___ | ___ | ___ |
+| 0,020 | 5 | ___ | ___ | ___ | ___ | ___ | ___ |

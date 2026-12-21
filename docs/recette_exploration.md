@@ -45,6 +45,38 @@ Rejouer les contrôles aux deux tailles après fermeture du briefing. À largeur
 | Manuel | ____ | ____ | ____ | ____ | ____ | ____ |
 | Débutant | ____ | ____ | ____ | ____ | ____ | ____ |
 
+## Décor ajouté
+
+Depuis le seuil d’entrée indiqué, cadrer à hauteur de jeu, dans l’axe de la zone. Prendre les deux vues au même point et avec la même orientation, en état normal (effets réduits désactivés). Entrer en B5 depuis B4 avant l’ordre à G2, afin que la silhouette soit encore en place. Conserver la visée et le HUD normaux du paquet.
+
+| Zone | Point d’entrée | 1280 × 720 | 920 × 518 | Points à contrôler |
+|---|---|---|---|---|
+| B5 | Seuil B4 → B5 | À prendre | À prendre | Rayonnage et armoire posés au sol, sans traverser la cloison. La silhouette de G2 reste visible derrière le rayonnage depuis le seuil. Si les panneaux et la fuite déjà signalés en B5 sont présents, appliquer aussi les critères de lisibilité et de recouvrement. |
+| B2 | Seuil B1 → B2 | À prendre | À prendre | Panneaux lisibles. Si la fuite est en B2, elle ne couvre ni invite ni plaque. |
+| B3 | Seuil B2 → B3 | À prendre | À prendre | Panneaux lisibles. Si la fuite est en B3, elle ne couvre ni invite ni plaque. |
+| B4 | Seuil du sas B3 → B4, après ouverture | À prendre | À prendre | Panneaux lisibles et dégagement du sas visible. |
+
+Dans chaque zone, contrôler qu’aucun élément ne flotte ni ne traverse un mur. Si la prise d’entrée ne montre pas un point de contrôle, garder la prise prévue et joindre un détail. Noter la zone définitive de la fuite et la taille effective de chaque image.
+
+## Contrôles supplémentaires · Exploration-5
+
+Effectuer le parcours visuel à 1280 × 720 puis à 920 × 518, aux entrées normales, avec le même cadrage et les effets réduits désactivés. Renseigner la résolution réelle de la zone de jeu et joindre les captures. Référence de la carte du sas. [Fiche d’intégration B3](integration_maquette_b3.md) · [Maquette](assets_ui/maquette_b3_sas.html)
+
+| Contrôle | Résultat attendu | 1280 × 720 | 920 × 518 |
+|---|---|---|---|
+| Panneaux | Lire les mots depuis l’entrée ou à distance de lecture normale. Vérifier de face, puis de biais, que le texte et les symboles sont à l’endroit et que le texte ne se lit pas en miroir. Contrôler le danger biologique et l’accès restreint séparément. | ____ | ____ |
+| Fuite | Vue au ras du sol puis en surplomb. La projection reste au sol, sans débordement sur un mur, une plinthe, un meuble, un seuil ou un repère interactif. | ____ | ____ |
+| G2 derrière le rayonnage | Avant l’ordre à G2, regarder depuis le seuil B4 → B5 à hauteur normale. G2 reste visible derrière le rayonnage et son panneau d’ordre est identifiable. | ____ | ____ |
+| Objectif après G1 | Le HUD passe à 2 sur 5 et l’objectif en haut à gauche indique « Envoyez G2 : il attend en B5. » Vérifier que la réserve et le chrono restent lisibles. | ____ | ____ |
+| Objectif après G2 | Relever le dernier objectif visible et le bilan direct 5 sur 5. Si le bilan remplace l’objectif dans la même image, relever « masqué par le bilan » et joindre la fin directe. | ____ | ____ |
+| Invite près du réticule | Capturer l’invite sur trois cibles distinctes à portée : panneau G1, platine manuelle du sas et batterie B2. Tourner légèrement le regard puis reculer hors portée. L’invite disparaît sans rester attachée à l’ancienne cible. | ____ | ____ |
+| Carte du sas · prête | Sas fermé, jauge vide, 20,0 s et invite « Maintenir ». | ____ | ____ |
+| Carte du sas · maintien | Maintenir E à portée. Vérifier l’accent ambre, le décompte et la jauge qui progresse pendant que le sas reste fermé. | ____ | ____ |
+| Carte du sas · annulation | Relâcher E avant 20 s. Vérifier « Commande interrompue », l’accent corail, le sas fermé et la jauge remise à zéro. Le prochain maintien repart de 20 s. | ____ | ____ |
+| Carte du sas · ouverture | Maintenir de nouveau E pendant 20 s réelles. Vérifier le vert, le passage ouvert alors que E est encore enfoncée et la réserve inchangée au relâchement. | ____ | ____ |
+
+Pour les quatre états, comparer le centrage de la carte, le pictogramme E, le contraste, l’absence de chevauchement et le bandeau unique. Les emplacements B2 à B4 sont à contrôler dans le premier paquet qui les inclut. Pour le lot B5 déjà annoncé, joindre les deux vues depuis le seuil B4 → B5, avec un cadrage complémentaire pour la fuite si elle sort du champ.
+
 ## Relevé manuel du prochain paquet
 
 Paquet et configuration ____ · date ____ · testeur ____ · zone de jeu (px) ____

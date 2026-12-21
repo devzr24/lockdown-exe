@@ -88,6 +88,12 @@ progress::-moz-progress-bar { background: var(--signal); }
   font-size: clamp(8px, 1.35cqw, 17px); line-height: 1.3;
 }
 footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; color: var(--muted); font-size: .85rem; }
+footer a { color: #a9f5c7; text-underline-offset: .2em; }
+.survivors { margin: 18px auto 0; }
+.survivors summary { width: fit-content; color: #a9f5c7; cursor: pointer; }
+.survivors summary:focus-visible { outline: 2px solid #e0f6eb; outline-offset: 4px; }
+.survivors img { display: block; width: 100%; height: auto; margin-top: 10px; outline: 1px solid var(--line); }
+main:has(.scene[data-width="920"]) .survivors { max-width: 920px; }
 @media (max-width: 575px) {
   main { margin-top: 18px; }
   .panel { width: 43cqw; }
@@ -134,8 +140,13 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
   </section>
   <footer>
     <span>Maintiens E ou garde la touche à l’écran enfoncée.</span>
+    <a href="maquette_b4_b5_evacuation.html">Suite · B4 et B5</a>
     <span>Captures Exploration-3 · <output id="resolution"></output></span>
   </footer>
+  <details class="survivors">
+    <summary>G1 · Voir les deux survivants</summary>
+    <img src="b3/b3-g1.webp" width="1280" height="720" loading="lazy" alt="Manny et Quinn près du panneau de G1 dans l’escalier">
+  </details>
 </main>
 <script>
 const duration = 20;

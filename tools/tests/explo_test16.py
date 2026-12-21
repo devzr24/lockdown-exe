@@ -19,33 +19,62 @@ def run(world,gm,gs):
     P=gs.get_editor_property
     pawn=u.GameplayStatics.get_all_actors_of_class(world,cl('BP_FPPawn'))[0]
     gm.call_method('BeginShift',(False,));yield 8
-    h=hud(world);bar=h.get_editor_property('ManualBar');lab=h.get_editor_property('ManualLabel')
-    assert 'COLLAPSED' in vis(bar) and 'COLLAPSED' in vis(lab),'masques au depart'
+    NAMES=('CardBg','CardAccent','CardTitle','CardStatus','CardSub','CardTimeLabel','CardTime','CardBar','CardKey','CardHint')
+    def card():
+        h=hud(world);return {n:h.get_editor_property(n) for n in NAMES}
+    def shown(c):return all('COLLAPSED' not in vis(w) for w in c.values())
+    def hidden(c):return all('COLLAPSED' in vis(w) for w in c.values())
+    def txt(c,n):return str(c[n].get_text())
+    def aim(stand,target):
+        pawn.set_actor_location(u.Vector(*stand),False,False)
+        cp=pawn.get_component_by_class(u.CameraComponent).get_world_location()
+        u.GameplayStatics.get_player_controller(world,0).set_control_rotation(u.MathLibrary.find_look_at_rotation(cp,u.Vector(*target)))
+    def wait_for(cond,n=120):
+        for i in range(n):
+            yield 3
+            if cond():break
     if S!='explo':
         gm.call_method('BeginManualExit',());yield 6
-        print('LK night barre',vis(bar),'restant',P('ManualExitRemaining'))
-        assert 'COLLAPSED' in vis(bar),'hors Exploration la barre doit rester masquee'
+        assert hidden(card()),'hors Exploration la carte doit rester masquee'
         print('LK PASS test16 night');return
-    assert P('ManualExitTotal')==20.0,P('ManualExitTotal')
-    pawn.set_actor_location(u.Vector(2730,1000,92),False,False)
-    cp=pawn.get_component_by_class(u.CameraComponent).get_world_location()
-    u.GameplayStatics.get_player_controller(world,0).set_control_rotation(u.MathLibrary.find_look_at_rotation(cp,u.Vector(2730,1130,100)));yield 10
+    assert hidden(card()),'masquee au depart'
+    assert P('ManualExitTotal')==20.0
+    # etat pret : platine manuelle visee
+    aim((2730,1000,92),(2730,1130,100))
+    yield from wait_for(lambda:shown(card()))
+    c=card();print('LK pret',[txt(c,n) for n in ('CardTitle','CardStatus','CardSub','CardTimeLabel','CardTime','CardHint')],round(c['CardBar'].get_editor_property('percent'),2))
+    assert shown(c) and txt(c,'CardTitle')=='SAS B4' and txt(c,'CardStatus')=='FERMÉ' and txt(c,'CardSub')=='Commande manuelle' and txt(c,'CardTime')=='20 s' and txt(c,'CardHint')=='Maintenir'
+    # platine payante : pas de carte
+    aim((2730,1000,92),(2730,1130,205));yield from wait_for(lambda:hidden(card()))
+    assert hidden(card()),'pas de carte sur la platine payante'
+    aim((2730,1000,92),(2730,1130,100));yield from wait_for(lambda:shown(card()))
+    # maintien
     pawn.call_method('PointerPress',());yield 20
-    h=hud(world);bar=h.get_editor_property('ManualBar');lab=h.get_editor_property('ManualLabel')
-    p1=bar.get_editor_property('percent');print('LK maintien restant',round(P('ManualExitRemaining'),1),'barre',vis(bar),'pct',round(p1,2),repr(str(lab.get_text())))
-    assert P('ManualExitRemaining')>0 and 'COLLAPSED' not in vis(bar) and 'COLLAPSED' not in vis(lab)
-    assert 'COMMANDE MANUELLE' in str(lab.get_text())
+    c=card();p1=c['CardBar'].get_editor_property('percent');print('LK maintien',[txt(c,n) for n in ('CardSub','CardTimeLabel','CardTime','CardHint')],round(p1,2))
+    assert txt(c,'CardSub')=='Commande en cours' and txt(c,'CardHint')=='Relâcher pour annuler' and txt(c,'CardTimeLabel')=='Temps restant'
     u.GameplayStatics.set_global_time_dilation(world,10);t0=u.GameplayStatics.get_time_seconds(world)
-    while P('ManualExitRemaining')>14 and u.GameplayStatics.get_time_seconds(world)-t0<40:
-        yield 5
+    while P('ManualExitRemaining')>14 and u.GameplayStatics.get_time_seconds(world)-t0<40:yield 5
     u.GameplayStatics.set_global_time_dilation(world,1.0);yield 6
-    print('LK apres acceleration restant',round(P('ManualExitRemaining'),1))
-    assert 0<P('ManualExitRemaining')<=14.5,'le maintien doit etre en cours'
-    p2=hud(world).get_editor_property('ManualBar').get_editor_property('percent');print('LK pct plus tard',round(p2,2))
-    assert p2>p1,'le pourcentage doit croitre'
-    pawn.call_method('PointerRelease',());yield 8
-    h=hud(world);print('LK relache restant',P('ManualExitRemaining'),'barre',vis(h.get_editor_property('ManualBar')))
-    assert P('ManualExitRemaining')==0 and 'COLLAPSED' in vis(h.get_editor_property('ManualBar')) and 'COLLAPSED' in vis(h.get_editor_property('ManualLabel'))
+    p2=card()['CardBar'].get_editor_property('percent');print('LK pct plus tard',round(p2,2),txt(card(),'CardTime'))
+    assert p2>p1 and 0.2<p2<0.5
+    # regard detourne pendant le maintien : la carte reste
+    aim((2730,1000,92),(2000,300,300));yield 10
+    assert shown(card()),'la carte reste pendant le maintien meme si le regard se detourne'
+    aim((2730,1000,92),(2730,1130,100));yield 6
+    # annulation
+    pawn.call_method('PointerRelease',());yield 10
+    c=card();print('LK annule',[txt(c,n) for n in ('CardSub','CardTime','CardHint')],round(c['CardBar'].get_editor_property('percent'),2))
+    assert txt(c,'CardSub')=='Commande interrompue' and txt(c,'CardHint')=='Réessayer' and txt(c,'CardTime')=='20 s' and c['CardBar'].get_editor_property('percent')==0
+    # ouverture
+    gm.call_method('RestoreExit',());yield 10
+    gm.call_method('RequestPickup',('B2_Armoire',25.0));yield 3
+    c=card();print('LK ouvert',[txt(c,n) for n in ('CardStatus','CardSub','CardTime','CardHint')],round(c['CardBar'].get_editor_property('percent'),2))
+    if not P('ExitPowered'):
+        gm.call_method('RestoreExit',());yield 10;c=card()
+    assert P('ExitPowered') and txt(c,'CardStatus')=='EN SERVICE' and txt(c,'CardSub')=='Sas ouvert' and txt(c,'CardHint')=='Activé' and c['CardBar'].get_editor_property('percent')==1.0
+    # regard ailleurs : carte masquee
+    aim((2730,1000,92),(2000,300,300));yield from wait_for(lambda:hidden(card()))
+    assert hidden(card())
     print('LK PASS test16 explo')
 def check():
     if time.monotonic()-start>200:

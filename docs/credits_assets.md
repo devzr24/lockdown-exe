@@ -15,6 +15,7 @@ Tableau à tenir à jour avant tout ajout dans le projet. Un modèle CC BY impos
 | 3D Zombie Apocalypse Survivor Male Character | codersan | Sketchfab | CC BY (à confirmer) | https://sketchfab.com/3d-models/3d-zombie-apocalypse-survivor-male-character-f56ffc64d18c40cf95d17559542ca44c | Survivants (retargeté Manny/Quinn) | non téléchargé |
 | Modular SciFi MegaKit [Standard] (pièces importées : murs, sols, cadres et portes, lampes, props) | Quaternius | quaternius.com | CC0 1.0 (License_Standard.txt) | https://quaternius.com | Décor de la salle 3D (Content/LOCKDOWN/Environment/Megakit) | importé (FBX ; matériaux recréés à partir des textures du kit) |
 | Mannequin Manny (SKM_Manny_Simple, MM_Idle, MF_Unarmed_Walk_Fwd, MM_Death_Back_01) | Epic Games | Contenu du modèle UE 5.8 (Templates/TemplateResources) | Licence Epic (contenu Unreal Engine) | — | Survivants 3D (Content/Characters/Mannequins) | importé (copie locale, aucun téléchargement) |
+| Mannequin Quinn (SKM_Quinn_Simple) | Epic Games | Galerie de NiagaraFab, dossier Gallery/SkeletalMesh/Mannequins | Licence Epic (contenu Unreal Engine) | — | Une personne de G1 et une personne de G2 | Importé sur le squelette commun SK_Mannequin avec les animations existantes. |
 | Kenney Sci-fi Sounds, Interface Sounds, Impact Sounds (doorOpen_000, doorClose_000, error_004, impactMetal_heavy_001) | Kenney | kenney.nl | CC0 1.0 (License.txt des archives) | https://kenney.nl | Sons de portes et de levier (Content/LOCKDOWN/Audio/Doors) | importé (OGG, 4 sons utilisés) |
 | FREE 90s Stylized Office pack (bureau, chaise, ordinateur, clavier, armoire ; 11 pièces utilisées) | ilyagum | Fab | Licence standard Fab (fiche lue le 2026-12-18) : usage en jeu autorisé, crédit facultatif | https://www.fab.com/listings/4883976c-e69a-44fe-bd51-df6d59395121 | Bureau de contrôle (Content/LOCKDOWN/Environment/Props/Office, `BP_ControlDesk`) | importé (GLB) ; crédit facultatif, ajouté au bilan par courtoisie |
 | CRT Monitor | James.Harness | Sketchfab | CC BY 4.0 (métadonnées du .glb) | https://sketchfab.com/3d-models/crt-monitor-e2dd2887a8904e4fa3d5a32e2935adb9 | Moniteur du bureau de contrôle (Props/Crt) | importé (GLB) ; crédit à afficher : « CRT Monitor » par James.Harness, CC BY 4.0 |
@@ -26,6 +27,19 @@ Tableau à tenir à jour avant tout ajout dans le projet. Un modèle CC BY impos
 | Post Soviet Hospital Corridor | White Noise Team | Fab | CC BY 4.0, offre `CC-BY` (`cc-by`) dans les [métadonnées Fab](https://www.fab.com/i/listings/a29147fa-a931-44ab-9870-4573988b8245), vérifiées le 2026-12-21 | [Fiche Fab](https://www.fab.com/listings/a29147fa-a931-44ab-9870-4573988b8245) | Paroi optionnelle en B2 | **Conditionnelle : seulement si la paroi hospitalière est intégrée.** Afficher « Post Soviet Hospital Corridor » par White Noise Team, avec la source Fab, le lien [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) et une mention des modifications effectivement réalisées, le cas échéant. |
 
 **Recommandation pour la démo Exploration.** Écarter la paroi hospitalière. La plaque de sortie de B1 et la caisse Megakit de B2 suffisent à orienter le joueur vers la batterie. Une nouvelle paroi demanderait de vérifier son gabarit, son éclairage et les collisions dans le couloir, alors que la tenue du parcours et la lisibilité du HUD restent à valider dans le paquet.
+
+## Décor Exploration · fiches consultées le 2026-12-21
+
+Les fiches Fab publiques affichent un tiret au champ Licence. Le groupe de licence et les paliers ont été confirmés dans les offres officielles de chaque fiche.
+
+| Nom | Auteur | Source | Licence lue | Lien | Emplacement prévu | État |
+|---|---|---|---|---|---|---|
+| Steel Frame Shelves 01 | James Ray Cock | Poly Haven | CC0, indiqué sur la fiche | [Fiche source](https://polyhaven.com/a/steel_frame_shelves_01) | B5, rayonnage en (2060,2240,0), face −Y | Import déclaré par Claude Code, prochain paquet à contrôler |
+| Filing cabinet - green | Sousinho Games | Fab | Licence standard Fab (Personal et Professional, métadonnées de la fiche) | [Fiche Fab](https://www.fab.com/listings/131c2642-60bf-4488-ac94-0b859ef2d0fc) · [Offres de licence](https://www.fab.com/i/listings/131c2642-60bf-4488-ac94-0b859ef2d0fc) | B5, armoire des archives | Import déclaré par Claude Code, prochain paquet à contrôler |
+| Warning Signs | Naked Singularity Studio - Realistic (nakedsingularity) | Fab | Licence standard Fab (Personal et Professional, métadonnées de la fiche) | [Fiche Fab](https://www.fab.com/listings/e116a290-4908-4aef-ab00-870adae9f39b) · [Offres de licence](https://www.fab.com/i/listings/e116a290-4908-4aef-ab00-870adae9f39b) | Murs de B2, B3 et B4 | Import déclaré par Claude Code, prochain paquet à contrôler |
+| Grime and Damage Decal: Leak 01 | Orqa Official | Fab | Licence standard Fab (Personal et Professional, métadonnées de la fiche). La description autorise l’usage commercial et exclut la redistribution des fichiers du décalque seuls. | [Fiche Fab](https://www.fab.com/listings/5b995a71-eaf2-4650-84e0-1fd80c078dfc) · [Offres de licence](https://www.fab.com/i/listings/5b995a71-eaf2-4650-84e0-1fd80c078dfc) | Mur en B2 ou B3, hors plaque et invite | Import déclaré par Claude Code, prochain paquet à contrôler |
+
+Le montage B5 annoncé dans la coordination diffère du plan de pose ci-dessus. Deux rayonnages y sont signalés à Y = 2310 et deux panneaux ainsi qu’une fuite prototype sont déjà posés en B5. Les panneaux B2 à B4 et la pose de fuite B2/B3 restent des cibles de recette.
 
 ## Déjà dans le projet
 

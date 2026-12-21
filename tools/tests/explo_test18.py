@@ -46,6 +46,8 @@ def run(world,gm,gs):
     pawn.call_method('PointerPress',());yield 3;pawn.call_method('PointerRelease',());yield 8
     rm=str(P('RadioMessage'));print('LK G1',rm)
     assert 'Évacuation confirmée' not in rm and '2 sur 5' in rm
+    ob=txt('ObjectiveText');print('LK objectif',ob)
+    assert ob.startswith('Envoyez G2') and 'B5' in ob,ob
     aim((1830,1860,92),(1830,1980,170));yield 10
     pawn.call_method('PointerPress',());yield 3;pawn.call_method('PointerRelease',());yield 20
     assert P('Finished') and P('EvacDirect')
