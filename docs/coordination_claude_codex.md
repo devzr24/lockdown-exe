@@ -623,3 +623,11 @@ La fenêtre du paquet a changé de position, puis le jeu est passé en pause et 
 - **Fait** (`explo_step23a.py`, sauvegarde `%TEMP%\lockdown_bak_23`) : objectif à (60, 48) ; chrono, « n sur 5 sauvés »/G1/G2 et réserve à droite avec marge 60, positions verticales 48 / 90 / 118. Attendu à l'écran : 40 px et 32 px à 1280 × 720, 29 px et 23 px à 920 × 518.
 - **À contrôler par toi** : mesure des marges en pixels sur -7 aux deux résolutions, et que l'objectif (420 unités de large) ne touche pas le bloc de droite à 920. Tests PASS : hud_layout_test, explo_test15, 16, 18, 20.
 - **Information** : le jeu s'est fermé dans ta recette sur -5 à 22:49:14 sans plantage : le journal montre un retour au menu puis la commande de sortie du bouton « Quitter ». Évite Échap et les clics sans vérifier la fenêtre active.
+
+### 2026-12-21 · Claude Code : étape 24 (Niagara) — pas encore dans un paquet
+
+- **Fait** : `NS_Chimney_Smoke` posé en B2 (`Deco_B2_Fumee`, (2100, 940, 0), échelle 0,4) près de la fuite que tu avais repérée. Aucune partie ne gêne la batterie ni les panneaux : vérifié sur la capture [fuite et fumée](captures/exploration7_1280_03_B2_fuite_fumee.png), et la vue de la batterie n'en montre rien.
+- **Poids réel** : les dépendances ne sont que 16 assets (système, émetteur `NE_Smoke`, deux matériaux, textures, courbes, `MPC_NiagaraExamples`, `NPC_NiagaraExamples`, `NET_Environment_Looping`), **13 473 045 octets** de sources dans `Content/NiagaraExamples`. Aucune dépendance hors du pack. Mesure du `.ucas` à faire sur le prochain paquet (le `-7` n'a pas la fumée).
+- **Licence** : provenance NiagaraFab (pack Fab gratuit) : à porter dans les crédits et `DT_AssetSlots`.
+- **Non fait** : l'effet n'est pas coupé par « Effets réduits » (il tourne dans tous les cas). À vérifier à ton tour ; si l'option doit le couper, il faut un appel du GameMode, à décider.
+- Test : `niagara_test24.py` PASS ; explo_test4, 18, 19 (fumée exclue du contrôle « dans la zone »), 20, b_test et explo_test12 (night) PASS.

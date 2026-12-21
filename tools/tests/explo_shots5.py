@@ -17,7 +17,7 @@ def run(world,gm,gs):
         cp=pawn.get_component_by_class(u.CameraComponent).get_world_location()
         u.GameplayStatics.get_player_controller(world,0).set_control_rotation(u.MathLibrary.find_look_at_rotation(cp,u.Vector(*target)))
     def shot(name):
-        u.SystemLibrary.execute_console_command(world,'Shot ShowUI Name=x6_%d_%s'%(W,name));print('LK shot',name)
+        u.AutomationLibrary.take_high_res_screenshot(W,H,'x7_%d_%s.png'%(W,name));print('LK shot',name)
     gm.call_method('BeginShift',(False,));yield 60
     aim((1800,900,92),(1800,1060,100));yield 60;shot('01_B2_batterie_invite');yield 60
     aim((2000,700,110),(2060,1140,175));yield 40;shot('02_B2_panneaux');yield 60

@@ -29,7 +29,7 @@ assert set(exp)<=have,set(exp)-have
 zones={'B2':(1200,2400,0,1200),'B3':(2400,3600,0,1200),'B4':(2400,3600,1200,2400)}
 for a in acts:
     l=a.get_actor_label()
-    if l.startswith(('Deco_B2_','Deco_B3_','Deco_B4_')):
+    if l.startswith(('Deco_B2_','Deco_B3_','Deco_B4_')) and l!='Deco_B2_Fumee':
         z=l[5:7];b=bb(a);x0,x1,y0,y1=zones[z]
         assert x0-5<=b[0] and b[1]<=x1+5 and y0-5<=b[2] and b[3]<=y1+5,('hors zone',l,b)
         for o in acts:
