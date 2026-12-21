@@ -1,0 +1,10 @@
+Id;Lot;Zone;État;Objet ou asset;X;Y;Z;Orientation ou cible;Fonction
+Batterie_B2;2;B2;Au sol puis sur étagère;BP_Pickup;1800;1000;0;Face au sud vers 1800 890;SlotId=B2_Armoire · +25 · Z final indicatif 85 cm
+Batterie_B4;2;B4;Au sol puis sur chariot;BP_Pickup;3290;2040;0;Face au sud-ouest vers 3210 1970;SlotId=B4_Chariot · +15 · Z final indicatif 90 cm · vérifier le piètement
+Batterie_B5;2;B5;Au sol puis sur étagère;BP_Pickup;1640;2180;0;Face au sud vers 1640 2070;SlotId=B5_Maintenance · +25 · Z final indicatif 85 cm
+Panneau_Sas_Payer;3;B3;Implanté · nouvelle pose;BP_ExitPanel;2770;1130;175;Face −Y vers 2770 1050;Mode=PAY · panneau haut · contrôler la séparation des cibles en Z
+Panneau_Sas_Manuel;3;B3;Implanté · nouvelle pose;BP_ExitPanel;2770;1130;120;Face −Y vers 2770 1050;Mode=MANUAL · panneau bas · contrôler la séparation des cibles en Z
+Levier_B2-B3_cote_B3;3;B3;Implanté · visée PIE;BP_DoorLever;2476;310;0;Yaw 0° · face +X vers 2586 310;DoorId=b2 b3 · Source=Lever · verrou local à 10 · même porte que le levier en B2
+Ordre_G1_B3;4;B3;Position relevée · orientation cible;BP_RescuePoint;3140;680;115;Yaw −90° · face −X vers 3020 690;GroupId=G1 · E · Envoyer vers le sas · garder l’axe du seuil libre
+Ordre_G2_B5;4;B5;Position relevée · orientation cible;BP_RescuePoint;1830;1980;115;Yaw +56° · face sud-est vers 1950 1900;GroupId=G2 · E · Envoyer vers le sas · viser par le flanc du groupe
+Compteur_B4;4;B4;Position relevée · orientation cible;BP_ExitCounter;3490;1700;180;Yaw −90° · face −X vers le centre de B4;{ArrivedCount} sur 5 sauvés · lecture depuis le centre de B4 · sans collision

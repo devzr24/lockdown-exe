@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCKDOWN.EXE · Maquette Exploration</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #f2f1e9;
+    --muted: #a8b8bd;
+    --line: #2d3c41;
+    --plate: #131c20;
+    --gold: #f2c76b;
+    --green: #b5efce;
+    font-family: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #0c1215; color: var(--ink); }
+  main { width: min(1376px, calc(100% - 64px)); margin: 36px auto 28px; }
+  .heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: clamp(24px, 3.2vw, 37px); font-weight: 650; letter-spacing: -.035em; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #d6edff; outline-offset: 3px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tabs button, .width-control {
+    padding: 9px 13px; background: #111a1e; border: 1px solid var(--line); border-radius: 4px;
+    color: var(--muted); font-size: .88rem;
+  }
+  .tabs button:hover, .width-control:hover { color: var(--ink); }
+  .tabs button[aria-pressed="true"], .width-control[aria-pressed="true"] {
+    color: var(--gold); border-color: #c49d55; background: #2a251a;
+  }
+  .viewport {
+    width: 100%; max-width: 1280px; aspect-ratio: 16 / 9; position: relative; margin: 0 auto;
+    isolation: isolate; overflow: hidden; container-type: inline-size; background: #131b20;
+    border: 1px solid #3d4a4d; box-shadow: 0 18px 58px #0007;
+  }
+  .viewport.narrow { max-width: 920px; }
+  .scene, .scene::after, .content { position: absolute; inset: 0; }
+  .scene { z-index: -1; overflow: hidden; }
+  .scene img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  .scene::after {
+    content: ""; background: linear-gradient(#05090cbf, transparent 34%, transparent 61%, #06090c 90%);
+    pointer-events: none;
+  }
+  .scene.office img { width: 122%; height: 122%; left: 10%; top: -10%; object-position: center 42%; }
+  .scene.office::after {
+    background: linear-gradient(90deg, #080f13 0%, #0a1215f7 28%, #0a1215cc 44%, transparent 71%),
+      linear-gradient(0deg, #080e12 8%, transparent 34%);
+  }
+  .scene.corridor img, .scene.group img { inset: -7%; width: 114%; height: 114%; }
+  .scene.corridor::after {
+    background: linear-gradient(#05090ca0, transparent 34%, transparent 60%, #06090c 88%),
+      linear-gradient(270deg, #0a1014 0%, transparent 18%);
+  }
+  .scene.airlock img { object-position: center; }
+  .scene.end img { inset: -10%; width: 120%; height: 120%; filter: blur(4px); }
+  .scene.end::after { background: #060a0cbd; }
+  .menu {
+    position: absolute; left: 6.25%; top: 50%; transform: translateY(-50%); width: 47%;
+  }
+  .menu h2 {
+    margin: 0 0 4cqw; font-size: 6.1cqw; font-weight: 750; line-height: .92; letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+  .menu h2 span { display: block; color: var(--gold); }
+  .actions { display: grid; gap: .8cqw; width: min(100%, 26cqw); }
+  .action {
+    padding: 1.05cqw 1.4cqw; border-radius: .25cqw; border: 1px solid #435159; background: #172126e8;
+    text-align: left; font-size: clamp(11px, 1.55cqw, 22px); font-weight: 650;
+  }
+  .action:hover { background: #263840; }
+  .action.primary { background: var(--gold); border-color: var(--gold); color: #17150f; }
+  .action.primary:hover { background: #ffdc87; }
+  .hud-head {
+    position: absolute; inset: 5% 4.3% auto; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3.1cqw; align-items: start;
+  }
+  .objective {
+    justify-self: start; max-width: 43cqw; padding: .75cqw 1.25cqw;
+    border-left: .27cqw solid var(--gold); background: #0c1418ed; border-radius: 0 .25cqw .25cqw 0;
+  }
+  .location { display: block; font: 650 clamp(8px, .95cqw, 14px) Consolas, monospace; color: var(--gold); }
+  .objective strong { display: block; margin-top: .27cqw; font-size: clamp(11px, 1.8cqw, 27px); line-height: 1.25; }
+  .metrics {
+    min-width: 14cqw; margin: 0; padding: .68cqw 1cqw;
+    background: #0c1418ed; border: 1px solid #54646a; border-radius: .3cqw;
+    font: 650 clamp(11px, 1.23cqw, 16px) Consolas, monospace;
+  }
+  .metrics div { display: flex; justify-content: space-between; gap: 1.3cqw; align-items: baseline; }
+  .metrics div + div { margin-top: .36cqw; }
+  .metrics dt { color: var(--muted); }
+  .metrics dd { margin: 0; white-space: nowrap; }
+  .metrics .rescued { padding-top: .42cqw; border-top: 1px solid #485558; justify-content: end; color: var(--green); }
+  .sign, .sas-status {
+    position: absolute; font: 700 clamp(8px, 1.2cqw, 17px) Consolas, monospace;
+    color: #f6edd7; border: 1px solid #92896f; border-radius: .2cqw; background: #141a1df5;
+    padding: .45cqw .8cqw; box-shadow: 0 3px 18px #000b;
+  }
+  .sign {
+    top: 0; left: 53.5%; width: 24%; min-height: 6.3cqw; display: grid; place-items: center;
+    background: #141a1d; border-top: 0; text-align: center;
+  }
+  .sas-status { top: 25%; left: 50%; min-width: 33cqw; transform: translateX(-50%); text-align: center; background: #141a1d; }
+  .sas-status em { display: block; color: var(--gold); margin-top: .26cqw; font-style: normal; }
+  .reticle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: .45cqw; height: .45cqw; border-radius: 50%; background: #f5f7f5; box-shadow: 0 0 0 1px #111; }
+  .interaction {
+    position: absolute; top: 54%; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    padding: .6cqw .9cqw; border: 1px solid #65787c; border-radius: .3cqw;
+    background: #10191ef5; font-size: clamp(9px, 1.35cqw, 19px);
+  }
+  .key { color: var(--gold); padding: .06em .45em; border: 1px solid #77664a; border-radius: .2em; margin-right: .45em; font: 700 1em Consolas, monospace; }
+  .manual-state {
+    position: absolute; left: 50%; bottom: 17%; transform: translateX(-50%);
+    width: min(46cqw, 490px); padding: .9cqw 1.15cqw; border: 1px solid #77664a; border-radius: .3cqw;
+    background: #10191ef5; font-size: clamp(9px, 1.35cqw, 19px);
+  }
+  .manual-state div { display: flex; justify-content: space-between; gap: .5em; }
+  .manual-state progress { width: 100%; height: .68cqw; margin-top: .6cqw; accent-color: var(--gold); }
+  .event {
+    position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); max-width: 78%;
+    padding: .58cqw 1.2cqw; background: #0c1418f5; border: 1px solid #56696b;
+    border-radius: .3cqw; text-align: center; font-size: clamp(9px, 1.28cqw, 18px);
+  }
+  .outcome, .dialog {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 61%; background: #111a1eec; border: 1px solid #526268; border-top: .35cqw solid var(--green);
+    padding: 3cqw 3.3cqw; box-shadow: 0 20px 60px #0009;
+  }
+  .outcome h2, .dialog h2 { margin: 0; line-height: 1; font-size: 4.8cqw; letter-spacing: -.05em; }
+  .outcome dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 2.5cqw 0; border-block: 1px solid #3d4a4d; }
+  .outcome dl div { display: grid; gap: .25cqw; padding: 1.15cqw 1cqw; }
+  .outcome dl div + div { border-left: 1px solid #3d4a4d; }
+  .outcome dt { font-size: 1.3cqw; color: var(--muted); }
+  .outcome dd { margin: 0; font-size: 3.4cqw; font-weight: 700; }
+  .outcome dl div:first-child dd { color: var(--green); }
+  .outcome-actions { display: flex; gap: .9cqw; }
+  .outcome-actions .action { min-width: 14cqw; }
+  .dialog { z-index: 2; border-top-color: var(--gold); }
+  .dialog h2 { margin-bottom: 1.7cqw; font-size: 3.2cqw; }
+  .caption {
+    display: flex; justify-content: space-between; align-items: start; gap: 18px;
+    max-width: 1280px; margin: 14px auto 0; font-size: .9rem; color: var(--muted); line-height: 1.55;
+  }
+  .caption p { margin: 0; }
+  .caption strong { color: var(--ink); }
+  @media (max-width: 660px) {
+    main { width: calc(100% - 24px); margin-top: 18px; }
+    .heading { align-items: start; flex-wrap: wrap; }
+    .caption { display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="heading">
+    <h1>Maquette Exploration</h1>
+    <button class="width-control" id="width" aria-pressed="false" type="button">Tester à 920 px</button>
+  </header>
+  <nav class="tabs" aria-label="Vues de la maquette">
+    <button data-view="menu" aria-pressed="true" type="button">Accueil</button>
+    <button data-view="explore" aria-pressed="false" type="button">Explorer B1</button>
+    <button data-view="sas" aria-pressed="false" type="button">Ouvrir le sas</button>
+    <button data-view="group" aria-pressed="false" type="button">Envoyer G2</button>
+    <button data-view="end" aria-pressed="false" type="button">Bilan</button>
+  </nav>
+  <section class="viewport" id="viewport" aria-label="Aperçu du jeu">
+    <div class="scene office" id="scene"><img id="background" src="../captures/essai_05_salle_bureau.jpg" alt=""></div>
+    <div class="content" id="content"></div>
+    <section class="dialog" id="dialog" role="dialog" aria-labelledby="dialog-title" hidden>
+      <h2 id="dialog-title">Quitter la partie ?</h2>
+      <div class="outcome-actions"><button class="action primary" data-action="stay" type="button">Rester</button>
+      <button class="action" data-action="exit" type="button">Quitter</button></div>
+    </section>
+  </section>
+  <footer class="caption"><p id="caption"></p><p>Maquette HTML · fonds issus de captures Unreal</p></footer>
+</main>
+<script>
+  const office = '../captures/essai_05_salle_bureau.jpg';
+  const corridor = '../captures/paquet_2af7cf1_01_sortie_B2_depuis_B1.jpg';
+  const airlock = 'fond_exploration_sas.png';
+  const exit = '../captures/paquet_4721f37_01_plaque_B4_depuis_B3.jpg';
+  const viewport = document.getElementById('viewport');
+  const scene = document.getElementById('scene');
+  const background = document.getElementById('background');
+  const content = document.getElementById('content');
+  const dialog = document.getElementById('dialog');
+  const caption = document.getElementById('caption');
+  let current = 'menu';
+  let manualTimer;
+  let manualSeconds = 12;
+  let sasPowered = false;
+  const views = {
+    menu: ['office', office, '<strong>Accueil.</strong> Deux actions. Le bureau et le CRT posent le décor.'],
+    explore: ['corridor', corridor, '<strong>Exploration.</strong> Une plaque dans la salle indique la direction. Le HUD tient dans les deux coins.'],
+    sas: ['airlock', airlock, '<strong>Sas.</strong> La progression a une place fixe. Appuyez sur E pour annuler ou relancer la simulation.'],
+    group: ['group', exit, '<strong>Ordre local.</strong> L’invite se montre à portée du groupe. Appuyez sur E pour simuler le dernier sauvetage. Image du passage B4 utilisée comme fond.'],
+    end: ['end', exit, '<strong>Bilan.</strong> Les trois chiffres disent immédiatement ce qui s’est passé.']
+  };
+  function hud(location, objective, energy, time, saved) {
+    return '<header class="hud-head"><div class="objective"><span class="location">' + location +
+      '</span><strong>' + objective + '</strong></div><dl class="metrics"><div><dt>Énergie</dt><dd>' +
+      energy + '/100</dd></div><div><dt>Aube</dt><dd>' + time +
+      '</dd></div><div class="rescued"><dd>' + saved + ' sur 5 sauvés</dd></div></dl></header>';
+  }
+  function action(label, command, primary = false) {
+    return '<button type="button" class="action' + (primary ? ' primary' : '') +
+      '" data-action="' + command + '">' + label + '</button>';
+  }
+  function render() {
+    const [type, image, note] = views[current];
+    scene.className = 'scene ' + type;
+    const source = current === 'sas' && sasPowered ? exit : image;
+    if (background.getAttribute('src') !== source) background.src = source;
+    caption.innerHTML = note;
+    document.querySelectorAll('[data-view]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.view === current));
+    });
+    if (current === 'menu') {
+      content.innerHTML = '<div class="menu"><h2>LOCKDOWN<span>.EXE</span></h2><div class="actions">' +
+        action('Jouer', 'play', true) + action('Quitter', 'quit') + '</div></div>';
+    } else if (current === 'explore') {
+      content.innerHTML = hud('B1 · Accueil', 'Trouvez une batterie en B2', 20, '04:55', 0) +
+        '<div class="sign">B2 · COULOIR →</div><span class="reticle" aria-hidden="true"></span>';
+    } else if (current === 'sas') {
+      updateSas();
+    } else if (current === 'group') {
+      content.innerHTML = hud('B5 · Archives', 'Rejoignez le groupe des archives', 20, '03:47', 2) +
+        '<span class="reticle" aria-hidden="true"></span>' +
+        '<button class="interaction" data-action="send" type="button"><span class="key">E</span>Envoyer vers le sas</button>' +
+        '<div class="event">G1 évacué.</div>';
+    } else {
+      content.innerHTML = '<section class="outcome"><h2>Évacuation</h2><dl>' +
+        '<div><dt>Sortis</dt><dd>5</dd></div><div><dt>Dans l’aile</dt><dd>0</dd></div><div><dt>Perdus</dt><dd>0</dd></div>' +
+        '</dl><div class="outcome-actions">' + action('Rejouer', 'play', true) + action('Menu', 'menu') + '</div></section>';
+    }
+  }
+  function updateSas() {
+    const state = sasPowered ? 'EN SERVICE' : 'HORS TENSION';
+    const objective = sasPowered ? 'Rejoignez le groupe de l’escalier' : 'Remettez le sas B4 en service';
+    let detail = '';
+    if (manualSeconds > 0) {
+      detail = '<div class="manual-state"><div><strong>Commande manuelle</strong><span>' +
+        manualSeconds + ' s</span></div><progress aria-label="Progression de la commande manuelle" max="20" value="' +
+        (20 - manualSeconds) + '"></progress></div>';
+    } else if (sasPowered) {
+      detail = '<div class="event">Sas en service.</div>';
+    }
+    const label = manualSeconds > 0 ? 'Annuler' : 'Commande manuelle · 20 s';
+    const control = sasPowered ? '' : '<button class="interaction" data-action="manual" type="button"><span class="key">E</span>' + label + '</button>';
+    content.innerHTML = hud('B3 · Escalier', objective, 35, '04:17', 0) +
+      '<div class="sas-status">SAS B4<em>' + state + '</em></div>' +
+      '<span class="reticle" aria-hidden="true"></span>' + control + detail;
+  }
+  function startManual(seconds) {
+    clearInterval(manualTimer);
+    manualSeconds = seconds;
+    render();
+    manualTimer = setInterval(() => {
+      manualSeconds -= 1;
+      if (manualSeconds === 0) {
+        clearInterval(manualTimer);
+        sasPowered = true;
+        render();
+      } else {
+        const progress = content.querySelector('progress');
+        progress.value = 20 - manualSeconds;
+        content.querySelector('.manual-state span').textContent = manualSeconds + ' s';
+      }
+    }, 1000);
+  }
+  function changeView(view) {
+    clearInterval(manualTimer);
+    dialog.hidden = true;
+    current = view;
+    sasPowered = false;
+    manualSeconds = 0;
+    if (view === 'sas') startManual(12);
+    else render();
+  }
+  function interact(command) {
+    if (command === 'play') changeView('explore');
+    if (command === 'send') changeView('end');
+    if (command === 'menu' || command === 'exit') changeView('menu');
+    if (command === 'quit') {
+      dialog.hidden = false;
+      dialog.querySelector('[data-action=stay]').focus();
+    }
+    if (command === 'stay') {
+      dialog.hidden = true;
+      content.querySelector('[data-action=quit]').focus();
+    }
+    if (command === 'manual' && !sasPowered) {
+      if (manualSeconds > 0) {
+        clearInterval(manualTimer);
+        manualSeconds = 0;
+        render();
+      } else {
+        startManual(20);
+      }
+    }
+  }
+  document.querySelector('.tabs').addEventListener('click', event => {
+    const button = event.target.closest('[data-view]');
+    if (button) changeView(button.dataset.view);
+  });
+  viewport.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+    if (button) interact(button.dataset.action);
+  });
+  document.getElementById('width').addEventListener('click', event => {
+    const active = viewport.classList.toggle('narrow');
+    event.currentTarget.setAttribute('aria-pressed', String(active));
+    event.currentTarget.textContent = active ? 'Revenir à 1280 px' : 'Tester à 920 px';
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog.hidden) interact('stay');
+    if (event.key.toLowerCase() !== 'e' || event.repeat || !dialog.hidden) return;
+    if (current === 'sas') interact('manual');
+    if (current === 'group') interact('send');
+  });
+  const requestedView = new URLSearchParams(location.search).get('vue');
+  if (Object.hasOwn(views, requestedView)) changeView(requestedView);
+  else render();
+</script>
+</body>
+</html>

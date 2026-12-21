@@ -1,0 +1,12 @@
+Id;Lot;Zone;État;Objet ou asset;X;Y;Z;Orientation ou cible;Fonction
+Repere_B1_Bureau;6;B1;Existant · repère carte;BP_ControlDesk · Office + CRT;115;800;0;Conserver vers +X;Repère de l’accueil · dégager la vue vers B2
+Repere_B2_Couloir;6;B2;Proposition;Post Soviet Hospital Corridor · un module de paroi;1800;150;0;Face visible +Y · aligner le long de X;Habiller le côté sud sans recouvrir la lumière ni les seuils
+Repere_B2_Armoire;6;B2;Proposition;Armoire ou niche Megakit + voyant;1800;1060;0;Face −Y;Plateau sous Batterie_B2 · débordement maximal après contrôle du pivot
+Repere_B3_Lampe;6;B3;Proposition;Prop_Light_Corner + Spot Light;3070;380;285;Viser 3000 560 105;Éclairer les silhouettes de G1 vues en entrant
+Repere_B4_Chariot;6;B4;Existant · repère carte;Deco_Chariot_B4 · Hospital Trolley;3315;2085;0;Yaw −90°;Conserver NoCollision et éclairer le côté portant la batterie
+Repere_B5_Armoire;6;B5;Proposition;Filing cabinet green ou armoire Megakit;1640;2240;0;Face −Y;Batterie de maintenance visible depuis les archives
+Repere_B5_Rayonnage;6;B5;Proposition;Steel Frame Shelves 01;2060;2240;0;Face −Y;Ranger contre le mur nord · laisser libres B5 vers B4 et B5 vers B6
+Repere_B6_Plaque;6;B5;Proposition;Plaque Salle serveurs · B6;1285;2040;175;Face +X vers l’approche côté archives;Identifier le seuil · poser hors de la largeur utile de la baie
+Repere_B6_Baie;6;B6;Proposition;Server Rack;430;2160;0;Face −Y;Silhouette visible depuis l’entrée à l’est · dégager le chemin central
+Repere_B6_Tableau;6;B6;Proposition;Props/Switchboard;700;2170;135;Face −Y;Distinguer le tableau de la baie · afficher les actions seulement lorsque le choix est actif
+Repere_B6_Accent;6;B6;Proposition;Prop_Light_Wide et lumière d’accent;560;1950;325;Viser 560 2130 125;Éclairer la baie et le tableau · réserver les témoins d’action à la phase de choix

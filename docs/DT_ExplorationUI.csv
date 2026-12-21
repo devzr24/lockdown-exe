@@ -1,0 +1,14 @@
+Name,Surface,Condition,Text,Sound
+Exit_Off,Plaque B3,ExitPowered=false,SAS B4 · HORS TENSION,
+Exit_On,Plaque B3,ExitPowered=true,SAS B4 · EN SERVICE,SW_Sys_PowerUp
+Exit_Pay,Commande haute,ExitPowered=false; cible PAY,E · Alimenter le sas ({RestoreExitCost} unités),
+Exit_PayDenied,Bandeau,RestoreExit Result=2,Énergie insuffisante. Utilisez la commande manuelle.,SW_UI_Denied
+Exit_Manual_Start,Commande basse,ExitPowered=false; ManualExitRemaining=0; cible MANUAL,E · Commande manuelle ({ManualExitSeconds} s),SW_Lever_Pull
+Exit_Manual_Running,Barre HUD,ManualExitRemaining>0,Commande manuelle · {SecondsLeft} s,
+Exit_Manual_Cancel,Commande basse,ManualExitRemaining>0; cible MANUAL,E · Annuler,
+Exit_Manual_Cancelled,Bandeau,CancelManualExit,Commande manuelle interrompue.,SW_UI_Click
+Group_Send,Invite de visée,Groupe vivant; ExitPowered=true,E · Envoyer vers le sas,
+Group_Wait,Invite de visée,Groupe vivant; ExitPowered=false,{GroupId} attend · Sas hors tension,
+Group_ExitOff,Bandeau,RequestLocalSend Result=3,Redonnez l’ordre après avoir alimenté le sas.,SW_UI_Denied
+Group_Saved,Bandeau,RequestLocalSend Result=1,{GroupId} évacué.,SFX_DoorRelay
+Exit_Count,Compteur B4,Exploration,{ArrivedCount} sur {SurvivorTotal} sauvés,

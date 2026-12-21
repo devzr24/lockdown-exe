@@ -1,4 +1,5 @@
 import unreal as u,time,traceback,os,csv,io
+u.get_default_object(u.load_class(None,"/Game/Blueprints/GM_Lockdown.GM_Lockdown_C")).set_editor_property("BalanceRow","Night1")  # FORCE_NIGHT1 : ancienne nuit
 SCN=os.environ.get('SCN','passive');P='0'
 dt=u.load_asset('/Game/Data/DT_Balance');s_=u.load_asset('/Game/Data/S_Balance')
 rows=list(csv.reader(io.StringIO(dt.export_to_csv_string())));rows[1][rows[0].index('SpreadProbability')]=P

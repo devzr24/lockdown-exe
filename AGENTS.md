@@ -7,7 +7,7 @@ Le GDD est dans docs/GDD.md. Une seule nuit, tutoriel intégré.
 
 ## Règles
 - Blueprints uniquement. Ne propose jamais de C++.
-- Tu ne peux pas modifier les .uasset. Tu écris des spécifications et des CSV.
+- Les .uasset peuvent être modifiés par les scripts Python de tools/ (dérogation du propriétaire, 2026-12-21), jamais à la main en binaire. Avant chaque script : éditeur Unreal fermé, copie de sauvegarde du .uasset visé, un seul changement par script, essai `*_test.py` ensuite. Voir tools/README.md. Tu continues d'écrire les spécifications et les CSV.
 - Pas d'Event Tick pour l'interface : Event Dispatchers et Bind Event.
 - 3D : le pawn (BP_FPPawn, ou BP_VRPawn si la VR est ajoutée) et les acteurs de la scène ne décident rien ; ils appellent le GameMode.
 - GameMode = règles. GameState = état, sans décision. PlayerController = entrées et interface.

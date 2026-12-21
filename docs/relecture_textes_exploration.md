@@ -1,0 +1,28 @@
+# Relecture des textes · candidat Exploration
+
+Lecture des chaînes des scripts et des textes visibles dans les captures d’éditeur. Le [panneau superposé](../LockdownExe/Saved/Screenshots/WindowsEditor/explo_panneaux.png) est déchiffrable dans la vue rapprochée. Le boîtier haut touche le bord supérieur et la ligne du panneau bas est proche du bord inférieur. Le [compteur B4](../LockdownExe/Saved/Screenshots/WindowsEditor/explo_compteur_B4.png) se lit, mais le vert pâle a peu de contraste avec le mur éclairé. Le rendu à 3 m, le bandeau en situation et le bilan définitif restent à vérifier sur le paquet.
+
+Adopter le vouvoiement du briefing partout. Les propositions ci-dessous suivent les gestes du candidat annoncé, notamment la commande manuelle lancée et annulée par un appui sur E et l’envoi à retenter après un refus.
+
+| Écran ou événement | Texte relevé ou point à contrôler | Proposition |
+|---|---|---|
+| But du briefing | « Sauvez G1 (2 personnes) et G2 (3) en les envoyant vers B4 avant l’aube. » Le second effectif est elliptique et les noms des lieux sont utiles dès le départ. | « Envoyez les deux personnes de l’escalier (B3) et les trois des archives (B5) vers le sas B4. » |
+| Briefing énergie | « Une batterie au sol (E) recharge votre énergie. Vous partez avec 20 sur 100. » La mention du sol vieillira dès la pose des meubles. | « Visez une batterie et appuyez sur E pour la prendre. Réserve de départ : 20/100. » |
+| Briefing du sas | « Au panneau de B3 » laisse croire que les deux actions partagent un bouton. La parenthèse est longue. | « En B3, le panneau du haut alimente le sas pour 30 unités. Celui du bas lance une commande manuelle de 20 s. Restez en B3 pendant l’opération. » |
+| Briefing ordres et commandes | « Levier : E verrouille une porte (10). Marche : ZQSD. » Le coût n’a pas d’unité. | « Sas en service, visez le panneau de chaque groupe et appuyez sur E. Verrouiller B2–B3 coûte 10 unités. Déplacement : ZQSD. » |
+| Batterie dans le niveau | « BATTERIE +25 · E : PRENDRE » combine quantité et geste. B4 doit afficher 15. | « Batterie +25 · E pour prendre » en B2/B5, « Batterie +15 · E pour prendre » en B4. |
+| Gain et réserve pleine | « Batterie : +25. Réserve 45/100. » est compréhensible. « Dépense de l’énergie puis reviens » tutoie. | « Batterie +{gain réel} · Réserve {énergie}/{maximum} » et « Réserve pleine · Batterie laissée sur place ». |
+| Panneau haut | « SAS B4 · HORS TENSION · E : ALIMENTER (-30) ». Le nombre seul laisse le coût implicite. | « SAS B4 · Hors tension » en titre. « E · Alimenter · 30 unités » à portée. |
+| Panneau bas | « E : COMMANDE MANUELLE (20 s · gratuite) ». « Gratuite » est moins précis que sa conséquence sur la réserve. | « E · Commande manuelle · 20 s », avec « Aucun coût en énergie » au briefing si nécessaire. |
+| Paiement refusé | « Pas assez d’énergie. Commande manuelle : 20 s sur place. » « Sur place » peut suggérer de tenir la touche ou de ne pas bouger. | « Il faut 30 unités. Utilisez le panneau du bas pour la commande manuelle. » |
+| Démarrage, attente et annulation | « Commande manuelle en cours. Reste en B3 pendant 20 s. » Puis le panneau montre le temps restant et E pour annuler. | « Restez en B3 jusqu’à la fin de l’opération. » Sur le panneau : « Commande manuelle · {temps restant} s · E pour annuler ». « Commande manuelle interrompue. » convient. |
+| Sas alimenté | « Sas en service. » et « SAS B4 · EN SERVICE ». | Conserver. Le message court répond immédiatement à l’action. |
+| Levier B3 | « B2 - B3 · E : verrouiller · 10 u ». Lisible de près. | « B2–B3 · E pour verrouiller · 10 unités », ou conserver « 10 u » si l’unité a été expliquée. |
+| Point du groupe | Le point affiche « SAS B4 HORS TENSION » avant l’ouverture, puis une chaîne longue « G1 · E : ENVOYER VERS LE SAS ». | « G1 · Sas hors tension » puis « G1 · E pour envoyer vers le sas ». Même modèle pour G2. |
+| Ordre refusé | « Le sas B4 est fermé. Remets-le en service, puis reviens. » Le message radio associé parle d’« attente », ce qui peut faire croire à un ordre mémorisé. | « Sas hors tension. Remettez-le en service, puis redonnez l’ordre. » Lire le même sens dans le bandeau et la radio. |
+| Ordre accepté | « G1 · En route vers le sas » alors que le compteur enregistre le groupe immédiatement sur ce candidat. « Déjà pris en charge » reste vague. | Pour le comportement actuel : « G1 évacué · 2 sur 5 sauvés ». Réserver « En route » à une version qui attend le franchissement. Pour un doublon sur un groupe évacué : « G1 déjà évacué. » |
+| Compteur | « SAUVÉS · 0 / 5 ». Lecture possible sur la capture. Le numérateur pourrait être plus naturel à lire à voix haute. | « 0 sur 5 sauvés », sur fond sombre mat. Même nomenclature pour 2 et 5. |
+| Mur et HUD | Le titre du mur « RADIO · SAS B4 EN SERVICE » associe une source et un état. Certains anciens scripts de HUD contiennent encore des consignes de retour aux talkies. Leur affichage sur ce paquet reste à observer. | « SAS B4 · Hors tension » ou « SAS B4 · En service ». Pendant la démo, contrôler que le HUD n’envoie jamais le joueur aux talkies et ne réclame aucun relais. |
+| Bilan | Le test confirme un `Outcome` commençant par « Aube ». Le titre « Évacuation » et les compteurs restent à constater dans le paquet. | « Évacuation » et « 5 sur 5 sauvés » pour la réussite complète. Si la sortie est partielle, distinguer « Sortis », « Dans l’aile » et « Perdus ». |
+
+Pour les chaînes chiffrées, afficher les valeurs chargées de la partie. Les textes proposés conservent le coût et la durée du candidat actuel. [Recette manuelle](demo_exploration_paquet.md)

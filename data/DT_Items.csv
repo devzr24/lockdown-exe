@@ -1,0 +1,3 @@
+ItemId,DisplayName,Type,Amount,Mesh,Sound,PickupText
+Battery_Large,Batterie,Energy,25,,SW_Sys_PowerUp,Batterie : +25
+Battery_Small,Batterie de maintenance,Energy,15,,SW_Sys_PowerUp,Batterie : +15

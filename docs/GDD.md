@@ -50,6 +50,10 @@ GameMode = règles. GameState = état, sans décision. PlayerController = entré
 
 Autres nuits, multijoueur, Quest autonome, C++.
 
+## 8. Variante « Exploration » (proposition du 21 décembre 2026)
+
+Le joueur parcourt les six zones, fouille, ramasse des batteries (énergie), un badge (B6), des disques (signaux) et des trousses (exposition, moral), puis escorte G1 et G2 jusqu'à B4 ou les envoie par radio. Une exposition en zone infectée peut l'évanouir. Activée par `ExploMode` (ligne `Night1_Explo` de `DT_Balance`), sans toucher à la spec 09. Détail : [spec 16](specs/16_exploration_ressources.md), [DT_Items](../data/DT_Items.csv), [DT_Loot](../data/DT_Loot.csv), [DT_AssetSlots](../data/DT_AssetSlots.csv).
+
 ## 7. Cible de conception à tester en mode B
 
 - **Apprendre en regardant la salle.** Au départ guidé, indiquer « B2–B3 déjà verrouillée · Protégez G2 côté B1–B5 ». Montrer le trajet, puis le retour vers les talkies. En libre, garder les noms, les pictogrammes et le plan sans imposer l’ordre des actions.

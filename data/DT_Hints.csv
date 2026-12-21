@@ -1,0 +1,16 @@
+HintId,Trigger,Condition,Priority,Text,Seconds,Sound,Once
+H01,OnShiftStart,,90,"Deux personnes dans l'escalier, trois dans les archives. Le sas n'a plus de courant.",6,SW_UI_Hover,true
+H02,OnItemPicked,Type=Energy,70,"Batterie : +{amount}. Réserve {energy}/{max}.",4,SW_Sys_PowerUp,false
+H03,OnPickupRefused,Reason=Full,70,"Réserve pleine. Dépense de l'énergie puis reviens.",5,SW_UI_Denied,false
+H04,OnEnergyLow,Energy<LowEnergyRatio,85,"Énergie basse. Cherche une batterie en {nearestLootZone}.",6,SW_UI_Denied,false
+H05,OnZoneFirstEntered,Zone=B3,60,"Des voix derrière la porte. Entre dans l'escalier.",5,SW_Radio_Static,true
+H06,OnGroupFound,,85,"{group} retrouvé en {zone}. E : envoyer vers le sas.",6,SW_Sys_PowerUp,true
+H07,OnGroupPrepared,Reason=ExitOff,80,"{group} attend : le sas n'a pas de courant.",6,SW_UI_Hover,false
+H08,OnGroupPrepared,Reason=DoorBlocked,80,"{group} attend : {door} est verrouillée.",6,SW_UI_Hover,false
+H09,OnGroupMoving,,75,"{group} se rend au sas.",5,SW_UI_Hover,false
+H10,OnExitPanelUsed,Reason=NoEnergy,80,"Pas assez d'énergie. Commande manuelle : maintiens E pendant {seconds} s.",6,SW_UI_Denied,false
+H11,OnExitPowered,,90,"Sas en service.",5,SW_Sys_PowerUp,true
+H12,OnGroupEvacuated,,90,"{group} est à B4. {arrived} sur 5 sont sauvés.",6,SW_Sys_PowerUp,false
+H13,OnGroupLost,,90,"Contact perdu avec {group} en {zone}.",6,SW_Alarm,false
+H14,OnDoorRefused,Reason=NoSurvivor,80,"Aucun survivant n'est encore sorti. B6 reste fermée.",5,SW_Lever_Denied,false
+H15,OnChoiceOpen,,90,"Va en B6 décider du sort des preuves.",6,SW_Sys_PowerUp,true

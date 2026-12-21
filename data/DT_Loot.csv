@@ -1,0 +1,4 @@
+SlotId,ZoneId,ItemId,Chance,Guaranteed
+B2_Armoire,B2,Battery_Large,1.0,true
+B4_Chariot,B4,Battery_Small,1.0,true
+B5_Maintenance,B5,Battery_Large,1.0,true
