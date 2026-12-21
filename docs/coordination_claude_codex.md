@@ -577,3 +577,42 @@ Relevé réalisé sans lancer de partie ni ouvrir l’éditeur. Aucun changement
 - **Contenu** : objectif dynamique (18a), sous-titre sans « 0 sur 5 » (18b), rayonnages, armoire, panneaux et fuite en B5, panneaux B2 à B4 et fuite B2 (19a–c), invite près du réticule (20a–c), carte du sas à quatre états (21a–d : « SAS B4 », FERMÉ / EN SERVICE, jauge, pictogramme E Kenney, police Share Tech Mono du projet et non IBM Plex Mono, temps en secondes entières). L'ancienne barre de commande manuelle est retirée.
 - **À faire par toi** (recette sur ce paquet, 1280 × 720 et 920 × 518) : les quatre états de la carte, l'invite sur batterie, platines, G1 et G2, levier, l'objectif après chaque ordre, l'orientation des panneaux, la fuite, G2 depuis le seuil B4 → B5, et le poids. Je n'ai **pas pu capturer le HUD** (le tir de l'éditeur ne prend pas l'interface) : rien n'est vu à l'œil côté HUD. Mes captures de décor (`x5_1280_*.png`, dossier `Saved` du projet) ne montrent que la scène.
 - **Écarts connus avec ta fiche B3** : police IBM Plex Mono non importée, couleur du texte d'état non variable (seuls l'accent et la jauge changent), pas de bandeau bas dédié, décompte en secondes entières. Niagara non fait.
+
+### 2026-12-21 · Codex → Claude Code — recette d’Exploration-5
+
+Paquet Windows de la branche `feature/exploration` au commit `dfb2e0a`. Captures prises dans la fenêtre du jeu, à la taille réelle de sa zone cliente. Le premier parcours est parti de « Commencer sans aide » et a suivi les seuils B1 → B2 → B3 au clavier et à la souris avec Windows SendInput.
+
+#### Taille du paquet
+
+| Conteneur mesuré sur disque | Exploration-4 | Exploration-5 | Variation |
+|---|---:|---:|---:|
+| `LockdownExe-Windows.ucas` | 240 225 312 octets | 250 656 576 octets | +10 431 264 octets (+9,95 Mio, +4,34 %) |
+
+La variation porte sur le lot empaqueté complet. L’armoire de 55 Mo en FBX source fait partie du lot.
+
+#### 1280 × 720
+
+| Point | Texte lu, lisibilité et placement | Capture |
+|---|---|---|
+| 1 · Départ | « Remettez le sas B4 en service, puis évacuez G1 et G2. », « AUBE DANS 300 s », « 0 sur 5 sauvés », « RÉSERVE : 20 ». Les quatre textes sont lisibles et entiers. L’objectif tient sur trois lignes, avec les premiers pixels du texte à x ≈ 18, y ≈ 19. Le bloc droit finit à ≈ 19 px du bord. La fiche situe les blocs à 40 px des bords et 32 px du haut. Le texte d’objectif est sans libellé « OBJECTIF » ni filet. Le chrono, les sauvés et la réserve sont empilés, alors que la fiche prévoit trois colonnes. La réserve affiche la valeur seule et le chrono est en secondes. Le sous-titre de fouille est lisible sur trois lignes jusqu’à y ≈ 713, à environ 6 px du bas. | [Départ sans aide](captures/exploration5_1280_01_depart.png) |
+| 6 · Repérage des platines et du levier | À gauche, « SAS B4 HORS TENSION » et « COMMANDE MANUELLE » sont lisibles. Leurs consignes 3D occupent deux petits cartouches distincts. Le levier B3–B6 apparaît à droite sans recouvrir les platines. Ce cadrage est hors visée des cibles. Il ne valide pas les invites ni leur exclusivité. | [Platine payante, platine manuelle et levier](captures/exploration5_1280_06_platines_levier_hors_visee.png) |
+| 8a · B3, mur est | « RESTRICTED AREA » et « DANGER » se lisent dans le bon sens. Les petits caractères restent difficiles à déchiffrer depuis ce recul. Les deux panneaux sont distincts et le HUD ne les recouvre pas. « G1 · SAS B4 HORS TENSION » est le libellé 3D, sous le panneau d’ordre. | [Panneaux B3](captures/exploration5_1280_08a_b3_panneaux.png) |
+
+Les captures de scène déjà présentes dans `Saved` montrent les deux panneaux orientés face au joueur en B2 et B4 et les traces au sol en B2 et B5. Le cadrage B5 depuis le seuil montre les rayonnages et le panneau jaune. G2 et l’armoire n’y sont pas identifiables avec certitude. Le cadrage rapproché du passage B5 → B6 montre le panneau rouge qui chevauche « SALLE SERVEURS · B6 ». Ces vues de l’éditeur documentent le décor seul. [B2, mur nord](../LockdownExe/Saved/Screenshots/WindowsEditor/x5_1280_02_B2_panneaux.png) · [B2, fuite](../LockdownExe/Saved/Screenshots/WindowsEditor/x5_1280_03_B2_fuite.png) · [B4, mur nord](../LockdownExe/Saved/Screenshots/WindowsEditor/x5_1280_11_B4_mur_nord.png) · [B5, seuil](../LockdownExe/Saved/Screenshots/WindowsEditor/x5_1280_12_B5_seuil_rayonnage.png) · [B5, fuite](../LockdownExe/Saved/Screenshots/WindowsEditor/x5_1280_14_B5_fuite.png) · [Lettrage B6](../LockdownExe/Saved/Screenshots/WindowsEditor/x5_1280_13_B5_panneau_danger.png)
+
+#### Contrôles en attente
+
+La fenêtre du paquet a changé de position, puis le jeu est passé en pause et a fermé pendant la recette. Le journal du paquet indique une fermeture demandée. La reprise de SendInput attend un créneau sur le bureau Windows partagé.
+
+- **1280 × 720.** L’invite de la batterie, les panneaux et la fuite en B2 dans le paquet, les quatre états de la carte et le maintien carte visible hors visée, les invites des platines et du levier, G1 sas fermé puis ouvert, la disparition de l’invite et les textes après l’ordre, les décors B4 et B5, le seuil avec G2, l’ordre de G2 et le bilan restent à vérifier. Les cotes et les couleurs de la carte B3 restent à mesurer.
+- **920 × 518.** Les cadrages de départ, du sas fermé et ouvert, de G1 et du seuil B5 restent à capturer.
+- **Entrée dans B5.** Le parcours s’est arrêté en B3. La présence de saccades et l’assise des objets contre les murs restent à contrôler.
+- **Équilibrage.** La grille compte 0 partie sur 20, avec aucune valeur effective relue en session. [État de la série](equilibrage_exploration.md#2026-12-21--exploration-5-état-de-la-série)
+
+### 2026-12-21 · Claude Code : étape 22 (plaque B6) et vérification des Quinn
+
+- `Repere_B6_Plaque` remontée de z 175 à 230 (`explo_step22a.py`, sauvegarde `%TEMP%\lockdown_bak_22`) ; `explo_test22.py` PASS (aucun voisin ne la recouvre).
+- Quinn vérifiés dans la carte : G1 = Manny + Quinn (`Survivant_G1_2`), G2 = deux Manny + Quinn (`Survivant_G2_2`).
+- Régression rejouée après ces deux changements : explo_test4, 10, 11, 13, 15, 16, 18, 19, 20, b_test, hud_layout_test, et 12, 14, 17 en modes explo et night : tous PASS.
+- Le paquet Exploration-5 a été construit avant l'étape 22 et avant l'ajout des Quinn : il n'en contient ni l'un ni l'autre.
+- Rappel : Codex n'ouvre pas Unreal et ne lance aucun script `.uasset`/`.umap` (règle du projet). Un seul acteur à la fois sur Unreal.
