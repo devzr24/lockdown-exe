@@ -1,6 +1,6 @@
 # 21 · Épilogue « La relève à B4 » (jouable)
 
-**État : monté et testé le 2026-12-21 dans `L_Night1_3D`.** Paquet Windows non reconstruit.
+**État : monté et testé le 2026-12-21 dans `L_Night1_3D`.** Présent dans le paquet Windows 13.
 
 Cette version remplace le plan fixe prévu au départ (caméra imposée, `BP_EpilogueStage`, `WBP_Epilogue`, passage par une touche). Rien de ce plan n'a été programmé ; sa description reste dans l'historique Git (`57610ae`).
 

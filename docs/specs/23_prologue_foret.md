@@ -1,6 +1,6 @@
 # 23 · Prologue « Le sentier vers B1 »
 
-**État : monté et testé le 2026-12-21 dans `L_Night1_3D`.** Paquet Windows non reconstruit.
+**État : monté et testé le 2026-12-21 dans `L_Night1_3D`.** Présent dans le paquet Windows 13.
 
 ![Départ du sentier](../captures/marche20_1600_depart.png)
 ![Interphone et invite](../captures/prologue_920_interphone.png)

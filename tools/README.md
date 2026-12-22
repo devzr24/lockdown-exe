@@ -26,7 +26,7 @@ Ils fonctionnent directement depuis `tools/tests`, sans copie des scripts. Journ
 | `run_copie.ps1` | un ou plusieurs scripts dans l'éditeur, sans rendu ; variable `LOCK_RUNPROJ` |
 | `gamep.ps1` | scripts dans le jeu, hors écran, avec captures ; variable `LOCK_GAMEPROJ` |
 | `go.ps1` | les deux précédents, sortie courte (`-Game` pour le jeu) |
-| `jouer.ps1` | partie entière du menu au bilan (`jouer.py`), jouée à pied dans une fenêtre visible avec le son ; `-Cache` : hors écran et muet ; variable `LOCK_GAMEPROJ` |
+| `jouer.ps1` | partie entière du menu au bilan (`jouer.py`), jouée à pied dans une fenêtre visible avec le son ; `-Cache` : hors écran et muet ; propagation coupée pendant l'essai, `HASARD=1` la garde ; variable `LOCK_GAMEPROJ` |
 | `suite.ps1 1` à `4` | toutes les régressions, en quatre parties |
 
 `LOCK_RUNPROJ` et `LOCK_GAMEPROJ` donnent le `.uproject` à utiliser et sont obligatoires ici. **Pour un script qui écrit, désigner d'abord une copie du projet, et n'en lancer qu'un à la fois.**

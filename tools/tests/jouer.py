@@ -55,6 +55,7 @@ def play():
     for x,y in((200,-60),(205,420)):yield from go(x,y,35)
     yield from pause(3);ck(P('SeqState')==3 and len(W('WBP_Intro'))==1,'briefing au poste');yield from shot('06_briefing');W('WBP_Intro')[0].get_editor_property('StartGuided').on_clicked.broadcast();yield from pause(2)
     # 2. la nuit
+    if not os.environ.get('HASARD'):u.get_default_object(u.SystemLibrary).call_method('SetDoublePropertyByName',(gm,'SpreadProbability',0.0));ck(gm.get_editor_property('SpreadProbability')==0,'propagation coupee pour l essai')   # en memoire seulement ; HASARD=1 garde la propagation reelle, qui peut tuer G2 avant l'ordre
     ck(P('ShiftStarted') and P('SeqState')==0 and P('ObjectiveZoneId')==3,'nuit lancee, objectif en B3');yield from shot('07_nuit_B1')
     yield from go(600,600);yield from go(1150,600);yield from go(1700,600);yield from look(2200,1000,140);yield from go(1960,850,40);yield from look(2200,1000,150)
     I=[a for a in G.get_all_actors_of_class(w,u.load_class(None,'/Game/Blueprints/BP_Infecte.BP_Infecte_C')) if a.get_editor_property('Seuil')==1][0];son=I.get_component_by_class(u.AudioComponent).is_playing()

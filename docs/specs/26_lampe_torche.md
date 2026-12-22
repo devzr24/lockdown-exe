@@ -1,6 +1,6 @@
 # 26 · Lampe torche
 
-**État : intégrée le 2026-12-22.** Paquet Windows non reconstruit.
+**État : intégrée le 2026-12-22.** Présent dans le paquet Windows 13.
 
 ![Lampe allumée en B3](../captures/lampe_920_B3.png)
 

@@ -1,6 +1,6 @@
 # 24 · Plan de l'aile dans le HUD
 
-**État : intégré le 2026-12-22**, avec l'accord du propriétaire. Paquet Windows non reconstruit.
+**État : intégré le 2026-12-22**, avec l'accord du propriétaire. Présent dans le paquet Windows 13.
 
 ![Départ : joueur en B1, objectif en B3](../captures/plan_920_depart.png)
 ![G1 évacué : joueur en B4, objectif en B5](../captures/plan_920_cible_B5.png)
