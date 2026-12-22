@@ -549,4 +549,5 @@ Script `tools/author/end_step26a.py` (`WBP_End.Refresh` seul ; GM et GS inchang�
 - **Zombie** : huitième infecté, `Infecte_B2_Zombie`, visible dès le début en B2. Modèle passé de 416 Mo à 25 Mo ; peau assombrie et pantalon déchiré ajoutés, le modèle d'origine étant nu. Crédit CC BY 4.0 dans les panneaux Crédits du menu et du bilan. Détail : [spec 08](specs/08_objets_ambiance.md).
 - **Marche** : départ avancé sur le même sentier, à 74 m de la cour au lieu de 112 m. Interphone atteint en 20,1 s à vitesse réelle. Détail : [spec 23](specs/23_prologue_foret.md).
 - **Tests sur le vrai projet** : 52 cas PASS sur 52, dont `suite.ps1` 1 à 4, `att_test`, `coeur_test`, `seq_epi_test` PARCOURS=1, les visites en jeu et une partie complète `jouer.ps1` (5 sauvés).
+- **Bilan plus rapide** (demande suivante du propriétaire) : 2,5 s entre l'arrivée dans la cour et le bilan, au lieu de 6 s (`GM.SeqArriveSeconds`, `bilan_step1.py`). `seq_epi_test` exige moins de 3,5 s. Détail : [spec 21](specs/21_epilogue_releve.md).
 - **Non vérifié** : sons non écoutés, fluidité avec le zombie.

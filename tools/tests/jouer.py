@@ -76,7 +76,7 @@ def play():
     for x,y in((2950,750),(3000,960),(3000,1500),(2850,1700)):yield from go(x,y)
     yield from shot('13_B4')
     for x,y in((2300,1700),(1950,1720),(1830,1840)):yield from go(x,y)
-    yield from look(1830,1980,170);yield from shot('14_ordre_G2');yield from press();yield from pause(1);ck(P('ArrivedCount')==5,'G2 sauve : 5 sur 5');t=time.monotonic()
+    yield from look(1830,1980,170);yield from shot('14_ordre_G2');print('LK infection B1 a B6',[P('B%dInfection'%k) for k in range(1,7)],'invite',P('FocusPrompt'));yield from press();yield from pause(1);ck(P('ArrivedCount')==5,'G2 sauve : 5 sur 5');t=time.monotonic()
     ck(P('CaughtCount')==1,'une seule capture dans la partie, celle de l essai')
     # 3. epilogue et bilan
     while (P('SeqState')!=4 or P('SeqFade')) and time.monotonic()-t<15:yield 1

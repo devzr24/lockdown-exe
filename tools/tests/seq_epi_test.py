@@ -94,7 +94,7 @@ def run(world,gm,gs):
         t0=now()
         for k in range(3):gm.call_method('SequenceEvent',('CourB4',));gs.call_method('NotifyStateChanged',())
         while not E.get_editor_property('Shown') and now()-t0<10:yield 1
-        print('LK bilan apres',round(now()-t0,1),'s')
+        print('LK bilan apres',round(now()-t0,1),'s');ck(now()-t0<=3.5,'bilan rapide : %.1f s apres l arrivee'%(now()-t0))
         ck(fz==(P('Remaining'),round(P('Energy'),3),[P('B%dInfection'%k) for k in range(1,7)],gm.get_editor_property('NightEnd')),'simulation et chrono figes')
         ck(P('SeqState')==6,'sequence terminee')
     else:ck(P('SeqState')==0,'pas d epilogue')

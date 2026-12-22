@@ -19,7 +19,7 @@ Après la nuit, le joueur garde la main. Il rejoint la cour à pied par B4, retr
 | `SeqState` | Moment |
 |---:|---|
 | 4 | Sas ouvert, objectif « Rejoindre la cour par B4 », HUD de nuit masqué |
-| 5 | Arrivée dans la cour : réplique de la relève, 6 s |
+| 5 | Arrivée dans la cour : réplique de la relève, 2,5 s (6 s avant le 2026-12-22) |
 | 6 | Bilan (`WBP_End`) |
 
 Si la nuit se termine loin de B3, un fondu au noir replace le joueur en B3, face à la plaque du sas. S'il est déjà en B3, il n'y a pas de fondu.
@@ -41,7 +41,7 @@ Seules les personnes évacuées sont dans la cour : G1 compte deux civils, G2 tr
 | | RescuedCount | Integer | 0 | tailles des groupes au statut Evacuated |
 | `GM_Lockdown` | NightEnd | Real | 0 | heure réelle de fin, lue par le bilan |
 | | SeqFadeSeconds | Real | 0,5 | durée du fondu |
-| | SeqArriveSeconds | Real | 6,0 | entre l'arrivée et le bilan |
+| | SeqArriveSeconds | Real | 2,5 | entre l'arrivée et le bilan |
 | `BP_SeqZone` | EventName (modifiable) | String | vide | `CourB4` pour la cour |
 | `BP_Rescued` | GroupId (modifiable) | String | G1 | groupe de la personne |
 | | IdleAnim | AnimationAsset | MM_Idle | animation d'attente |

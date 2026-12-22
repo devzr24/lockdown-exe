@@ -58,6 +58,6 @@ if not any(n.get_node_title()=='Set NightEnd' for n in g.list_all_nodes()):
     before(g,by(g,'BillCameras'),[gset(g,'NightEnd',clock(g))]);layout(g,entry(g))
 save(gm)
 d=u.get_default_object(gm.generated_class())
-for k,v in (('SeqFadeSeconds',.5),('SeqArriveSeconds',6.0)):d.set_editor_property(k,v)
+for k,v in (('SeqFadeSeconds',.5),('SeqArriveSeconds',2.5)):d.set_editor_property(k,v)
 assert A.save_loaded_asset(gm,False)
 print('LK PASS seq_step2',d.get_editor_property('SeqArriveSeconds'));u.SystemLibrary.quit_editor()
