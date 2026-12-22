@@ -21,6 +21,7 @@ def run(world,gm,gs):
         if L:ck(not shown(),w+' : plan cache')
     hid('avant la nuit, SeqState %s'%P('SeqState'));ck(P('ObjectiveZoneId')==0,'pas de cible avant la nuit')
     pawn=G.get_player_pawn(world,0);pawn.set_actor_location(u.Vector(600,600,92),False,False);yield 5
+    if not os.environ.get('CAPTURE'):SY.call_method('SetDoublePropertyByName',(gm,'CatchDistance',1.0))   # le joueur est pose en B6 pres d'un infecte ; attrape, le HUD se masque. CAPTURE=1 la garde
     gm.call_method('BeginShift',(False,));yield 10;see(1,3,'debut')
     for k,(x,y) in{2:(1700,600),3:(2560,600),4:(3000,1500),5:(1700,1700),6:(600,1700),1:(600,600)}.items():
         pawn.set_actor_location(u.Vector(x,y,92),False,False);yield 12;ck(P('PlayerZoneId')==k,'joueur en B%d'%k);see(k,3,'marche B%d'%k)
@@ -35,6 +36,7 @@ def run(world,gm,gs):
     gm.call_method('SetPhase',(3,));yield 2;see(1,0,'aube')
     for s in range(1,7):I('SeqState',s);up();hid('sequence %d'%s)
     I('SeqState',0);up();see(1,0,'retour nuit');Bo('ExploActive',False);up();hid('Night1');Bo('ExploActive',True);up();see(1,0,'retour Exploration');Bo('Finished',True);up();hid('bilan')
+    print('LK captures',P('CaughtCount'))
     print('LK','PASS' if not st['bad'] else 'FAIL','plan',C,st['bad'])
 def tick(dt):
     try:

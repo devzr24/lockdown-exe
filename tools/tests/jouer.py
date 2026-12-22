@@ -101,15 +101,23 @@ def play():
         ck(False,'action impossible en %d,%d'%(x,y))
     e=P('Energy');yield from agir(1800,900,(1800,1060,100),lambda:P('Energy')>e,'batterie','09_batterie');ck(P('Energy')>e,'batterie : reserve %d puis %d'%(e,P('Energy')))
     st['voulu']=0;print('LK captures avant l essai',P('CaughtCount'),'poursuivi',round(st['chasse'],1),'s')
-    if os.environ.get('ESSAI_CAPTURE','1')=='1':   # se laisser prendre une fois : reprise au poste, energie gardee, 30 s de moins
+    if os.environ.get('ESSAI_CAPTURE','1')=='1':   # se laisser prendre une fois : reprise au poste, 10 unites et 30 s de moins
         while P('Caught'):yield 0
         yield from nuit(1800,900);gm.call_method('SetRunWanted',(False,False));e,rem,n0=P('Energy'),P('Remaining'),P('CaughtCount');t=now()
         while not P('Caught') and now()-t<12:
             p=pawn.get_actor_location();q=I.get_actor_location();d=u.Vector(q.x-p.x,q.y-p.y,0);d.normalize();pawn.add_movement_input(d,1.0,True);turn(ML.conv_vector_to_rotator(d),5);yield 0
         ck(P('Caught'),'contact : le joueur est attrape');yield from pause(.35);yield from shot('09c_attrape');t=now()
         while P('Caught') and now()-t<5:yield 0
-        yield from pause(1.2);q=pawn.get_actor_location();ck(P('PlayerZoneId')==1 and q.x<600 and not P('DangerLevel'),'reprise au poste B1 (%d,%d)'%(q.x,q.y));ck(P('Energy')==e and rem-46<=P('Remaining')<=rem-30,'energie gardee, aube %d puis %d'%(rem,P('Remaining')));ck(P('CaughtCount')==n0+1,'une capture de plus');st['voulu']=1;yield from shot('09d_reprise')
-    yield from agir(2730,980,(2730,1130,205),lambda:P('ExitPowered'),None,'10_panneau_sas');yield from pause(1.4);ck(P('ExitPowered') and not P('ExitDoorLocked') and P('ObjectiveZoneId')==0,'sas en service, porte ouverte');yield from shot('11_sas_ouvert')
+        yield from pause(1.2);q=pawn.get_actor_location();ck(P('PlayerZoneId')==1 and q.x<600 and not P('DangerLevel'),'reprise au poste B1 (%d,%d)'%(q.x,q.y));ck(P('Energy')==max(0,e-10) and rem-46<=P('Remaining')<=rem-30,'reserve %d puis %d, aube %d puis %d'%(e,P('Energy'),rem,P('Remaining')));ck(P('CaughtCount')==n0+1,'une capture de plus');st['voulu']=1;yield from shot('09d_reprise')
+    if P('Energy')>=30:yield from agir(2730,980,(2730,1130,205),lambda:P('ExitPowered'),None,'10_panneau_sas')
+    else:   # pas assez de reserve apres des captures : commande manuelle, gratuite, E maintenu
+        print('LK reserve %d : sas a la main'%P('Energy'));t=now()
+        while not P('ExitPowered') and now()-t<90:
+            yield from nuit(2712,960);yield from look(2712,1130,122,.8);pawn.call_method('PointerPress',());n=P('CaughtCount');t1=now()
+            while not P('ExitPowered') and P('CaughtCount')==n and now()-t1<23:yield 0
+            pawn.call_method('PointerRelease',())
+            while P('Caught'):yield 0
+    yield from pause(1.4);ck(P('ExitPowered') and not P('ExitDoorLocked') and P('ObjectiveZoneId')==0,'sas en service, porte ouverte');yield from shot('11_sas_ouvert')
     yield from agir(3140,560,(3140,680,170),lambda:P('ArrivedCount')==2,None,'12_ordre_G1');yield from pause(1.4);ck(P('ArrivedCount')==2 and P('ObjectiveZoneId')==5,'G1 sauve, objectif en B5')
     yield from nuit(2850,1700);yield from shot('13_B4')
     if TOUR:

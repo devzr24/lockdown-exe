@@ -41,7 +41,7 @@ def run(world,gm,gs):
             yield 0
         print('LK chemin en 40 s',{n:round(v) for n,v in sorted(T.items())},'vitesse max',round(vmax));ck(min(T.values())>350,'chacun a marche au moins 3,5 m');ck(max(math.hypot(pos(n).x-Q(n,'Maison').x,pos(n).y-Q(n,'Maison').y) for n in I)<520,'reste autour de son point')
         G.set_global_time_dilation(world,1.0)   # les jambes marchent vraiment : le pied avance et recule sous le corps, et se pose
-        for n,vm in(('B6_Entree',70),('B2_Zombie',70),('B6_Entree',230)):
+        for n,vm in(('B6_Entree',70),('B2_Zombie',70),('B6_Entree',250)):
             m=I[n].get_component_by_class(u.SkeletalMeshComponent);m.set_editor_property('visibility_based_anim_tick_option',u.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES);DB('WanderSpeed',float(vm));R=[];t=now()
             while now()-t<14 and len(R)<260:
                 if Q(n,'Vit')>.85*vm:f=m.get_socket_location('foot_l');p=pos(n);w=I[n].get_actor_forward_vector();R.append((now(),(f.x-p.x)*w.x+(f.y-p.y)*w.y,f.z,f))
@@ -57,13 +57,14 @@ def run(world,gm,gs):
             if P('LampOn')!=bool(lampe):gm.call_method('ToggleLamp',())
             p=pos(n);at(max(1330,p.x-d),p.y);D=dist(n);yield from wait(.35);ck(Q(n,'Chasse')==veut,'lampe %s, a %d cm : poursuite %s'%(bool(lampe),D,Q(n,'Chasse')))
         at(420,430);yield from wait(.4);ck(not Q(n,'Chasse'),'joueur sorti de la salle : poursuite abandonnee');yield from wait(4)
-        gm.call_method('ToggleLamp',()) if not P('LampOn') else None;p=pos(n);at(p.x-380,p.y-20);yield from wait(1.);a=pos(n);t=now();yield from wait(.4);v=(pos(n)-a).length()/(now()-t);d=dist(n);ck(180<v<255,'vitesse de poursuite %d cm/s'%v)
+        gm.call_method('ToggleLamp',()) if not P('LampOn') else None;p=pos(n);at(p.x-380,p.y-20);yield from wait(.5);a=pos(n);t=now();yield from wait(.4);v=(pos(n)-a).length()/(now()-t);d=dist(n);ck(200<v<275,'vitesse de poursuite %d cm/s'%v)
         t=now();ch=I[n].get_component_by_class(u.AudioComponent).get_editor_property('volume_multiplier')
         while not P('Caught') and now()-t<4:yield 0
         ck(P('Caught') and P('CaughtCount')==1,'joueur immobile : attrape en %.1f s de plus'%(now()-t));yield from wait(2.4);ck(not P('Caught') and not Q(n,'Chasse'),'reprise au poste : poursuite finie')
         yield from wait(6.5);inf(3,[1]);yield from wait(6);ck(P('CaughtCount')==1 and not Q('B1','Chasse'),'abri du poste : l infecte de B1 ne vient pas')
         b=pos('B1');at(b.x-250 if b.x>500 else b.x+250,b.y+40);yield from wait(.4);print('LK B1 a',round(dist('B1')),'poursuit',Q('B1','Chasse'));at(420,430);t=now();yield from wait(5);ck(not Q('B1','Chasse') and P('CaughtCount')==1,'retour au poste : B1 abandonne')
     if C=='fuite':
+        if os.environ.get('VIT'):DB('ChaseSpeed',float(os.environ['VIT']))   # essai d'une autre vitesse, en memoire
         PORTE=dict(B1=[(600,600),(1340,600)],B2=[(1500,600),(2300,600),(2520,600)],B3=[(2700,600),(2280,600)],B4=[(2850,1700),(2500,1800),(2280,1800)],B5=[(1500,1800),(1080,1800)],B6=[(900,1800),(1330,1800)]);R={}
         for z,ch in PORTE.items():
             

@@ -46,9 +46,10 @@ def run(world,gm,gs):
         ck(P('Caught') and P('CaughtCount')==1,'capture a 0,8 m');ck(abs(n0-M('NightStart')-30)<.01 and abs(P('Remaining')-(M('NightStart')+M('NightLengthSeconds')-now()))<1.2,'30 s de moins, reste %d'%P('Remaining'))
         ck(not on(W('WBP_Hud')),'HUD masque');yield from wait(.7);ck(on(W('WBP_Sequence').get_editor_property('CaptureLayer')),'texte de capture');ck(P('CaughtCount')==1,'une seule capture pendant le fondu')
         yield from wait(1.2);ck(not P('Caught') and poste() and P('PlayerZoneId')==1,'reprise au poste B1 : %d,%d zone %d'%(pos().x,pos().y,P('PlayerZoneId')));ck(on(W('WBP_Hud')) and not on(W('WBP_Sequence').get_editor_property('CaptureLayer')),'HUD revenu, texte retire')
-        ck(E==P('Energy') and sas==(P('ExitPowered'),P('ExitDoorLocked'),P('ArrivedCount'),P('LootTaken')) and not P('Finished'),'energie, sas, sauves et batteries conserves')
+        ck(P('Energy')==max(0,E-M('CatchEnergyLoss')) and M('CatchEnergyLoss')==10,'10 unites de reserve en moins : %d puis %d'%(E,P('Energy')));ck(sas==(P('ExitPowered'),P('ExitDoorLocked'),P('ArrivedCount'),P('LootTaken')) and not P('Finished'),'sas, sauves et batteries conserves')
         inf(1,3);near('B1',60);yield from wait(2);ck(not P('Caught'),'protection apres la reprise');at(420,430);yield from wait(4);n=P('CaughtCount');yield from wait(2);ck(P('CaughtCount')==n==1,'infecte en B1 : pas de capture en boucle au poste')
         near('B1',60);yield from wait(.3);ck(P('Caught') and P('CaughtCount')==2,'protection terminee : deuxieme capture');yield from wait(2);ck(poste() and not P('Caught'),'deuxieme reprise')
+        SY.call_method('SetDoublePropertyByName',(gs,'Energy',4.0));DB('CatchSafeUntil',0.0);near('B2_Foyer',80);yield from wait(2.4);ck(P('CaughtCount')==3 and P('Energy')==0 and not P('Finished'),'reserve 4 : tombe a zero, jamais dessous (%s), la nuit continue'%P('Energy'))
     if C=='garde':
         near('B3',20);yield from wait(.6);ck(not P('Caught') and P('DangerLevel')==0,'infecte cache : rien');at(420,430);yield 3
         G.set_game_paused(world,True);near('B2_Foyer',40);t=time.monotonic()

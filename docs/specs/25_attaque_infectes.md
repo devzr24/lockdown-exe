@@ -7,7 +7,7 @@ Demande du propriétaire, 2026-12-22 : « oui commence par l'attaque avec repris
 
 ## 1. Règle
 - À moins de 1 m d'un infecté visible, le joueur est attrapé.
-- Il reprend au poste B1, avec 30 s de moins avant l'aube. Sauvés, énergie, batteries prises et sas sont conservés.
+- Il reprend au poste B1, avec 30 s et 10 unités de réserve en moins (jamais sous zéro). Sauvés, batteries prises et sas sont conservés. Sans assez de réserve, le sas s'ouvre toujours à la main, gratuitement.
 - Si le temps tombe à zéro, la nuit finit normalement : épilogue si quelqu'un est sauvé, sinon bilan.
 - Actif en Exploration, de `BeginShift` à la fin de la nuit. Jamais au prologue, à l'épilogue, au bilan, en pause, avec un infecté caché, ni avec les réglages `Night1`.
 
@@ -18,7 +18,8 @@ Ces valeurs sont dans le GameMode et non dans `DT_Balance` : ajouter des colonne
 |---|---|---|---|---|
 | `GM_Lockdown` | `CatchDistance` | Real | 100 | distance de capture (cm) |
 | | `HeartDistance` | Real | 350 | début des battements (cm) |
-| | `CatchPenaltySeconds` | Real | 30 | temps retiré ; le texte « 30 s perdues » de `WBP_Sequence` est à changer avec lui |
+| | `CatchPenaltySeconds` | Real | 30 | temps retiré ; le texte « 30 s et 10 unités perdues » de `WBP_Sequence` est à changer avec lui |
+| | `CatchEnergyLoss` | Real | 10 | réserve retirée ; même texte à changer |
 | | `CatchFadeSeconds` | Real | 1,8 | de la capture à la reprise |
 | | `CatchGraceSeconds` | Real | 6 | protection après la reprise |
 | | `CatchPointX`, `Y`, `Z`, `Yaw` | Real | 420, 430, 92, 12 | point de reprise |
@@ -37,7 +38,7 @@ Ces valeurs sont dans le GameMode et non dans `DT_Balance` : ajouter des colonne
 2. `DangerLevel` = 0 hors de la nuit, sinon 1 à 3 par tiers entre 350 et 100 cm ; notifier seulement s'il change.
 3. Nuit active, distance < `CatchDistance` et protection finie → `CatchPlayer`.
 
-**`GM.CatchPlayer`** : `Caught` vrai (bloque toute autre capture) → danger à 0 → `ReleaseManualExit` (coupe la commande du sas) → `DisableInput` → avancer l'aube : `NightStart` − 30 s, minuteur `Dawn` relancé, `Remaining` mis à jour → minuteur `ResumeAfterCatch` → notifier. L'aube ne peut pas tomber pendant le fondu.
+**`GM.CatchPlayer`** : `Caught` vrai (bloque toute autre capture) → danger à 0 → `ReleaseManualExit` (coupe la commande du sas) → `DisableInput` → avancer l'aube : `NightStart` − 30 s, minuteur `Dawn` relancé, `Remaining` mis à jour → minuteur `ResumeAfterCatch` → `Energy` = max(0, `Energy` − `CatchEnergyLoss`) → `CheckPower` → notifier. L'aube ne peut pas tomber pendant le fondu.
 
 **`GM.ResumeAfterCatch`** : placer le joueur au poste, arrêter son élan, lancer la protection → temps écoulé : `Dawn` ; sinon message de 6 s → `EnableInput` → `Caught` faux → notifier.
 
@@ -73,14 +74,14 @@ Demande du propriétaire, 2026-12-22 : des infectés qui marchent dans leur zone
 - Il poursuit le joueur qui est dans la même salle et assez près : 3,5 m, 4 m si la lampe est allumée, 6 m s'il court.
 - Il abandonne à plus de 7,5 m, si le joueur change de salle ou s'il est à moins de 2,5 m du poste B1.
 - Il ne quitte jamais sa salle. Il contourne les murs et les meubles, ou s'arrête devant.
-- Il est plus lent que le joueur : 230 cm/s contre 400 en marchant.
+- Il est plus lent que le joueur : 250 cm/s contre 400 en marchant.
 - Seulement en Exploration, la nuit. Avec les réglages `Night1` : les huit infectés d'origine, immobiles. Pendant l'épilogue : tous cachés.
 
 | Où | Variable | Type | Défaut |
 |---|---|---|---|
 | `GM_Lockdown` | `SpotDistance`, `SpotLampDistance`, `RunSpotDistance` | Real | 350, 400, 600 |
 | | `LoseDistance`, `SafePostDistance` | Real | 750, 250 |
-| | `ChaseSpeed`, `WanderSpeed` | Real | 230, 70 |
+| | `ChaseSpeed`, `WanderSpeed` | Real | 250, 70 |
 
 **Ordre des nodes**
 - `GM.InfectedChase(ZoneId, Distance, Chasing)` → `Chase` : nuit active, protection finie, même zone, distance sous la limite, joueur hors de l'abri du poste. Seul endroit où la poursuite est décidée.
@@ -128,3 +129,5 @@ Sur une copie, dans l'ordre : `mob_step1.py` à `mob_step3.py`, `run_step0.py` (
 - `course_touches.py`, par `touches.ps1 -Script course_touches.py` : vraies frappes Z, Maj et F.
 - `mob_tour.py` : images de la marche et de la poursuite. `jouer.py` : parties complètes (`COURIR`, `LAMPE`, `TOUR`, `HASARD`).
 - `att_test.py` et `coeur_test.py` tiennent les infectés sur place, en mémoire, pour vérifier les distances.
+
+**Difficulté relevée** (demande du propriétaire, 2026-12-22, après une partie réussie) : `dur_step1.py` ajoute la perte de 10 unités et porte la poursuite de 230 à 250 cm/s. À 260, `mob_test.py C=fuite` échouait une fois sur deux en B4 ; à 250, le joueur s'échappe en marchant dans les 13 cas. `VIT=` essaie une autre vitesse, en mémoire.
