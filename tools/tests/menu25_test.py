@@ -43,6 +43,7 @@ def run(world,gm,gs):
         print('LK PASS FX25')
     else:
         yield 20
+        for n in('Interphone','Poste'):u.GameplayStatics.get_game_mode(world).call_method('SequenceEvent',(n,))   # passe le prologue
         i=W(world,'WBP_Intro');assert len(i)==1;i=i[0]
         for n in ('TagText','Head0','Body0','Body1','Body2','GuidedSub','FreeSub'):print('LK',n,'|',txt(i,n))
         print('LK focus guide',part(i,'StartGuided').has_keyboard_focus())

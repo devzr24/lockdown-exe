@@ -60,6 +60,9 @@ def check():
             if not ws:
                 if st.get('wend',0)<60:st['wend']=st.get('wend',0)+1;return
                 raise RuntimeError('WBP_End introuvable')
+            if not ws.get_editor_property('Shown') and p('SeqState'):   # epilogue : le bilan attend l'arrivee dans la cour B4
+                if p('SeqState')==4 and not p('SeqFade'):gm.call_method('SequenceEvent',('CourB4',))
+                st['epi']=st.get('epi',0)+1;assert st['epi']<3000,'bilan jamais ouvert';return
             w=ws;tw=str(w.get_editor_property('TitleWin').get_text());s1=str(w.get_editor_property('Stats1').get_text());s2=str(w.get_editor_property('Stats2').get_text())
             print('LK bilan',tw,'|',s1,'|',s2)
             if SCN=='passive':assert 'MANQU' in tw.upper() and s1=='À B4 : 0 · Dans l’aile : 5' and s2=='Perdus : 0',(tw,s1,s2)

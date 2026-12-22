@@ -35,9 +35,14 @@ def run(world,gm,gs):
         for i in range(120):
             yield 3
             if str(P('FocusPrompt'))==expect:break
+        t0=u.GameplayStatics.get_time_seconds(world)   # laisser la fiche du sas s'afficher ou se fermer : elle suit la visee avec quelques images de retard
+        while u.GameplayStatics.get_time_seconds(world)-t0<.4:yield 0
         t,v=hudtxt();print('LK',label,repr(str(P('FocusPrompt'))),'HUD',repr(t),v)
         assert str(P('FocusPrompt'))==expect,(label,str(P('FocusPrompt')),expect)
-        assert (t==expect) and (('COLLAPSED' in v)==(expect==''))
+        fiche='COLLAPSED' not in str(hud(world).get_editor_property('CardBg').get_visibility()).upper()   # la fiche du sas remplace l'invite
+        assert (t==expect) and (('COLLAPSED' in v)==(expect=='' or fiche)) and fiche==label.startswith(('manuel','panneau')),(label,v,fiche)
+        if label.startswith('panneau'):   # decision du proprietaire, 2026-12-22 : la fiche reste et confirme la mise en service
+            c=str(hud(world).get_editor_property('CardStatus').get_text());assert c=='EN SERVICE',(label,c)
     yield 10
     yield from look((1800,900,92),(1800,1060,100),'E · Prendre la batterie','batterie')
     yield from look((2730,1000,92),(2730,1130,205),'E · Alimenter le sas (−30 d’énergie)','payer')

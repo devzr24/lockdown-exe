@@ -40,6 +40,13 @@ def run(world,gm,gs):
     while not P('Finished'):yield 2
     yield 15
     w=WL.call_method('GetAllWidgetsOfClass',(world,u.load_class(None,'/Game/UI/WBP_End.WBP_End_C'),False))[0]
+    if EXP[C][0]:   # epilogue : le bilan attend l'arrivee dans la cour B4
+        u.GameplayStatics.set_global_time_dilation(world,1);now=lambda:u.GameplayStatics.get_time_seconds(world)
+        assert P('SeqState')==4 and not w.get_editor_property('Shown'),'epilogue attendu avant le bilan';t0=now()
+        while P('SeqFade') and now()-t0<4:yield 1
+        yield 5;gm.call_method('SequenceEvent',('CourB4',));t0=now()
+        while not w.get_editor_property('Shown') and now()-t0<10:yield 1
+    assert w.get_editor_property('Shown'),'bilan ouvert';yield 5
     T=lambda n:str(w.get_editor_property(n).get_text())
     el=u.GameplayStatics.get_time_seconds(world)-gm.get_editor_property('NightStart')
     got={n:T(n) for n in ('TitleWin','Stats1','Stats2','Stats3','StatsText','Outcome','Epilogue')}

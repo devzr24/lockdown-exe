@@ -458,3 +458,67 @@ Script `tools/author/end_step26a.py` (`WBP_End.Refresh` seul ; GM et GS inchang�
 - **Tests PIE PASS** : `exit_walk_test` (explo, night1), `explo_test17` (explo), `explo_test18`, `explo_test20`, `b_test` (passive, early, early_g1, choice_sac), `end_texts_test` (all, miss, g1, dead), `menu25_test` (menu, night), `survivor_quinn_test`. Hors PIE : `court_test`.
 - **Tests périmés** : `guide_test` et `choice_test` échouent tels quels, car le profil par défaut est `Night1_Explo` (et `choice_test`, `lever_test` attendent 7 leviers au lieu de 8). PASS sur copies temporaires adaptées ; fichiers du dépôt non modifiés.
 - **Non vérifié** : paquet, HUD par-dessus les plaques, fluidité, manette. Pas de son dans la cour.
+
+## 2026-12-21 · Épilogue jouable, civils et plaques
+- **Changement de cap.** Le plan fixe de la [spec 21](specs/21_epilogue_releve.md) est abandonné : le joueur rejoint la cour à pied, retrouve les personnes évacuées, puis le bilan s'ouvre.
+- **Blueprints** : `GM_Lockdown`, `GS_Lockdown`, `PC_Lockdown`, `WBP_Hud`, `WBP_End`, `BP_ExitPanel`, `BP_Survivor` ; nouveaux `BP_SeqZone`, `BP_Rescued`, `WBP_Sequence`. Scripts `seq_step1` à `9`, `civ_step1` à `4`, `aff_step1` à `3`.
+- **Carte** : cinq civils à la place des mannequins, coin d'hôpital en B4, plaques en tôle, pupitre du sas (`exit_step3.py`, `exit_step4.py`).
+- **Bilan** : « Aube atteinte » lit l'heure réelle de fin (`GM.NightEnd`) ; la marche ne compte pas. Le focus revient sur « Rejouer ».
+- **Échecs rencontrés, dus aux tests** : `explo_test17`, `explo_test18`, `end_texts_test` (g1, g2, early, all) et `b_test` (early, early_g1) attendaient le bilan tout de suite ; ils passent maintenant par la cour. `seq_epi_test` C=g2 en jeu supposait une fin à l'aube, or la nuit finit avant si G1 est mort ; le test compare maintenant l'heure réelle.
+- **Plantage par moments à la fermeture de l'éditeur, après PASS** (code 3 ou -1073741819). Cause non établie ; les assets enregistrés se rechargent.
+- `LK_Epilogue` (12000, 1200, 0) ne sert plus et reste dans la carte en attendant l'accord du propriétaire.
+
+## 2026-12-21 · Prologue : sentier, interphone, couloir
+- **Ajout** ([spec 23](specs/23_prologue_foret.md)) : sentier de 237 m, cour B1 reculée, porte, couloir d'hôpital, briefing au poste. Scripts `seq_step10` à `16`, `pro_step1.py`, `pro_step2.py`, `glb_foret.py`.
+- **Report** : 102 fichiers copiés depuis la copie d'essai, dont 7 remplacés (`BP_FPPawn`, `GI_Lockdown`, `GM_Lockdown`, `PC_Lockdown`, `L_Night1_3D`, `WBP_End`, `WBP_MainMenu`), originaux sauvegardés hors dépôt. Environ 370 Mo, surtout des textures. `HospitalCorridor` pèse 406 Mo en tout ; la plus grosse texture fait 45 Mo.
+- **Choix** : sentier joué une fois par session de jeu ; « Rejouer » revient au briefing.
+- **Tests PIE sur le vrai projet, PASS** : `seq_pro_test` (4 cas), `court_test`, `seq_epi_test` (5 cas), `exit_walk_test` (explo, night1), `explo_test17` (explo, night1), `explo_test18`, `explo_test20`, `menu25_test` (menu, night), `survivor_quinn_test`, `b_test` (8 cas), `end_texts_test` (6 cas).
+- **Parcours complet** (`seq_epi_test` C=all PARCOURS=1), PASS : sentier 59,0 s, radio à 55,9 s, briefing à 70,4 s de jeu, nuit, marche finale 7,2 s, bilan 5 / 0 / 0, « Rejouer ». Pendant la nuit, le test appelle les fonctions du GameMode : il ne marche pas d'une zone à l'autre.
+- **En jeu** (`-game`, 920 × 518, hors écran) : `pro_game`, `seq_epi_test` C=all et `hud_tour` PASS ; 78 à 268 images/s relevées, la plus basse avec trois instances en parallèle.
+- **Corrigé en route** : herbes affichées avec le matériau par défaut ; seconde lumière directionnelle sans effet, remplacée par des ombres adoucies ; `court_test` périmé par la nouvelle géométrie.
+- **Outils** : scripts portés dans `tools/`, lanceurs utilisables depuis ce dossier ([README](../tools/README.md)). Vérifiés depuis `tools/` : `court_test`, `seq_pro_test` C=walk (58,9 s ; 70,3 s), `seq_pro_test` C=direct, `seq_epi_test` (miss ; all avec PARCOURS=1), `menu25_test` SC=night, `end_texts_test` (6 cas), `cred_game` ; `pro_step2`, `exit_step3` et `exit_step4` sur la copie, sans sauvegarde.
+- **Damier en B1** (`Choix_Serveur`, `Choix_B6`) : cubes de `BP_ChoiceSwitch` avec le matériau par défaut du moteur (`WorldGridMaterial`). Identique dans la carte du commit `57610ae`, donc antérieur à ce travail. Le cube du serveur devait être invisible (`render_in_main_pass` faux, entrée du 2026-12-18) ; il est de nouveau dessiné. Non corrigé.
+- **Restes de l'ancien style** : textes flottants en B1, B5/B6 et sur les panneaux G1/G2 (remplacés ensuite, voir l'entrée suivante). G1 et G2 ne se distinguent plus par la couleur.
+- **Non vérifié** : paquet, manette, nuit complète jouée par une personne. Pas d'ambiance sonore en forêt.
+
+## 2026-12-21 · Plaques à la place des textes flottants
+- **Blueprints** (`plq_bp.py`) : `BP_RescuePoint`, `BP_ExitCounter`, `BP_RadioHandset`, `BP_ChoiceSwitch`, `BP_Pickup` et `BP_DoorLever` reçoivent une tôle, des bords, des vis et des supports, sans collision. Le composant `Label`, ses chaînes et sa logique ne changent pas ; seuls sa taille, son matériau et sa place sont réglés.
+- **Carte** (`plq_carte.py`, sauvegarde par `plq_save.py`) : étiquettes des 18 acteurs alignées ; enseigne « SALLE SERVEURS · B6 » suspendue à la porte B5–B6 ; ancien texte `Repere_B6_Plaque` masqué, pas supprimé.
+- **Report** : 7 fichiers (6 Blueprints et `L_Night1_3D`), originaux sauvegardés hors dépôt.
+- **Tests sur le vrai projet, PASS** : `plaques_test`, `suite.ps1` 1 à 4, `explo_test13`, `explo_test4`, `seq_epi_test` C=all PARCOURS=1 (5 / 0 / 0, marche 7,2 s) ; en jeu à 920 × 518, `hud_tour` et `plaques_tour`, captures relues : `docs/captures/plaques_920_*.png`.
+- **Échec isolé non expliqué** : `exit_walk_test` S=night1 a échoué une fois sur la copie (joueur arrêté au-delà du sas reverrouillé), puis a réussi à chaque nouvel essai, avec et sans plaques.
+- **Test périmé** : `explo_test2` échoue à l'identique avant et après les plaques (la batterie visée n'est pas ramassée). Non corrigé.
+- **Limites** : de près, l'invite « E · … » recouvre une partie de la plaque des leviers et des panneaux G1/G2, comme avec les anciens textes ; les plaques des batteries sont teintées en vert par leur voyant ; le dos de l'enseigne B6 est vierge.
+- **Non remplacés** : `AideMurale` (masquée en Exploration) et `Nom_B1` à `Nom_B6`, au plafond.
+
+## 2026-12-22 · Bloc d'état du HUD
+- **Demande du propriétaire** : améliorer l'affichage du temps, des sauvés et de la réserve.
+- **`WBP_Hud`** (`etat_step1.py`) : textes alignés à gauche, filet vert, cadre élargi, trois jauges (`NightBar`, `SavedBar`, `EnergyBar`) mises à jour dans `Refresh`, sans Tick. Chaînes et règles inchangées ; valeurs lues dans `NightLengthSeconds` et `MaxEnergy`.
+- **Night1** : seule la jauge de nuit s'ajoute et le chrono passe à gauche ; les lignes G1/G2 gardent leur place.
+- **Tests PASS**, copie puis vrai projet : `explo_test13`, `explo_test14`, `explo_test17` (explo, night1), `explo_test18`, `explo_test20`, `hud_layout_test`, `b_test` (early, choice_sac), `menu25_test` SC=night, `seq_pro_test` C=direct, `seq_epi_test` C=all PARCOURS=1. Captures : `etat_tour.py`, `docs/captures/etat_920_*.png`.
+- **Contrôlé à l'écran** à 920 × 518. **Non vérifié** : grand écran (1920 × 1080 : disposition calculée seulement, la capture demandée est sortie plus petite), paquet.
+- **Essai des infectés** : sur la copie seulement, en attente de l'accord du propriétaire.
+
+## 2026-12-22 · Pupitres du choix final en B1
+- **`BP_ChoiceSwitch`** (`pup_bp.py`) : le cube en damier devient un pupitre (caisson d'acier, dessus incliné et façade en tôle, bouton, voyant). `Refresh`, `Interact` et les chaînes ne changent pas. Une boîte de visée `Cible` garde à peu près le volume de l'ancien cube.
+- **Carte** (`pup_carte.py`, sauvegarde avec `EXIT_SAVE=1`) : bouton vert pour le serveur, rouge pour B6 ; baie de serveur déplacée entre les deux pupitres, avec un bloc invisible (`Baie_Limite`) ; plaques derrière les boutons, sous le bandeau « CHOIX FINAL ».
+- **Report** : 2 fichiers, originaux sauvegardés hors dépôt ; carte refaite à partir de celle du vrai projet, sans les infectés de l'essai.
+- **Tests sur le vrai projet, PASS** : `choice_test` et `choice_test1` (appui réel sur chaque bouton ; copies temporaires adaptées à `Night1` et à 8 leviers), `plaques_test`, `suite.ps1` 1 à 4, `seq_epi_test` C=all PARCOURS=1, `hud_tour`, `pup_tour`. Captures : `docs/captures/pupitres_920_*.png`.
+- **À vérifier** : aucun disque d'archive n'est posé dans la carte ; en Exploration, les 3 signaux qui ouvrent ce choix risquent d'être rares.
+- **Infectés, essai sur la copie** : ajout d'une lueur pâle limitée à eux et d'une apparition en fondu de 2,5 s. Toujours pas dans le vrai projet.
+
+## 2026-12-22 · Infectés dans le vrai projet
+- **Demande du propriétaire** : « oui mets les infectés dans le vrai projet avec le râle ». Comportement et montage : [spec 08](specs/08_objets_ambiance.md), section `BP_Infecte`.
+- **Report** : 15 fichiers, 9 Mo (`L_Night1_3D`, `BP_Infecte` et `LOCKDOWN/Characters/Infectes/`). Seule la carte existait déjà ; elle a été refaite à partir de celle du vrai projet et l'originale est sauvegardée hors dépôt.
+- **Tests sur le vrai projet, PASS** : `inf_test` (sans et avec `SON=1`), `plaques_test`, `explo_test13`, `explo_test4`, `choice_test` et `choice_test1` (copies temporaires adaptées), `seq_epi_test` C=all PARCOURS=1, les 33 cas de `suite.ps1` 1 à 4 ; en jeu à 920 × 518 : `inf_tour2`, `inf_tour3`, `hud_tour`. Captures relues : `docs/captures/infectes_920_*.png`.
+- **Foyer de B2** : cet infecté a un seuil de 1, il est donc visible dès le début de la nuit. Les six autres attendent le niveau 3.
+- **Non vérifié** : le râle n'a jamais été écouté (seule sa lecture est testée) ; paquet Windows ; effet sur la fluidité non mesuré.
+- **Outils** : scripts `inf_*` portés dans `tools/` ; `inf_test` ajouté à `suite.ps1 4`.
+
+## 2026-12-22 · Plan de l'aile dans le HUD
+- **Demande du propriétaire** : un petit plan en bas à gauche ; essai sur la copie, puis « oui mets le plan dans le vrai projet ». Détail : [spec 24](specs/24_plan_aile_hud.md).
+- **Blueprints** : `GS_Lockdown` (`ObjectiveZoneId`), `GM_Lockdown` (`SetPhase`, `UpdateArrived`), `WBP_Hud` (`PlanExplo`, `Refresh`, `OnZoneChanged`). Scripts `plan_step1.py` et `plan_step2.py`. Carte, mode A et menu non modifiés.
+- **Report** : 3 fichiers, originaux sauvegardés hors dépôt.
+- **Tests sur le vrai projet, PASS** : `plan_test` (G1, G2), `hud_layout_test` (contrôle aussi le plan), `plan_tour`, `hud_tour`, `inf_test`, `plaques_test`, `choice_test` et `choice_test1` (copies temporaires adaptées), `explo_test4`, `explo_test13`, `explo_test14`, `seq_epi_test` C=all PARCOURS=1, et 32 des 33 cas de `suite.ps1` 1 à 4. Captures relues : `docs/captures/plan_920_*.png`.
+- **`explo_test20` échoue par moments** (3 fois sur 7 sur le vrai projet), étape « panneau après mise en service ». Même résultat avec et sans le plan : la fiche du sas affiche « EN SERVICE / Activé » quand on vise la commande déjà activée, alors que le test attend qu'elle soit cachée ; il ne passe que s'il lit l'écran avant son apparition. **Corrigé ensuite** : le propriétaire garde la fiche ; le test attend 0,4 s et exige « EN SERVICE ». 14 essais sur 14 PASS sur le vrai projet. Aucun asset modifié.
+- **Non vérifié** : paquet Windows, fenêtre étroite (disposition calculée, sans capture).

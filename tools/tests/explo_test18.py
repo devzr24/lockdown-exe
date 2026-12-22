@@ -52,6 +52,15 @@ def run(world,gm,gs):
     pawn.call_method('PointerPress',());yield 3;pawn.call_method('PointerRelease',());yield 20
     assert P('Finished') and P('EvacDirect')
     ws=WL.call_method('GetAllWidgetsOfClass',(world,u.load_class(None,'/Game/UI/WBP_End.WBP_End_C'),False))[0]
+    # Epilogue : le bilan attend que le joueur rejoigne la cour B4
+    if P('SeqState'):
+        assert P('SeqState')==4 and P('RescuedCount')==5 and not ws.get_editor_property('Shown'),'epilogue attendu avant le bilan'
+        t0=u.GameplayStatics.get_time_seconds(world)
+        while P('SeqFade') and u.GameplayStatics.get_time_seconds(world)-t0<4:yield 1
+        yield 5;gm.call_method('SequenceEvent',('CourB4',));t0=u.GameplayStatics.get_time_seconds(world)
+        while not ws.get_editor_property('Shown') and u.GameplayStatics.get_time_seconds(world)-t0<10:yield 1
+        print('LK bilan apres la cour',round(u.GameplayStatics.get_time_seconds(world)-t0,1),'s')
+        assert ws.get_editor_property('Shown') and P('SeqState')==6;yield 5
     vals=[str(ws.get_editor_property(n).get_text()) for n in ('Stats3','Outcome','Epilogue')]
     print('LK fin',vals)
     assert vals[0].startswith('Évacuation avant') and vals[1].startswith('Évacuation ·') and vals[2].startswith('Les cinq') and 'serveur' not in vals[2]

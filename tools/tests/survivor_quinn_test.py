@@ -1,4 +1,4 @@
-"""Vérifie les deux variantes sur les instances et leurs animations dans PIE."""
+"""Vérifie les cinq civils sur les instances et leurs animations dans PIE."""
 import time
 import traceback
 import unreal as u
@@ -11,8 +11,8 @@ assert levels.load_level("/Game/Maps/L_Night1_3D")
 
 start = time.monotonic()
 animation_properties = ("IdleAnim", "WalkAnim", "DeathAnim")
-groups = {"G1": ["SKM_Manny_Simple", "SKM_Quinn_Simple"],
-          "G2": ["SKM_Manny_Simple", "SKM_Manny_Simple", "SKM_Quinn_Simple"]}
+groups = {"G1": ["SKM_Civil_005", "SKM_Civil_006"],
+          "G2": ["SKM_Civil_010", "SKM_Civil_012", "SKM_Civil_013"]}
 
 
 def finish():
@@ -36,7 +36,7 @@ def check(world):
             animation = actor.get_editor_property(name)
             assert animation and animation == defaults.get_editor_property(name), (group, name)
             assert animation.get_editor_property("skeleton") == active.get_editor_property("skeleton")
-            # Jouer la même séquence sur les deux variantes dans ce test uniquement.
+            # Jouer la même séquence sur les cinq civils dans ce test uniquement.
             mesh.play_animation(animation, name != "DeathAnim")
             assert mesh.is_playing(), (group, active.get_name(), name)
         print("LK", group, active.get_name(), "attente/marche/chute jouables")

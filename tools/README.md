@@ -9,6 +9,7 @@ Scripts utilisés pour modifier les `.uasset` (dérogation du propriétaire à l
 ## Dossiers
 - `author/` : bibliothèque d'écriture de Blueprints en Python (`lib.py`, `ui.py`, `paste.py`, `structure.py`, `wing_rules.py`…). Variable d'environnement `LOCK_AUTHOR` = ce dossier.
 - `tests/` : scripts d'essai (`*_test.py`), de capture (`ui_shot.py`, `ui_rshot.ps1`) et le lanceur `run.ps1`.
+- `assets/` : préparation hors Unreal (Python, numpy, Pillow) des modèles .glb et des textures. À lancer depuis un dossier de travail contenant `glb/` et `tex/`.
 - `package/pkg.ps1` : empaquetage Windows depuis une **copie propre** du projet.
 
 ## Utilisation
@@ -17,7 +18,38 @@ Scripts utilisés pour modifier les `.uasset` (dérogation du propriétaire à l
 3. `powershell -File run.ps1 -Script b_test.py` ; le journal est écrit à côté (`b_test.log`, lignes `LK ...`). `PASS` / `FAIL` en fin de test. Les lignes d'erreur OpenXR sont normales.
 4. Toujours sauvegarder le `.uasset` avant un script qui le modifie.
 
+## Lanceurs parallèles
+Ils fonctionnent directement depuis `tools/tests`, sans copie des scripts. Journaux et captures : `%TEMP%\lockdown_out`.
+
+| Lanceur | Rôle |
+|---|---|
+| `run_copie.ps1` | un ou plusieurs scripts dans l'éditeur, sans rendu ; variable `LOCK_RUNPROJ` |
+| `gamep.ps1` | scripts dans le jeu, hors écran, avec captures ; variable `LOCK_GAMEPROJ` |
+| `go.ps1` | les deux précédents, sortie courte (`-Game` pour le jeu) |
+| `suite.ps1 1` à `4` | toutes les régressions, en quatre parties |
+
+`LOCK_RUNPROJ` et `LOCK_GAMEPROJ` donnent le `.uproject` à utiliser et sont obligatoires ici. **Pour un script qui écrit, désigner d'abord une copie du projet, et n'en lancer qu'un à la fois.**
+
+```powershell
+$env:LOCK_RUNPROJ='C:\chemin\LockdownExe.uproject'
+.\go.ps1 -Jobs 'court_test.py','seq_pro_test.py C=walk'
+```
+
+## Prologue et épilogue
+- Ordre de montage et tests : specs [21](../docs/specs/21_epilogue_releve.md), [22](../docs/specs/22_trajet_b4_cour.md) et [23](../docs/specs/23_prologue_foret.md).
+- `tests/pathgeo.py` : tracé du sentier, partagé par le décor, le masque de texture et la marche simulée.
+- `pro_step1.py` et `civ_step1.py` demandent `GEO=1` (plugin GeometryScripting) à la création.
+- Variables des imports : `GLB_DIR` (modèles) et `SIGN_TEX` (textures). `glb_foret.py` lit son .glb à un chemin fixe, à adapter.
+- `pro_step2.py`, `exit_step3.py` et `exit_step4.py` ne sauvegardent la carte qu'avec `PRO_SAVE=1` ou `EXIT_SAVE=1`.
+- Plaques des actionneurs : `tests/plq_bp.py` (Blueprints), puis `tests/plq_save.py` (carte ; `plq_carte.py` seul ne sauvegarde pas). Contrôle : `plaques_test.py` ; captures : `plaques_tour.py`.
+- Bloc d'état du HUD : `author/etat_step1.py` (refuse de s'appliquer deux fois), captures par `tests/etat_tour.py` (`NUIT=1` ajoute Night1).
+- Pupitres du choix final : `tests/pup_bp.py`, puis `tests/pup_carte.py` avec `EXIT_SAVE=1` ; captures par `pup_tour.py` (`CHOIX=1` : choix ouvert).
+- Infectés ([spec 08](../docs/specs/08_objets_ambiance.md)) : `tests/inf_step1.py` (`GEO=1`), `inf_step2.py`, `inf_step4.py`, puis `inf_step3.py` (`INF_SAVE=1`) pour la carte ; les étapes 3 et 4 refusent le projet du dépôt. Sources : `assets/inf_rig.py`, `inf_tex.py`, `inf_son.py` (`inf_vue.py` : aperçu). Contrôle : `inf_test.py` (`SON=1` lance l'éditeur avec le son et exige le râle) ; captures : `inf_tour2.py`, `inf_tour3.py`.
+- Plan de l'aile ([spec 24](../docs/specs/24_plan_aile_hud.md)) : `tests/plan_step1.py`, puis `plan_step2.py` (refuse de s'appliquer deux fois) ; les deux refusent le projet du dépôt. Contrôle : `plan_test.py` (C=G1, C=G2) ; captures : `plan_tour.py`.
+- `deps.py` liste les fichiers dont dépend la carte, pour reporter une copie vers le projet.
+
 ## Pièges connus
+- Les scripts d'épilogue et de prologue supposent les étapes précédentes déjà faites ; `menu25.py` contient les aides et les textes communs.
 - `LockdownExe.uproject` : l'association moteur par GUID est propre à chaque machine ; pour empaqueter, utiliser une copie avec le `.uproject` du dernier commit.
 - Git Bash transforme les options `/MIR` de robocopy : utiliser PowerShell.
 - Le rendu des widgets UMG n'apparaît pas dans les captures de l'éditeur ; lire les textes des widgets par script.

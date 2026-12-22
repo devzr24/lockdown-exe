@@ -18,9 +18,13 @@ def hit(a, b):
 
 s = pawn.get_actor_location()
 start = (s.x, s.y, 94)
-r = [hit(start, (200, -220, 94)), hit((200, -220, 94), (200, 350, 94))]
+YF = -1322     # façade ; porte x 221..339, couloir, puis ouverture d'origine de B1 x 110..290
+P = [start, (280, YF - 110, 94), (280, YF + 130, 94), (245, -900, 94), (200, -600, 94), (200, -60, 94), (200, 350, 94)]
+r = [hit(a, b) for a, b in zip(P, P[1:])]
 print('LK depart', start, 'trajet', r)
-block = [hit(start, (-600, s.y, 94)), hit(start, (1300, s.y, 94)), hit(start, (s.x, -1500, 94))]
-print('LK limites', block)
-print('LK PASS' if r == [None, None] and all(block) else 'LK FAIL')
+block = [hit(start, (-600, s.y, 94)), hit(start, (1500, s.y, 94)), hit((100, s.y, 94), (100, -2600, 94)), hit((420, -2300, 94), (1300, -2300, 94)), hit((420, -2300, 94), (-600, -2300, 94))]
+portail = hit(start, (420, -2400, 94))
+print('LK limites', block, 'portail', portail)
+r.append(portail)
+print('LK PASS' if not any(r) and all(block) else 'LK FAIL')
 u.SystemLibrary.quit_editor()

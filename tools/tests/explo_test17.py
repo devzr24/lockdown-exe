@@ -41,6 +41,13 @@ def run(world,gm,gs):
         gm.call_method('Dawn',());yield 20
         assert P('Finished') and not P('EvacDirect')
     ws=WL.call_method('GetAllWidgetsOfClass',(world,u.load_class(None,'/Game/UI/WBP_End.WBP_End_C'),False))[0]
+    if P('SeqState'):   # epilogue : le bilan attend l'arrivee dans la cour B4
+        now=lambda:u.GameplayStatics.get_time_seconds(world)
+        assert P('SeqState')==4 and not ws.get_editor_property('Shown');t0=now()
+        while P('SeqFade') and now()-t0<4:yield 1
+        yield 5;gm.call_method('SequenceEvent',('CourB4',));t0=now()
+        while not ws.get_editor_property('Shown') and now()-t0<10:yield 1
+        assert ws.get_editor_property('Shown');yield 5
     s3=str(ws.get_editor_property('Stats3').get_text())
     print('LK',S,'Stats3',repr(s3),'rem0',round(rem0),'rem',round(P('Remaining')))
     assert (s3.startswith('Évacuation avant') if S=='explo' else s3.startswith('Aube')),s3

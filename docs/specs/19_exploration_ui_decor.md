@@ -23,7 +23,7 @@ Depuis B3, placer la plaque commune au-dessus des commandes, à gauche de l’ou
  └───────────────────────────────────────┘            Relâcher E · Annuler
 ```
 
-Les deux platines restent séparées à Z=205 et Z=100. Chacune porte sa ligne. Surbrillance de la ligne visée à portée. Récupérer la touche à partir de l’action d’interaction existante. `E` est l’exemple clavier de la maquette. Les lignes disparaissent à la mise en service. Maintenir E sur la platine basse démarre la commande. La barre reste visible quand le joueur détourne le regard tant qu’il garde E enfoncée et reste en B3. Relâcher ou quitter B3 avant la fin annule la commande. Afficher la progression écoulée et arrondir le temps restant au supérieur.
+Les deux platines restent séparées à Z=205 et Z=100. Chacune porte sa ligne. Surbrillance de la ligne visée à portée. Récupérer la touche à partir de l’action d’interaction existante. `E` est l’exemple clavier de la maquette. Les lignes disparaissent à la mise en service. La fiche du sas, elle, reste affichée quand on vise la commande manuelle déjà activée (« EN SERVICE / Activé ») : décision du propriétaire, 2026-12-22. Maintenir E sur la platine basse démarre la commande. La barre reste visible quand le joueur détourne le regard tant qu’il garde E enfoncée et reste en B3. Relâcher ou quitter B3 avant la fin annule la commande. Afficher la progression écoulée et arrondir le temps restant au supérieur.
 
 ## Retrait du panneau mural et disposition du HUD
 
@@ -34,7 +34,7 @@ Les deux platines restent séparées à Z=205 et Z=100. Chacune porte sa ligne. 
 | Emplacement | Contenu pendant Exploration |
 |---|---|
 | Haut gauche | Un objectif à la fois, selon l’état publié par le jeu. Départ « Trouvez une batterie en B2 ». Ensuite « Remettez le sas B4 en service ». Quand le sas est ouvert « Rejoignez le groupe de l’escalier », puis « Rejoignez le groupe des archives ». Si G2 est déjà sorti, l’objectif désigne G1. |
-| Haut droite | Réserve et chrono sur deux lignes. Placer dessous « 2 sur 5 sauvés ». À faible largeur, garder cette colonne compacte. |
+| Haut droite | Chrono, « 2 sur 5 sauvés », puis réserve, alignés à gauche dans un cadre à filet vert. Sous le chrono, la part de nuit restante ; à droite des sauvés, cinq cases ; sous la réserve, sa jauge sur `MaxEnergy`. Monté par `etat_step1.py` (2026-12-22). |
 | Près du réticule | Une invite uniquement sur un objet ou un groupe à portée, par exemple « E · Envoyer vers le sas ». Remonter les étiquettes des groupes à hauteur de regard et retirer les étiquettes à plat au sol. |
 | Bas centre | Un seul bandeau temporaire pour le dernier retour utile. Pendant une commande manuelle, la barre de progression dispose d’une place fixe séparée. |
 

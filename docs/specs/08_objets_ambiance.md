@@ -50,6 +50,26 @@ Remplace les six `PointLight` `Lumiere_B1` à `B6` (mêmes positions ; 250 cd, r
 
 Couleur : mélange linéaire de blanc froid (0,85 ; 0,93 ; 1,0) vers rouge (1,0 ; 0,06 ; 0,04) selon `t = max(infection de la zone / 3, CorruptionLevel / 3 × 0,5)`. Une zone à 3 clignote doucement (minuteur de 0,5 s, intensité × 0,3 puis × 1) ; le clignotement est coupé si `GS.ReduceEffects` est vrai. Sons, à chaque hausse de l'infection de la zone, une seule fois : niveau 3 → `SW_Alarm` (volume 0,3, 1,7 s) ; niveau 1 ou 2 → `SW_Radio_Static` (volume 0,25, hauteur 1,3). Aucun Event Tick.
 
+## BP_Infecte (silhouettes de décor)
+Demande du propriétaire, intégrée le 2026-12-22. L'infecté montre l'état d'une zone, rien de plus : ni poursuite, ni attaque, ni collision, ni effet sur les règles. Il lit l'infection publiée par `GS_Lockdown`.
+
+| Variable | Type | Défaut |
+|---|---|---|
+| ZoneId (modifiable) | String | B2 |
+| Seuil (modifiable) | Int | 3 |
+| Present | Bool | false |
+| State | GS_Lockdown | — |
+
+Composants : `Corps` (maillage animé, `AS_Infecte_Attente` en boucle, sans collision), `Rale` (son `SW_Infecte_Rale` en boucle, volume 0,7, atténué entre 1,2 m et 12,2 m), `Lueur` (100 lm, rayon 2,6 m, canal d'éclairage 1 : elle n'éclaire que l'infecté).
+
+Ordre de `Refresh` (lié à `OnStateChanged`, sans Tick) : infection de `ZoneId` → comparer à `Seuil` → `SetActorHiddenInGame` → si l'état change, mettre à jour `Present` → vrai : paramètre `Debut` du matériau à l'heure du jeu (fondu de 2,5 s calculé dans `M_Infecte`), puis `Play` à un instant tiré au hasard entre 0 et 6 s ; faux : disparition immédiate, `FadeOut` du son en 0,6 s.
+
+Sept instances (balise `LK_Infectes`) : une par zone de B1 à B6 au seuil 3, plus une au foyer de B2 au **seuil 1**. Cette dernière est donc visible dès le début de la nuit. Seuil réglable sur l'instance `Infecte_B2_Foyer`.
+
+Montage, sur une copie : `inf_step1.py` (`GEO=1`), `inf_step2.py`, `inf_step4.py`, `inf_step3.py` (`INF_SAVE=1`). Essais : `inf_test.py` (`SON=1` pour exiger le râle en lecture), captures par `inf_tour2.py` et `inf_tour3.py`.
+
+![Infecté du foyer, en B2](../captures/infectes_920_foyer_B2.png)
+
 ## Retour visuel et sonore
 | Action / état | Visuel | Son |
 |---|---|---|
@@ -57,6 +77,7 @@ Couleur : mélange linéaire de blanc froid (0,85 ; 0,93 ; 1,0) vers rouge (1,0 
 | Ordre radio accepté | DEL verte, « EN ROUTE » | statique radio |
 | Ordre radio refusé | DEL inchangée | refus (`SW_UI_Denied`) |
 | Infection d'une zone | lumière de la zone vire au rouge, clignote à 3 | statique (1-2), alarme courte (3) |
+| Infecté présent (seuil atteint) | silhouette en fondu de 2,5 s, lueur pâle | râle en boucle, atténué par la distance |
 | Corruption élevée | toutes les zones tirent vers le rouge | — |
 
 ## Essais (`%TEMP%\lockdown_s4`)
@@ -65,4 +86,4 @@ Couleur : mélange linéaire de blanc froid (0,85 ; 0,93 ; 1,0) vers rouge (1,0 
 - Captures : `j3_desk.png`, `j3_breaker.png`, `j3_red2.png` (`shot.ps1 desk|red`).
 
 ## À tester à la main
-Visée réelle du disjoncteur et des combinés (E, clic), lisibilité des textes à distance, volume des sons (non écoutés), clignotement des zones à 3.
+Visée réelle du disjoncteur et des combinés (E, clic), lisibilité des textes à distance, volume des sons (non écoutés), clignotement des zones à 3, râle des infectés (jamais écouté).

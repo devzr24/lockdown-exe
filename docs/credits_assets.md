@@ -25,9 +25,9 @@ Tableau à tenir à jour avant tout ajout dans le projet. Un modèle CC BY impos
 | CC0 - Lever (titre trompeur) | plaggy | Sketchfab | CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/) | https://sketchfab.com/3d-models/cc0-lever-1d4a93a0427a43ffabb5cc47c8a819be | Test d import (S1), puis levier de porte | telecharge (GLB 1k), credit : "CC0 - Lever" (https://skfb.ly/orKWS) by plaggy is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). |
 | Server Rack | Full Barrel Productions | Fab | Creative Commons CC BY (fiche Fab, lue le 2026-12-18) | https://www.fab.com/listings/6e2a0847-cfbe-47d1-860a-c1e1c73c6043 | Commande « Préserver » de l'aube (`BP_ChoiceSwitch`, Props/ServerRack) | importé (GLB, 12 maillages) ; crédit à afficher : « Server Rack » par Full Barrel Productions, CC BY |
 | Hospital Trolley | creative_beast | Sketchfab (https://sketchfab.com/creative_beast) | CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/) | https://sketchfab.com/3d-models/hospital-trolley-6fa14ba57e324d288b5a42632f19d97f | Décor de B4 (`Deco_Chariot_B4`, bord est), modèle GLB sans modification | importé dans `Content/LOCKDOWN/Environment/Props/HospitalTrolley` (1 313 triangles) ; crédit à ajouter à l'écran de crédits du jeu |
-| Post Soviet Hospital Corridor | White Noise Team | Fab | CC BY 4.0, offre `CC-BY` (`cc-by`) dans les [métadonnées Fab](https://www.fab.com/i/listings/a29147fa-a931-44ab-9870-4573988b8245), vérifiées le 2026-12-21 | [Fiche Fab](https://www.fab.com/listings/a29147fa-a931-44ab-9870-4573988b8245) | Paroi optionnelle en B2 | **Conditionnelle : seulement si la paroi hospitalière est intégrée.** Afficher « Post Soviet Hospital Corridor » par White Noise Team, avec la source Fab, le lien [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) et une mention des modifications effectivement réalisées, le cas échéant. |
+| Post Soviet Hospital Corridor | White Noise Team | Fab | CC BY 4.0, offre `CC-BY` (`cc-by`) dans les [métadonnées Fab](https://www.fab.com/i/listings/a29147fa-a931-44ab-9870-4573988b8245), vérifiées le 2026-12-21 | [Fiche Fab](https://www.fab.com/listings/a29147fa-a931-44ab-9870-4573988b8245) | Couloir d'entrée de B1 (prologue), portes, coin d'hôpital de B4 (épilogue) | **Intégré et modifié.** `SM_Couloir_B1` : copie du module, ouverte aux deux bouts. `MI_Hopital_Mur` : teinte blanc et vert. Affiches et panneau en russe non posés. Crédit affiché dans le menu et le bilan. |
 
-**Recommandation pour la démo Exploration.** Écarter la paroi hospitalière. La plaque de sortie de B1 et la caisse Megakit de B2 suffisent à orienter le joueur vers la batterie. Une nouvelle paroi demanderait de vérifier son gabarit, son éclairage et les collisions dans le couloir, alors que la tenue du parcours et la lisibilité du HUD restent à valider dans le paquet.
+**Recommandation pour la démo Exploration** (antérieure au prologue ; elle ne concerne que la paroi envisagée en B2, toujours non posée). Écarter la paroi hospitalière. La plaque de sortie de B1 et la caisse Megakit de B2 suffisent à orienter le joueur vers la batterie. Une nouvelle paroi demanderait de vérifier son gabarit, son éclairage et les collisions dans le couloir, alors que la tenue du parcours et la lisibilité du HUD restent à valider dans le paquet.
 
 ## Décor Exploration · fiches consultées le 2026-12-21
 
@@ -70,8 +70,24 @@ Données lues dans les métadonnées des .glb (auteur, licence, triangles). Un �
 | Asset | Auteur / source | Licence | Modification |
 |---|---|---|---|
 | Eltis intercom - processed scan | Yo.Ri, https://sketchfab.com/3d-models/eltis-intercom-processed-scan-3603f3b2152e4a9fac41fcf0c98e7b3a | **CC BY 4.0, crédit obligatoire à l'écran** | Mis à l'échelle |
-| Corrugated Metal Shelter | reisskerr, https://sketchfab.com/3d-models/corrugated-metal-shelter-bd78cc2e8bfd495eb0d044f238cf2970 | **CC BY 4.0, crédit obligatoire à l'écran** : « Corrugated Metal Shelter — reisskerr, CC BY 4.0 » | Mis à l'échelle (0,24) |
+| Corrugated Metal Shelter | reisskerr, https://sketchfab.com/3d-models/corrugated-metal-shelter-bd78cc2e8bfd495eb0d044f238cf2970 | **CC BY 4.0, crédit obligatoire à l'écran** : « Corrugated Metal Shelter — reisskerr, CC BY 4.0 » | Mis à l'échelle : 0,24 à B4, 0,42 × 0,31 × 0,31 à l'entrée B1 |
 | Modular Chainlink Fence | Poly Haven, https://polyhaven.com/a/modular_chainlink_fence | CC0 | Matériaux recréés |
 | Asphalt 01 | Poly Haven, https://polyhaven.com/a/asphalt_01 | CC0 | Teinte et rugosité ajustées |
 | Concrete Wall 001 | Poly Haven, https://polyhaven.com/a/concrete_wall_001 | CC0 | Teinte ajustée |
 | Rain | OpenGameArt, https://opengameart.org/content/rain-1 | **À vérifier** (page non lue, refus HTTP 403) | Matériau additif défilant |
+
+## Prologue et épilogue (specs 21 et 23)
+
+Auteur, titre, lien et licence lus dans les métadonnées des fichiers .glb le 2026-12-21. Les pages Sketchfab n'ont pas été relues. **Crédit obligatoire à l'écran**, affiché dans les crédits du menu et du bilan.
+
+| Asset | Auteur / source | Licence | Usage | Modification |
+|---|---|---|---|---|
+| Pine Forest at Sunset | Jagobo, https://sketchfab.com/3d-models/pine-forest-at-sunset-bef89be6b189456095db79107045d726 | CC BY 4.0 | Pins, herbes, rochers et sol du sentier (`Exterior/Forest`) | Pièces extraites, herbes reconstruites, matériaux recréés, niveaux de détail ajoutés |
+| Countryside Scene Free | abhayexe, https://sketchfab.com/3d-models/countryside-scene-free-d86d86d99991483c87339637d16401a7 | CC BY 4.0 | Gravier du sentier | Texture seule, teinte ajustée |
+| Citizen NPC Pack 1 Character Lowpoly Mobile | 00amza, https://sketchfab.com/3d-models/citizen-npc-pack-1-character-lowpoly-mobile-711ee48bcf80426bbf98ad01e1b9da1c | CC BY 4.0 | Cinq civils (005, 006, 010, 012, 013), dans l'aile et dans la cour ; deux infectés (008, 011) | Pose adaptée au squelette de Manny, matériaux recréés ; infectés : tête et mains entièrement repeintes, vêtements salis |
+
+Les plaques en tôle (`Exterior/Signs`) sont générées par `tools/assets/plaque_tex.py`, sans source externe.
+
+Fichiers examinés et écartés : kannonzaki (NC-ND), umanose (NC), Kratos et Nemesis (droits douteux), zombies (hors sujet) ; `bomber_zombies.glb` (annoncé CC BY 4.0, mais la page cite « Call of Duty » et les noms internes vont dans ce sens : droits douteux).
+
+**Infectés** (`LOCKDOWN/Characters/Infectes`, intégrés le 2026-12-22) : deux modèles faits à partir des civils 008 et 011 du Citizen NPC Pack ci-dessus. L'attente voûtée `AS_Infecte_Attente` est adaptée de `MM_Idle` (mannequins d'Unreal Engine). Le râle `SW_Infecte_Rale` est synthétisé par `tools/assets/inf_son.py`, sans enregistrement.
