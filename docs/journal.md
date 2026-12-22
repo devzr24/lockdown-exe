@@ -535,3 +535,11 @@ Script `tools/author/end_step26a.py` (`WBP_End.Refresh` seul ; GM et GS inchang�
 - **Tests sur le vrai projet** : 38 cas PASS sur 38. Partie complète `jouer.ps1` : PASS sur la copie, dont les deux fichiers sont identiques.
 - **Captures** : `docs/captures/marche30_1600_*.png`.
 - **Non fait** : paquet Windows.
+
+## 2026-12-22 · Attaque des infectés, plan retourné, cœur et lampe
+- **Demande du propriétaire** : « oui commence par l'attaque avec reprise au poste B1 », puis plan dans le sens du briefing, battements de cœur et lampe torche. Détail : [spec 25](specs/25_attaque_infectes.md), [spec 24](specs/24_plan_aile_hud.md), [spec 26](specs/26_lampe_torche.md).
+- **Attaque** : à moins de 1 m d'un infecté visible, reprise au poste B1 avec 30 s de moins. Réglages dans le GameMode, pas dans `DT_Balance`, pour ne pas toucher à la structure lue par `Night1` et le mode A.
+- **Carte** : seul `Infecte_B2_Foyer` a bougé, de (2180, 800) à (2200, 1000) ; il était à 44 cm du chemin entre la batterie et la porte de B3.
+- **Report** : trois lots, originaux sauvegardés hors dépôt.
+- **Tests sur le vrai projet** : `suite.ps1` 1 à 4 (34 cas), `att_test` (5 cas), `coeur_test`, `plan_test` (G1, G2), `hud_layout_test`, `plaques_test`, `explo_test4`, `13`, `14`, `seq_epi_test` C=all PARCOURS=1 ; en jeu : `lampe_tour`, `att_tour`, `hud_tour`, `touches_test` et une partie complète `jouer.ps1 -Cache` avec une capture (5 sauvés). Tous PASS. Une fois, Unreal ne s'est pas fermé après le PASS de `seq_pro_test` C=direct ; relancé deux fois sans problème.
+- **Non vérifié** : aucun son n'a été écouté (cri, cœur, clic de la lampe) ; bouton de manette ; paquet Windows ; fluidité avec la lampe.

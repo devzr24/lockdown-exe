@@ -51,7 +51,7 @@ Remplace les six `PointLight` `Lumiere_B1` à `B6` (mêmes positions ; 250 cd, r
 Couleur : mélange linéaire de blanc froid (0,85 ; 0,93 ; 1,0) vers rouge (1,0 ; 0,06 ; 0,04) selon `t = max(infection de la zone / 3, CorruptionLevel / 3 × 0,5)`. Une zone à 3 clignote doucement (minuteur de 0,5 s, intensité × 0,3 puis × 1) ; le clignotement est coupé si `GS.ReduceEffects` est vrai. Sons, à chaque hausse de l'infection de la zone, une seule fois : niveau 3 → `SW_Alarm` (volume 0,3, 1,7 s) ; niveau 1 ou 2 → `SW_Radio_Static` (volume 0,25, hauteur 1,3). Aucun Event Tick.
 
 ## BP_Infecte (silhouettes de décor)
-Demande du propriétaire, intégrée le 2026-12-22. L'infecté montre l'état d'une zone, rien de plus : ni poursuite, ni attaque, ni collision, ni effet sur les règles. Il lit l'infection publiée par `GS_Lockdown`.
+Demande du propriétaire, intégrée le 2026-12-22. L'infecté montre l'état d'une zone et attrape le joueur qui passe à moins de 1 m ([spec 25](25_attaque_infectes.md)). Ni poursuite, ni collision : il reste sur place. Il lit l'infection publiée par `GS_Lockdown` et signale sa distance au GameMode, qui décide.
 
 | Variable | Type | Défaut |
 |---|---|---|
@@ -59,6 +59,7 @@ Demande du propriétaire, intégrée le 2026-12-22. L'infecté montre l'état d'
 | Seuil (modifiable) | Int | 3 |
 | Present | Bool | false |
 | State | GS_Lockdown | — |
+| Rules | GM_Lockdown | — |
 
 Composants : `Corps` (maillage animé, `AS_Infecte_Attente` en boucle, sans collision), `Rale` (son `SW_Infecte_Rale` en boucle, volume 0,7, atténué entre 1,2 m et 12,2 m), `Lueur` (100 lm, rayon 2,6 m, canal d'éclairage 1 : elle n'éclaire que l'infecté).
 

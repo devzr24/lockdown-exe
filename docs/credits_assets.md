@@ -90,4 +90,4 @@ Les plaques en tôle (`Exterior/Signs`) sont générées par `tools/assets/plaqu
 
 Fichiers examinés et écartés : kannonzaki (NC-ND), umanose (NC), Kratos et Nemesis (droits douteux), zombies (hors sujet) ; `bomber_zombies.glb` (annoncé CC BY 4.0, mais la page cite « Call of Duty » et les noms internes vont dans ce sens : droits douteux).
 
-**Infectés** (`LOCKDOWN/Characters/Infectes`, intégrés le 2026-12-22) : deux modèles faits à partir des civils 008 et 011 du Citizen NPC Pack ci-dessus. L'attente voûtée `AS_Infecte_Attente` est adaptée de `MM_Idle` (mannequins d'Unreal Engine). Le râle `SW_Infecte_Rale` est synthétisé par `tools/assets/inf_son.py`, sans enregistrement.
+**Infectés** (`LOCKDOWN/Characters/Infectes`, intégrés le 2026-12-22) : deux modèles faits à partir des civils 008 et 011 du Citizen NPC Pack ci-dessus. L'attente voûtée `AS_Infecte_Attente` est adaptée de `MM_Idle` (mannequins d'Unreal Engine). Le râle `SW_Infecte_Rale` est synthétisé par `tools/assets/inf_son.py`, sans enregistrement. Le cri `SW_Infecte_Cri` et le battement `SW_Coeur` viennent de même de `tools/assets/att_son.py`.

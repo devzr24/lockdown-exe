@@ -224,7 +224,7 @@ CREDITS=('CRÉDITS · Modèles 3D CC BY 4.0 : CRT Monitor, James.Harness · Modu
  'Forêt : Pine Forest at Sunset, Jagobo, CC BY 4.0, modifié. Sentier : Countryside Scene Free, abhayexe, CC BY 4.0, modifié. Moteur : Unreal Engine.')
 CREDITS_PANEL=CREDITS.replace('CRÉDITS · ','').replace(' · ','\n').replace('. ','.\n')
 COMMANDS=[('Z Q S D · flèches','Se déplacer dans l’aile'),('Souris','Regarder et viser'),('E · clic gauche','Utiliser l’objet visé (maintenir au panneau manuel)'),
- ('Échap','Mettre en pause'),('Manette','Sticks : marcher, regarder · A ou RT : utiliser')]
+ ('Échap','Mettre en pause'),('Manette','Sticks : marcher, regarder · A ou RT : utiliser'),('F · X (manette)','Allumer ou éteindre la lampe torche')]
 
 def commands_dialog(T,root):
     L,x,y=T.dialog(root,'CommandsLayer','Commandes',430,[('CloseCommandsButton','Retour',True)])

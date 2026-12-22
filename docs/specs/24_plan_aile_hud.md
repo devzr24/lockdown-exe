@@ -5,7 +5,7 @@
 ![Départ : joueur en B1, objectif en B3](../captures/plan_920_depart.png)
 ![G1 évacué : joueur en B4, objectif en B5](../captures/plan_920_cible_B5.png)
 
-Un petit plan, en bas à gauche, montre où est le joueur et où aller. Deux rangées, comme dans l'aile : B1 B2 B3 en haut, B6 B5 B4 en bas.
+Un petit plan, en bas à gauche, montre où est le joueur et où aller. Deux rangées, dans le même sens que le schéma du briefing : B6 B5 B4 en haut, B1 B2 B3 en bas. L'ordre inverse du premier montage a été corrigé le 2026-12-22.
 
 ## 1. Affichage
 - Zone du joueur : case verte pleine. Zone de l'objectif : contour ambre. Les deux se cumulent.
@@ -40,6 +40,6 @@ Un petit plan, en bas à gauche, montre où est le joueur et où aller. Deux ran
 - Son : aucun son propre au plan. Le joueur change souvent de zone, un signal répété gênerait ; les changements d'objectif ont déjà leurs sons (sas, évacuation).
 
 ## 6. Montage et essais
-Sur une copie, dans l'ordre : `tools/tests/plan_step1.py` (GameState, GameMode), puis `plan_step2.py` (HUD, refuse de s'appliquer deux fois).
+Sur une copie, dans l'ordre : `tools/tests/plan_step1.py` (GameState, GameMode), puis `plan_step2.py` (HUD, refuse de s'appliquer deux fois) et `plan_step3.py` (sens du briefing).
 - `plan_test.py` C=G1 et C=G2 : six zones, cible à chaque étape avec une vraie évacuation, masquage, infection sans effet.
 - `hud_layout_test.py` : contrôle aussi le cadre du plan. Captures : `plan_tour.py`.

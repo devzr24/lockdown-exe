@@ -48,6 +48,10 @@ $env:LOCK_RUNPROJ='C:\chemin\LockdownExe.uproject'
 - Pupitres du choix final : `tests/pup_bp.py`, puis `tests/pup_carte.py` avec `EXIT_SAVE=1` ; captures par `pup_tour.py` (`CHOIX=1` : choix ouvert).
 - Infectés ([spec 08](../docs/specs/08_objets_ambiance.md)) : `tests/inf_step1.py` (`GEO=1`), `inf_step2.py`, `inf_step4.py`, puis `inf_step3.py` (`INF_SAVE=1`) pour la carte ; les étapes 3 et 4 refusent le projet du dépôt. Sources : `assets/inf_rig.py`, `inf_tex.py`, `inf_son.py` (`inf_vue.py` : aperçu). Contrôle : `inf_test.py` (`SON=1` lance l'éditeur avec le son et exige le râle) ; captures : `inf_tour2.py`, `inf_tour3.py`.
 - Plan de l'aile ([spec 24](../docs/specs/24_plan_aile_hud.md)) : `tests/plan_step1.py`, puis `plan_step2.py` (refuse de s'appliquer deux fois) ; les deux refusent le projet du dépôt. Contrôle : `plan_test.py` (C=G1, C=G2) ; captures : `plan_tour.py`.
+- Sens du plan : `tests/plan_step3.py`, après `plan_step2.py`.
+- Attaque et cœur ([spec 25](../docs/specs/25_attaque_infectes.md)) : `assets/att_son.py`, puis `tests/att_step0.py` à `att_step4.py` et `coeur_step1.py`. Contrôle : `att_test.py` (C=base, garde, zero, zero1, dist), `coeur_test.py` ; captures : `att_tour.py` (`REDUIT=1`).
+- Lampe ([spec 26](../docs/specs/26_lampe_torche.md)) : `tests/lampe_step1.py` à `lampe_step3.py` ; contrôle et captures : `lampe_tour.py`.
+- `touches.ps1` lance `touches_test.py` : fenêtre placée hors de l'écran, qui reçoit de vraies frappes (avancer, F).
 - `deps.py` liste les fichiers dont dépend la carte, pour reporter une copie vers le projet.
 
 ## Pièges connus

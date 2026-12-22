@@ -55,14 +55,21 @@ def play():
     yield from pause(3);ck(P('SeqState')==3 and len(W('WBP_Intro'))==1,'briefing au poste');yield from shot('06_briefing');W('WBP_Intro')[0].get_editor_property('StartGuided').on_clicked.broadcast();yield from pause(2)
     # 2. la nuit
     ck(P('ShiftStarted') and P('SeqState')==0 and P('ObjectiveZoneId')==3,'nuit lancee, objectif en B3');yield from shot('07_nuit_B1')
-    yield from go(600,600);yield from go(1150,600);yield from go(1700,600);yield from look(2180,800,140);yield from go(2000,730,40);yield from look(2180,800,150)
+    yield from go(600,600);yield from go(1150,600);yield from go(1700,600);yield from look(2200,1000,140);yield from go(1960,850,40);yield from look(2200,1000,150)
     I=[a for a in G.get_all_actors_of_class(w,u.load_class(None,'/Game/Blueprints/BP_Infecte.BP_Infecte_C')) if a.get_editor_property('Seuil')==1][0];son=I.get_component_by_class(u.AudioComponent).is_playing()
     if os.environ.get('MUET'):print('LK rale non controle : jeu lance sans son')
     else:ck(son,'rale en lecture pres de l infecte de B2')
     yield from pause(9);yield from shot('08_infecte_B2')   # 9 s : une boucle entiere du rale
     yield from go(1800,900);yield from look(1800,1060,100);ck('batterie' in str(P('FocusPrompt')),'invite : '+str(P('FocusPrompt')));e=P('Energy');yield from press();yield from pause(1);ck(P('Energy')>e,'batterie : reserve %d puis %d'%(e,P('Energy')))
     yield from shot('09_batterie')
-    for x,y in((1800,620),(2560,600),(2730,980)):yield from go(x,y)
+    # capture : aller au contact de l'infecte de B2, puis repartir du poste (dans B1, le danger doit retomber)
+    e,rem=P('Energy'),P('Remaining');q=I.get_actor_location();t=now();ck(P('CaughtCount')==0,'aucune capture sur le trajet normal')
+    while not P('Caught') and now()-t<8:
+        p=pawn.get_actor_location();d=u.Vector(q.x-p.x,q.y-p.y,0);d.normalize();pawn.add_movement_input(d,1.0,True);turn(ML.conv_vector_to_rotator(d),5);yield 0
+    ck(P('Caught'),'contact : le joueur est attrape');yield from pause(.35);yield from shot('09c_attrape');t=now()
+    while P('Caught') and now()-t<5:yield 0
+    yield from pause(1.2);q=pawn.get_actor_location();ck(P('PlayerZoneId')==1 and q.x<600 and not P('DangerLevel'),'reprise au poste B1 (%d,%d)'%(q.x,q.y));ck(P('Energy')==e and rem-40<=P('Remaining')<=rem-30,'energie gardee, aube %d puis %d'%(rem,P('Remaining')));yield from shot('09d_reprise')
+    for x,y in((1150,600),(1700,600),(2560,600),(2730,980)):yield from go(x,y)
     yield from go(3140,560);yield from look(3140,680,170);ck('bouton rouge' in str(P('FocusPrompt')),'panneau G1 : '+str(P('FocusPrompt')));yield from shot('09b_G1_hors_tension');yield from go(2730,980)
     yield from look(2730,1130,205);yield from shot('10_panneau_sas');yield from press();yield from pause(2);ck(P('ExitPowered') and not P('ExitDoorLocked') and P('ObjectiveZoneId')==0,'sas en service, porte ouverte');yield from shot('11_sas_ouvert')
     yield from go(2900,700);yield from go(3140,560);yield from look(3140,680,170);yield from shot('12_ordre_G1');yield from press();yield from pause(2);ck(P('ArrivedCount')==2 and P('ObjectiveZoneId')==5,'G1 sauve, objectif en B5')
@@ -70,6 +77,7 @@ def play():
     yield from shot('13_B4')
     for x,y in((2300,1700),(1950,1720),(1830,1840)):yield from go(x,y)
     yield from look(1830,1980,170);yield from shot('14_ordre_G2');yield from press();yield from pause(1);ck(P('ArrivedCount')==5,'G2 sauve : 5 sur 5');t=time.monotonic()
+    ck(P('CaughtCount')==1,'une seule capture dans la partie, celle de l essai')
     # 3. epilogue et bilan
     while (P('SeqState')!=4 or P('SeqFade')) and time.monotonic()-t<15:yield 1
     yield from pause(2);ck(P('SeqState')==4,'epilogue lance');q=pawn.get_actor_location();print('LK position',round(q.x),round(q.y))
