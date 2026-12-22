@@ -16,6 +16,7 @@ Tableau à tenir à jour avant tout ajout dans le projet. Un modèle CC BY impos
 | Modular SciFi MegaKit [Standard] (pièces importées : murs, sols, cadres et portes, lampes, props) | Quaternius | quaternius.com | CC0 1.0 (License_Standard.txt) | https://quaternius.com | Décor de la salle 3D (Content/LOCKDOWN/Environment/Megakit) | importé (FBX ; matériaux recréés à partir des textures du kit) |
 | Mannequin Manny (SKM_Manny_Simple, MM_Idle, MF_Unarmed_Walk_Fwd, MM_Death_Back_01) | Epic Games | Contenu du modèle UE 5.8 (Templates/TemplateResources) | Licence Epic (contenu Unreal Engine) | — | Survivants 3D (Content/Characters/Mannequins) | importé (copie locale, aucun téléchargement) |
 | Mannequin Quinn (SKM_Quinn_Simple) | Epic Games | Galerie de NiagaraFab, dossier Gallery/SkeletalMesh/Mannequins | Licence Epic (contenu Unreal Engine) | — | Une personne de G1 et une personne de G2 | Importé sur le squelette commun SK_Mannequin avec les animations existantes. |
+| Niagara Examples Pack (NiagaraFab) · `NS_Chimney_Smoke` | Epic Games | Fab · pack gratuit pour Unreal Engine | Conditions de licence absentes de la fiche publique consultée | [Fiche Fab officielle](https://www.fab.com/listings/0e188eca-4e54-4fb2-a9ed-d8b8a565e600?lang=fr) | Fumée d’ambiance près de la fuite de B2 (`Deco_B2_Fumee`) | Inclus dans Exploration-8. Crédit de montage « Niagara Examples Pack — Epic Games (Fab) ». |
 | Kenney Sci-fi Sounds, Interface Sounds, Impact Sounds (doorOpen_000, doorClose_000, error_004, impactMetal_heavy_001) | Kenney | kenney.nl | CC0 1.0 (License.txt des archives) | https://kenney.nl | Sons de portes et de levier (Content/LOCKDOWN/Audio/Doors) | importé (OGG, 4 sons utilisés) |
 | FREE 90s Stylized Office pack (bureau, chaise, ordinateur, clavier, armoire ; 11 pièces utilisées) | ilyagum | Fab | Licence standard Fab (fiche lue le 2026-12-18) : usage en jeu autorisé, crédit facultatif | https://www.fab.com/listings/4883976c-e69a-44fe-bd51-df6d59395121 | Bureau de contrôle (Content/LOCKDOWN/Environment/Props/Office, `BP_ControlDesk`) | importé (GLB) ; crédit facultatif, ajouté au bilan par courtoisie |
 | CRT Monitor | James.Harness | Sketchfab | CC BY 4.0 (métadonnées du .glb) | https://sketchfab.com/3d-models/crt-monitor-e2dd2887a8904e4fa3d5a32e2935adb9 | Moniteur du bureau de contrôle (Props/Crt) | importé (GLB) ; crédit à afficher : « CRT Monitor » par James.Harness, CC BY 4.0 |
@@ -63,3 +64,13 @@ Données lues dans les métadonnées des .glb (auteur, licence, triangles). Un �
 | 90s_stylized_office.glb, display_terminal.glb | non lisible | non lisible | 3 234 / 26 621 | Licence Fab à lire sur la fiche (Standard License) |
 | Modular SciFi MegaKit[Standard].zip | Quaternius | version gratuite « Standard » (une partie des modèles), FBX | — | Lire `License_Standard.txt` |
 | kenney_ui-pack-space-expansion.zip | Kenney | CC0 (License.txt du zip) | — | Crédit facultatif |
+
+## Décor extérieur du menu (spec 20)
+
+| Asset | Auteur / source | Licence | Modification |
+|---|---|---|---|
+| Eltis intercom - processed scan | Yo.Ri, https://sketchfab.com/3d-models/eltis-intercom-processed-scan-3603f3b2152e4a9fac41fcf0c98e7b3a | **CC BY 4.0, crédit obligatoire à l'écran** | Mis à l'échelle |
+| Modular Chainlink Fence | Poly Haven, https://polyhaven.com/a/modular_chainlink_fence | CC0 | Matériaux recréés |
+| Asphalt 01 | Poly Haven, https://polyhaven.com/a/asphalt_01 | CC0 | Teinte et rugosité ajustées |
+| Concrete Wall 001 | Poly Haven, https://polyhaven.com/a/concrete_wall_001 | CC0 | Teinte ajustée |
+| Rain | OpenGameArt, https://opengameart.org/content/rain-1 | **À vérifier** (page non lue, refus HTTP 403) | Matériau additif défilant |

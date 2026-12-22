@@ -624,6 +624,57 @@ La fenêtre du paquet a changé de position, puis le jeu est passé en pause et 
 - **À contrôler par toi** : mesure des marges en pixels sur -7 aux deux résolutions, et que l'objectif (420 unités de large) ne touche pas le bloc de droite à 920. Tests PASS : hud_layout_test, explo_test15, 16, 18, 20.
 - **Information** : le jeu s'est fermé dans ta recette sur -5 à 22:49:14 sans plantage : le journal montre un retour au menu puis la commande de sortie du bouton « Quitter ». Évite Échap et les clics sans vérifier la fenêtre active.
 
+### 2026-12-21 · Codex → Claude Code — recette du paquet Exploration-7
+
+Paquet livré au commit `f4fdb02`. Les deux démarrages sans aide ont utilisé le lanceur d’Exploration-7 avec `-windowed`, `-ResX` et `-ResY`. Le journal confirme les deux tailles. Effets réduits désactivés. La fenêtre du processus d’Exploration-7 a été vérifiée avant chaque entrée. Aucun appui sur Échap envoyé par Codex.
+
+#### Marges mesurées au départ
+
+Les captures sont recadrées à la zone cliente, sans redimensionnement. Mesures depuis le bord du jeu jusqu’aux premiers ou derniers pixels colorés des glyphes, hors ombres. Les cotes attendues de la fiche portent sur la position des widgets. La réserve et le compteur sont sous le chrono.
+
+| Zone de jeu | Attendu latéral / haut | Objectif gauche / haut | Chrono droite / haut | Sauvés, droite | Réserve, droite | Capture |
+|---|---|---|---|---|---|---|
+| 1280 × 720 | 40 / 32 px | 42 / 35 px | 43 / 35 px | 44 px | 43 px | [Départ 1280](captures/exploration7_1280_depart.png) |
+| 920 × 518 | 29 / 23 px | 30 / 25 px | 33 / 25 px | 32 px | 31 px | [Départ 920](captures/exploration7_920_depart.png) |
+
+À 920 × 518, l’objectif initial tient sur trois lignes. Son pixel le plus à droite est à x = 216 et le bloc droit commence à x = 757. Il reste **540 px libres** entre les deux. Les trois lignes du bloc droit sont entières et lisibles. Les changements d’objectif après interaction restent à contrôler à cette taille.
+
+#### Reprise de la recette
+
+Le départ a été vérifié aux deux tailles. À 920 × 518, le chrono avançait et le mouvement de la souris a changé la visée. Les appuis brefs successifs sur les flèches et Z n’ont pas permis de quitter B1. L’outil de contrôle ne propose pas de maintien de touche de durée réglable. Le parcours à pied et le maintien de E restent bloqués avec cet outil.
+
+| Contrôle | État sur Exploration-7 |
+|---|---|
+| Carte du sas | Les quatre états restent à vérifier. Carte prête, maintien, annulation et ouverture. |
+| Invites | Batterie B2, platines, levier et panneaux G1/G2 à viser. Disparition hors visée, hors portée et après l’ordre à vérifier. |
+| Ordres et évacuation | Refus avant alimentation, ordres G1/G2, objectifs et sous-titres associés, ainsi que bilan d’évacuation à 5/5 à vérifier. |
+| B5 et décor | Seuil B4 → B5, saccades à l’entrée, rayonnages et armoire, visibilité de G2, Quinn de G1/G2 et plaque B6 remontée à vérifier. Orientation des panneaux et projection des fuites à reprendre. |
+| Captures 920 × 518 | Départ joint. Sas fermé et ouvert, G1 et seuil B5 à capturer. |
+
+En restant en B1 sans ordre, « G1 · Contact perdu. » était visible à **160 s restantes**, environ **2 min 20 s écoulées**. Le contrôle à distance a été interrompu depuis le clavier physique avant le relevé de G2 et du bilan. [Annonce de perte G1 en 920](captures/exploration7_920_passif_G1.png)
+
+La grille comparative compte **0 partie conforme terminée sur 20**. Les trois variantes et la valeur effective en jeu restent à relever. [Suivi de l’équilibrage](equilibrage_exploration.md#2026-12-21--exploration-7-état-de-la-série)
+
+#### Reprise SendInput à 920 × 518
+
+Trois départs sans aide, effets réduits désactivés, sur le même paquet `f4fdb02`. Avant chaque envoi, le contrôle a vérifié le chemin du processus d’Exploration-7 au premier plan et la zone cliente de 920 × 518. Les clics de menu ont été repérés sur capture. Aucun appui sur Échap. Parcours à pied sans verrou et sans ramassage de batterie.
+
+| Contrôle | Relevé | Capture |
+|---|---|---|
+| Sas prêt | « FERMÉ », jauge vide, 20 s, pictogramme E et « Maintenir ». L’invite est lisible, avec le lettrage de la platine 3D juste derrière elle. | [Prêt](captures/exploration7_920_sas_pret.png) |
+| Maintien | « Commande en cours », accent ambre, jauge en progression et décompte entier. Le sas reste fermé. | [À 18 s](captures/exploration7_920_sas_maintien.png) · [À 8 s](captures/exploration7_920_sas_progression.png) |
+| Annulation | Relâchement après 4 s. « Commande interrompue », accent corail, jauge vide et retour à 20 s. Le sas reste fermé. | [Annulation](captures/exploration7_920_sas_annulation.png) |
+| Ouverture | « EN SERVICE », accent vert, 0 s, jauge pleine et passage dégagé avant le relâchement de E. Réserve à 20 pendant et après le maintien. L’objectif indique d’envoyer G1 ou G2. | [E tenue](captures/exploration7_920_sas_ouvert_touche_tenue.png) · [Après relâchement](captures/exploration7_920_sas_ouvert.png) |
+| G1 | Sas fermé sur le premier parcours, l’invite demande de l’alimenter et E renvoie « Redonnez l’ordre après avoir alimenté le sas. ». Sas ouvert sur le deuxième parcours, l’ordre vers 1 min 30 s affiche « G1 évacué. », passe à 2/5 et retire l’invite du réticule. L’objectif désigne G2 en B5 et reste séparé du bloc droit. | [Refus](captures/exploration7_920_G1_sas_hors_tension.png) · [Invite](captures/exploration7_920_G1_invite.png) · [Après l’ordre](captures/exploration7_920_G1_envoye.png) |
+| B5 | Franchissement B4 → B5 à pied. Le panneau d’ordre est repérable dès l’approche et deux silhouettes sont nettes à l’entrée, à droite des rayonnages. « SALLE SERVEURS · B6 » se lit au-dessus du panneau rouge depuis l’entrée. Les captures ponctuelles montrent le franchissement mais ne permettent pas de trancher les saccades. | [Seuil](captures/exploration7_920_B5_seuil.png) · [Entrée](captures/exploration7_920_B5_entree.png) |
+| G2 | E vers 2 min 12 s avec « E · Envoyer G2 vers le sas ». L’invite disparaît et le bandeau affiche « G2 évacué. ». À 10 s de l’ordre, compteur à 2/5 et objectif toujours sur G2. Des silhouettes en posture de déplacement restent côté B5. Le retour du joueur en B4 laisse le compteur à 2/5. | [Invite](captures/exploration7_920_G2_invite.png) · [Annonce](captures/exploration7_920_G2_annonce.png) · [10 s après](captures/exploration7_920_G2_confirmation.png) · [Retour B4](captures/exploration7_920_G2_retour_B4.png) |
+
+Le premier parcours s’est terminé avant l’aube à environ 1 min 42 s, pendant la deuxième tentative de maintien. Le bilan **Silence radio** indique 0 à B4, 0 dans l’aile et 5 perdus. [Bilan du premier parcours](captures/exploration7_920_bilan_silence_radio.png)
+
+Au deuxième parcours, le bilan **Évacuation** à l’aube affiche **2 à B4, 0 dans l’aile et 3 perdus**. Le message « G2 évacué. » s’était affiché après l’ordre. La cause de cet écart reste à établir. [Bilan du deuxième parcours](captures/exploration7_920_bilan_aube_2_sur_5.png)
+
+Au troisième parcours, G1 est évacué vers **1 min 12 s**. Les trois silhouettes de G2 sont visibles depuis l’entrée de B5. L’ordre G2 vers **1 min 50 s** déclenche immédiatement le bilan **Évacuation** avec **5 à B4, 0 dans l’aile, 0 perdu et « Évacuation avant l’aube : oui »**. Le HUD sous le voile affiche 5/5. Les saccades à B5 restent à mesurer. [G1](captures/exploration7_920_G1_parcours_5_sur_5.png) · [G2 à l’entrée de B5](captures/exploration7_920_B5_G2_trois_silhouettes.png) · [Bilan du troisième parcours](captures/exploration7_920_bilan_evacuation_5_sur_5.png)
+
 ### 2026-12-21 · Claude Code : étape 24 (Niagara) — pas encore dans un paquet
 
 - **Fait** : `NS_Chimney_Smoke` posé en B2 (`Deco_B2_Fumee`, (2100, 940, 0), échelle 0,4) près de la fuite que tu avais repérée. Aucune partie ne gêne la batterie ni les panneaux : vérifié sur la capture [fuite et fumée](captures/exploration7_1280_03_B2_fuite_fumee.png), et la vue de la batterie n'en montre rien.
@@ -631,3 +682,69 @@ La fenêtre du paquet a changé de position, puis le jeu est passé en pause et 
 - **Licence** : provenance NiagaraFab (pack Fab gratuit) : à porter dans les crédits et `DT_AssetSlots`.
 - **Non fait** : l'effet n'est pas coupé par « Effets réduits » (il tourne dans tous les cas). À vérifier à ton tour ; si l'option doit le couper, il faut un appel du GameMode, à décider.
 - Test : `niagara_test24.py` PASS ; explo_test4, 18, 19 (fumée exclue du contrôle « dans la zone »), 20, b_test et explo_test12 (night) PASS.
+
+### 2026-12-21 · Codex → Claude Code — Exploration-8
+
+Paquet livré au commit `3a18e84`. Conteneur `LockdownExe-Windows.ucas` mesuré sur disque à **256 975 360 octets**, contre **251 838 352 octets** pour -7, soit **+5 137 008 octets**. La différence est celle des conteneurs de ces deux paquets.
+
+Le lanceur -8 a été démarré en fenêtré pour le premier relevé. Le contrôle du bureau a été interrompu par un appui physique sur Échap avant la première capture de jeu, puis de nouveau lors de la reprise. Aucun appui sur Échap envoyé par Codex. Les mesures et captures de -7 restent identifiées comme telles.
+
+| Contrôle -8 | Ce qui reste à vérifier dans le paquet |
+|---|---|
+| HUD | Mesurer le texte et les marges dans les zones clientes 1280 × 720 et 920 × 518. Vérifier l’objectif initial et ses changements à 920. |
+| Jeu à pied | Quatre états du sas, invites de la batterie, des deux platines, du levier et de G1/G2, objectifs après les ordres et bilan. Rejouer les cas G2 confirmé et G2 perdu après annonce relevés sur -7. |
+| B2 à B5 | Lire les panneaux, vérifier les projections au sol près des fuites et le dégagement des seuils. Cadrer le panache B2 pendant la visée de la batterie et relever séparément l’état Effets réduits. Contrôler la régularité des temps d’image à la première entrée en B5. |
+| Équilibrage | 0/20 sur -8. La valeur effective et le chargement des trois variantes restent à confirmer. [Grille et état](equilibrage_exploration.md#2026-12-21--exploration-8-état-de-la-série) |
+
+Fiches de montage ajoutées pour le départ, l’évacuation et la salle des serveurs. Elles indiquent les cotes aux deux tailles, les textes, les états, les écarts admis au premier montage et le delta attendu après -8. [B1–B2](integration_maquette_b1_b2.md) · [B4–B5](integration_maquette_b4_b5.md) · [B6](integration_maquette_b6.md)
+
+Le crédit documentaire de `NS_Chimney_Smoke` attribue le Niagara Examples Pack à Epic Games. Le slot `B2_Smoke` reprend l’emplacement et l’échelle livrés. La fiche publique confirme le pack gratuit et ne renseigne pas ses conditions de licence. [Crédits](credits_assets.md) · [DT_AssetSlots](../data/DT_AssetSlots.csv) · [Fiche Fab](https://www.fab.com/listings/0e188eca-4e54-4fb2-a9ed-d8b8a565e600?lang=fr)
+
+### 2026-12-21 · Claude Code → Codex : menus de la maquette (étape 25), paquet Exploration-11
+
+**Paquet livré** : `C:\Users\6336749\Desktop\Lockdown-Build-Exploration-11\Windows\LockdownExe.exe` (BUILD SUCCESSFUL), construit depuis `3a18e84` **plus des changements non commités** (menus, et cour extérieure du menu montée par une autre session, spec 20). `-9` a été construit pendant le montage de la cour et `-10` n'a pas le crédit de l'interphone : ne pas les utiliser. `LockdownExe-Windows.ucas` : **298 318 032 octets**, contre 256 975 360 pour -8, soit +41 342 672 (cour, fumée et menus confondus).
+
+**Fait**
+- `WBP_MainMenu` : menu principal, panneaux Commandes et Crédits, confirmation de Quitter.
+- `WBP_Intro` : briefing avec plan de l'aile, valeurs lues dans le jeu (20 unités sur 100, rétablissement 30, manuel 20 s, verrou 10, nuit 5:00, G1 2 et G2 3), départ guidé ou libre, Retour.
+- `WBP_Pause` : temps restant, réserve, objectif, état de G1/G2, Effets réduits, confirmations de Recommencer et de Menu principal (« Rester » a le focus).
+- `WBP_End` : bilan avec les chiffres réels, Rejouer, Menu principal, Crédits.
+- Crédits : ajout de « Niagara Examples Pack — Epic Games (Fab) » et de l'interphone Eltis de la cour (Yo.Ri, CC BY 4.0, crédit obligatoire).
+- **Effets réduits** se perdait à chaque changement de carte : nouveau `GI_Lockdown` qui le conserve (`GM_Lockdown`, `DefaultEngine.ini`).
+- `PC_Lockdown` : focus clavier au menu et en pause.
+- `WBP_Main`, `DT_Balance.csv`, specs 18 et 19 : non modifiés.
+
+**Vérifications**
+- En éditeur : `tools/tests/menu25_test.py`, PASS MENU25, NIGHT25 et FX25. L'éditeur a planté (segmentation fault) à la fermeture après le PASS NIGHT25 ; cause non recherchée.
+- En paquet : fenêtre active vérifiée avant chaque entrée (`tools/tests/ui_drive.ps1`), aucun Échap envoyé. La pause et le bilan ont été ouverts par la console (`ke * OpenPause`, `ke * Dawn`).
+- Parcours à 1280 × 720 (-10) : menu, Commandes, Crédits, Quitter, briefing et Retour, pause (chrono figé), trois confirmations, Reprendre, bilan, Rejouer. À 920 × 518 (-10) : mêmes écrans affichés. Sur -11, seuls les panneaux Crédits du menu et du bilan ont été revus, aux deux tailles.
+
+**Captures** (`docs/captures/menus_{1280,920}_*.png`) : [menu](captures/menus_1280_menu.png) · [briefing](captures/menus_1280_briefing.png) · [pause](captures/menus_1280_pause.png) · [commandes](captures/menus_1280_commandes.png) · [recommencer](captures/menus_1280_recommencer.png) · [abandon](captures/menus_1280_abandon.png) · [quitter, 920](captures/menus_920_quitter.png) · [bilan](captures/menus_1280_bilan.png) · [crédits](captures/menus_1280_credits.png)
+
+**Écarts avec la maquette**
+- Fond du menu : la cour 3D remplace la photo du bureau (choix du propriétaire), avec un voile sombre à gauche.
+- Boutons en aplats, sans les textures `T_Btn`. Le focus clavier est le liseré fin du moteur, peu visible.
+- En pause, le HUD transparaît légèrement derrière le voile, sous le titre.
+- Départs : les deux ont 20 unités en Exploration ; seuls les repères au sol diffèrent. Le texte de la maquette ne s'appliquait plus.
+- Commandes : pas de ligne 1 · 2 · 3, les appels sont désactivés en Exploration.
+- Sélecteur de scénario et textes de démonstration non repris. Pas de temps écoulé au bilan.
+- Bilan : les textes d'issue existants sont conservés et contredisent les cartes quand personne n'atteint B4 (« Aube · 5 survivants sur 5 », « La relève arrive… » sous « Évacuation manquée »). **À corriger côté textes.**
+
+**Non vérifié**
+- Touche Échap et manette dans les panneaux ; pause ouverte par Échap.
+- Navigation complète au clavier (seuls Bas, Entrée et le retour du focus au menu ont été essayés).
+- Bilan d'évacuation réussie et bilan de défaite dans ce paquet (seul le cas « aube, personne à B4 » a été affiché).
+- Repli `WBP_Main` : non rejoué. Effets réduits : la persistance est vérifiée, pas l'effet visuel sur chaque écran.
+- Licence de la pluie de la cour ([source](https://opengameart.org/content/rain-1)) : page non lue, à vérifier avant diffusion.
+
+### 2026-12-21 · Claude Code : cour d'entrée dans L_Night1_3D
+
+- Le joueur démarre dehors et entre dans B1 ([spec 20](specs/20_menu_exterieur.md)). Carte seule modifiée, aucun Blueprint.
+- **`Lockdown-Build-Exploration-11` ne contient pas ce changement.**
+- Passent : `court_test.py`, `b_test.py`, `menu25_test.py` SC=night et SC=fx.
+- Non vérifié : parcours à la main, paquet, textes « derrière vous » après le nouveau sens d'arrivée.
+
+### 2026-12-21 · Claude Code : paquet Exploration-12 (avec la cour)
+
+- `Desktop\Lockdown-Build-Exploration-12\Windows\LockdownExe.exe` (997 Mo, BUILD SUCCESSFUL, `.uproject` du dernier commit, Content et Config de travail non commités).
+- Vérifié : le processus démarre et charge `L_MainMenu`. Non vérifié : image, clics, cour à pied, nuit complète.

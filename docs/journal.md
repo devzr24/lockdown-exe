@@ -431,3 +431,9 @@ Suite au second contrôle du paquet D (`docs/recette_avant_gel.md`). Scripts : `
 - `WBP_Hud` : deux `TextBlock` (`G1Line`, `G2Line`), mis à jour dans `Refresh` (déjà lié à `OnStateChanged`, sans Tick) depuis les statuts du GameState : « Attend · B4 fermée » (Phase 1), « Attend un ordre » (Phase ≥ 2), « En route vers B4 » (Moving), « À B4 · arrivée confirmée » (Evacuated), « Contact perdu » (Dead), avec l'effectif (« G1 · 2 pers. »). Scripts `hud5.py`, `hud6.py` ; test `hud_lines_test.py` (PASS ; un essai a échoué sur un refus aléatoire de l'ordre, le suivant PASS).
 - Placement : en haut à gauche, les lignes chevauchaient le titre du mur (capture `hud_lignes_G1_G2_chevauchement.jpg`) ; en bas à gauche à y = −76/−48, elles chevauchaient le sous-titre (`..._sous_titre.jpg`) ; position retenue : bas à gauche, y = −124/−96 (`hud_lignes_G1_G2.jpg`, vérifiée dans l'exe à 1280×720).
 - **Non fait** : libellé « Refus · Réessayez au prochain pas » (le refus reste dans le sous-titre radio) ; pas de vérification pendant un appel entrant ni quand le joueur regarde ailleurs (le HUD est en viewport, donc fixe).
+
+## 2026-12-21 · Décor extérieur du menu
+- `L_MainMenu` : cour de service devant le sas B4 ([spec 20](specs/20_menu_exterieur.md)). Aucun Blueprint ni widget modifié.
+- Vérifié : capture à 720p en éditeur ; PIE : `Camera_Menu` active, un seul `WBP_MainMenu`.
+- Non vérifié : rendu avec le menu par-dessus, mouvement de la pluie et son à l'oreille, 920 × 518, paquet.
+- Sauvegarde de la carte vide d'origine : `%TEMP%\lockdown_s4\backup_exterior`.
