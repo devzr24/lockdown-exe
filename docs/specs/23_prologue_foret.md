@@ -18,7 +18,7 @@ Le joueur part à pied d'une forêt de pins, de nuit. Il suit un sentier d'envir
 | `SeqState` | Moment | Objectif affiché | Suite |
 |---:|---|---|---|
 | 1 | Sentier, porte fermée | Suivre le sentier jusqu'à l'entrée B1 | Interphone |
-| 2 | Interphone validé, porte ouverte | Entrer et rejoindre le poste | Zone `Poste` |
+| 2 | Interphone validé, porte ouverte | Prendre la lampe sur le banc, puis rejoindre le poste ; « Rejoindre le poste » une fois la lampe prise (facultative, [spec 26](26_lampe_torche.md)) | Zone `Poste` |
 | 3 | Briefing (`WBP_Intro`) | aucun | Bouton du briefing, donc `BeginShift` |
 | 0 | Nuit | HUD de nuit | |
 

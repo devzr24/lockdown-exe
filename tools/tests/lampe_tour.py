@@ -20,7 +20,7 @@ def run(w):
         c=pawn.get_component_by_class(u.CameraComponent).get_world_location();pc.set_control_rotation(u.MathLibrary.find_look_at_rotation(c,u.Vector(*t)))
     def pair(n):
         yield from wait(1.5);yield from shot(n+'_0');gm.call_method('ToggleLamp',());ck(P('LampOn') and L.is_visible(),n+' : allumee');yield from wait(1.5);yield from shot(n+'_1');gm.call_method('ToggleLamp',());ck(not P('LampOn') and not L.is_visible(),n+' : eteinte')
-    yield from wait(1);yield from pair('foret')
+    yield from wait(1);gm.call_method('ToggleLamp',());ck(not P('LampOn'),'sans lampe : F sans effet');gm.call_method('TakeLamp',());yield from pair('foret')
     for n in('Interphone','Poste'):gm.call_method('SequenceEvent',(n,))
     yield 5
     WL.call_method('GetAllWidgetsOfClass',(w,u.load_class(None,'/Game/UI/WBP_Intro.WBP_Intro_C'),False))[0].call_method('OnGuided',());yield 30

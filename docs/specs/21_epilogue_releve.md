@@ -106,3 +106,9 @@ L'ancien décor séparé `LK_Epilogue`, à (12000, 1200, 0), n'est plus utilisé
 Le test marche réellement de B3 à la cour, vérifie que l'énergie, l'infection et le chrono sont figés, puis clique sur « Rejouer ».
 
 **Non vérifié :** paquet, manette, `Night1` en 3D, partie complète jouée par une personne.
+
+## Finition de la cour et de B4 (2026-12-22)
+- Les arbres en cônes de la cour sont masqués et remplacés par des instances de `Pin_A` à `Pin_D`, aux mêmes places, sans collision (`cour_step1.py`).
+- `Epi_Projecteur_Civils` : 500 lm au lieu de 1300, pour garder les visages lisibles.
+- `Compteur_B4` est passé sur le mur clair du fond, en (3230, 2318, 262), échelle 1,8 : visible dès l'entrée de B4 (`cour_step2.py`). Comptage inchangé.
+- Essai : `finition_tour.py C=cour`.

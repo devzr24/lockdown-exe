@@ -51,7 +51,8 @@ def play():
     ck(P('SeqState')==2,'interphone : la porte s ouvre')
     for x,y in((280,-1400),(280,-1230),(250,-900),(200,-600)):yield from go(x,y)
     yield from shot('05_couloir')
-    for x,y in((200,-300),(200,-60),(205,420)):yield from go(x,y,35)
+    yield from go(200,-330,35);l=G.get_all_actors_of_class(w,u.load_class(None,'/Game/Blueprints/BP_LampeSol.BP_LampeSol_C'))[0].get_actor_location();yield from look(l.x,l.y,l.z+4);ck(P('FocusPrompt')=='E · Prendre la lampe','invite : '+str(P('FocusPrompt')));yield from shot('05b_lampe');yield from press();yield from pause(.6);ck(P('HasLamp'),'lampe prise');gm.call_method('ToggleLamp',());yield from pause(.8);ck(P('LampOn'),'lampe allumee dans le couloir');yield from shot('05c_lampe_allumee')
+    for x,y in((200,-60),(205,420)):yield from go(x,y,35)
     yield from pause(3);ck(P('SeqState')==3 and len(W('WBP_Intro'))==1,'briefing au poste');yield from shot('06_briefing');W('WBP_Intro')[0].get_editor_property('StartGuided').on_clicked.broadcast();yield from pause(2)
     # 2. la nuit
     ck(P('ShiftStarted') and P('SeqState')==0 and P('ObjectiveZoneId')==3,'nuit lancee, objectif en B3');yield from shot('07_nuit_B1')

@@ -551,3 +551,13 @@ Script `tools/author/end_step26a.py` (`WBP_End.Refresh` seul ; GM et GS inchang�
 - **Tests sur le vrai projet** : 52 cas PASS sur 52, dont `suite.ps1` 1 à 4, `att_test`, `coeur_test`, `seq_epi_test` PARCOURS=1, les visites en jeu et une partie complète `jouer.ps1` (5 sauvés).
 - **Bilan plus rapide** (demande suivante du propriétaire) : 2,5 s entre l'arrivée dans la cour et le bilan, au lieu de 6 s (`GM.SeqArriveSeconds`, `bilan_step1.py`). `seq_epi_test` exige moins de 3,5 s. Détail : [spec 21](specs/21_epilogue_releve.md).
 - **Non vérifié** : sons non écoutés, fluidité avec le zombie.
+
+## 2026-12-22 · Lampe à ramasser, B2 sombre, signal du sas et cour B4
+- **Demandes du propriétaire** : trouver la lampe dans le couloir et assombrir B2 ; rendre lisibles le sas B3 et sa platine ; reprendre le rendu de la cour B4.
+- **Lampe** : posée sur le banc du couloir, facultative. Sans elle, F est sans effet. Prise une fois, elle reste acquise pour la session. Détail : [spec 26](specs/26_lampe_torche.md).
+- **B2** : ambiance et exposition abaissées, repères faibles sur le passage et la sortie. Infectés et distances de capture inchangés.
+- **Sas** : `BP_SasSignal` (rouge, ambre, vert, état écrit), jauge et libellés sur `BP_ExitPanel`, invite de paiement remontée. Détail : [spec 08](specs/08_objets_ambiance.md).
+- **Cour et B4** : pins du prologue à la place des cônes, projecteur de face à 500 lm, compteur visible dès l'entrée. Détail : [spec 21](specs/21_epilogue_releve.md).
+- **Tests sur le vrai projet** : avant la jauge, 51 cas sur 52. `exit_walk_test S=night1` a échoué une fois (porte non reverrouillée, sept instances en marche), puis réussi 3 fois sur 3 ; cause non établie. Après la jauge, 11 cas ciblés sur 11, quatre visites `finition_tour.py` (1280 et 920) et une partie complète `jouer.ps1` : 5 sauvés, réserve 15. Tous ces essais sont pilotés par script.
+- **Hasard** : une partie `jouer.py` antérieure a perdu G2, B5 étant au niveau 3 d'infection avant l'ordre. Le texte « L'autre groupe attend votre ordre » restait alors affiché : à corriger.
+- **Non vérifié** : marche par une personne, sons non écoutés, manette, fluidité.

@@ -53,7 +53,7 @@ Pour l’accueil, reprendre le [montage du menu 3D](12_montage_umg_menu_principa
   └───────────────────────────┘      └─────────────────────────────┘      └──────────────────────┘
 ```
 
-Afficher « attend » pour un groupe vivant devant un sas hors tension. L’appui transmet la demande au GameMode, qui affiche le refus. Le joueur revient donner l’ordre après la mise en service. À l’acceptation, le groupe est évacué et le compteur augmente immédiatement. Retirer l’invite pour un groupe résolu et garder « G1 évacué. » ou « G2 évacué. » dans le bandeau. Placer le compteur sur fond sombre à (3490, 1700, 180), yaw −90°, texte d’environ 13 cm, visible depuis le centre de B4.
+Afficher « attend » pour un groupe vivant devant un sas hors tension. L’appui transmet la demande au GameMode, qui affiche le refus. Le joueur revient donner l’ordre après la mise en service. À l’acceptation, le groupe est évacué et le compteur augmente immédiatement. Retirer l’invite pour un groupe résolu et garder « G1 évacué. » ou « G2 évacué. » dans le bandeau. Compteur : placé depuis le 2026-12-22 sur le mur clair du fond, visible dès l’entrée de B4 (position : spec 21).
 
 ## Montage Blueprint
 

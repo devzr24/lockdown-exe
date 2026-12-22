@@ -92,3 +92,17 @@ Montage, sur une copie : `inf_step1.py` (`GEO=1`), `inf_step2.py`, `inf_step4.py
 
 ## À tester à la main
 Visée réelle du disjoncteur et des combinés (E, clic), lisibilité des textes à distance, volume des sons (non écoutés), clignotement des zones à 3, râle des infectés (jamais écouté).
+
+## Signal du sas B4 (`BP_SasSignal`, 2026-12-22)
+Un seul acteur, `Signal_Sas`, au-dessus de la porte de B3 : lampe Megakit, plaque d'état et bouton du paiement. Il lit `GS.ExitPowered` et `GS.ManualExitRemaining` par `OnStateChanged` (pas de Tick) et ne décide rien. Sons inchangés.
+
+| État | Lampe | Plaque | Bouton |
+|---|---|---|---|
+| hors tension, ou maintien relâché | rouge | FERMÉ · HORS TENSION | rouge |
+| maintien manuel | ambre | OUVERTURE EN COURS · n S | rouge |
+| ouvert | vert | OUVERT · PASSAGE LIBRE | vert |
+
+- **Platine (`BP_ExitPanel`)** : « E · ALIMENTER · 30 UNITÉS » et « MAINTENIR E · 20 s », valeurs lues dans `DT_Balance`. Pendant le maintien : décompte, « RELÂCHER : ANNULER » et jauge ambre (`Jauge` sur `JaugeFond`), remplie selon 1 − `ManualExitRemaining` / `ManualExitSeconds`. Au relâchement, jauge vide. Sas ouvert : « EN SERVICE » et « PASSAGE OUVERT » sur les deux plaques. Montage : `sas_step5.py`.
+- **Invite de paiement** : `GS.FocusHigh`, écrit par `GM.UpdateFocusPrompt` quand la platine payante est visée et le sas fermé. `WBP_Hud.Refresh` remonte alors l'invite au-dessus des deux plaques et efface l'aide du bas.
+- `SigLum_B4` (vert fixe), son support et l'ancien bouton sont masqués, pas supprimés.
+- Montage : `sas_step1.py` à `sas_step4.py`. Essai : `finition_tour.py C=sas` et `C=manuel`.

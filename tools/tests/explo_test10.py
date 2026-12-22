@@ -20,7 +20,7 @@ def run(world,gm,gs):
     gm.call_method('BeginManualExit',());yield 20
     print('LK manuel en cours',txt('MANUAL'));assert 'MANUEL' in txt('MANUAL')['Label'] and 'ANNULER' in txt('MANUAL')['Cmd']
     gm.call_method('PowerExit',());yield 12
-    print('LK en service PAY',txt('PAY'),'MANUAL',txt('MANUAL'));assert 'EN SERVICE' in txt('PAY')['Label'] and 'OUVERT' in txt('PAY')['Cmd'] and txt('MANUAL')['Cmd']==''
+    print('LK en service PAY',txt('PAY'),'MANUAL',txt('MANUAL'));assert 'EN SERVICE' in txt('PAY')['Label'] and 'OUVERT' in txt('PAY')['Cmd'] and txt('MANUAL')['Cmd']=='PASSAGE OUVERT'
     print('LK PASS test10')
 def check():
     if time.monotonic()-start>180:raise RuntimeError('timeout')

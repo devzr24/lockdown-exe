@@ -26,6 +26,7 @@ def run(w):
     def moved(a):b=pos();return math.hypot(a.x-b.x,a.y-b.y)
     def shot(n):u.SystemLibrary.execute_console_command(w,'shot showui filename=%s/tou_%s.png'%(os.environ['SHOTS'],n))
     ck(hwnd() is not None,'fenetre du jeu trouvee')
+    gm.call_method('TakeLamp',())   # lampe a ramasser depuis le 2026-12-22
     for n in('Interphone','Poste'):gm.call_method('SequenceEvent',(n,))
     yield 5
     WL.call_method('GetAllWidgetsOfClass',(w,u.load_class(None,'/Game/UI/WBP_Intro.WBP_Intro_C'),False))[0].call_method('OnGuided',());yield 30

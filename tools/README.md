@@ -51,6 +51,7 @@ $env:LOCK_RUNPROJ='C:\chemin\LockdownExe.uproject'
 - Sens du plan : `tests/plan_step3.py`, après `plan_step2.py`.
 - Attaque et cœur ([spec 25](../docs/specs/25_attaque_infectes.md)) : `assets/att_son.py`, puis `tests/att_step0.py` à `att_step4.py` et `coeur_step1.py`. Contrôle : `att_test.py` (C=base, garde, zero, zero1, dist), `coeur_test.py` ; captures : `att_tour.py` (`REDUIT=1`).
 - Lampe ([spec 26](../docs/specs/26_lampe_torche.md)) : `tests/lampe_step1.py` à `lampe_step3.py` ; contrôle et captures : `lampe_tour.py`.
+- Lampe à ramasser et B2 sombre : `tests/torche_step1.py` à `torche_step4.py`. Signal du sas et invite de paiement : `tests/sas_step1.py` à `sas_step5.py`. Cour et compteur : `tests/cour_step1.py`, `cour_step2.py`. Tous refusent le projet du dépôt. Contrôle et captures en jeu : `finition_tour.py` (C=lampe_a, lampe_b, sas, manuel, cour ; `SX` : suffixe des images).
 - `touches.ps1` lance `touches_test.py` : fenêtre placée hors de l'écran, qui reçoit de vraies frappes (avancer, F).
 - `deps.py` liste les fichiers dont dépend la carte, pour reporter une copie vers le projet.
 

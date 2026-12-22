@@ -36,7 +36,7 @@ def run(world,gm,gs):
     ck(T('Objective').startswith('Suivre le sentier'),'objectif : '+T('Objective'));ck(not P('ShiftStarted') and P('Remaining')==0 or not P('ShiftStarted'),'chrono arrete')
     ck(str(leaf().get_collision_profile_name())=='BlockAll' and abs(leaf().relative_rotation.yaw)<1,'porte fermee')
     if C=='direct':
-        gm.call_method('BeginShift',(False,));yield 5;ck((P('SeqState'),P('SeqObjective'),P('ShiftStarted'))==(0,'',True),'BeginShift clot le prologue');ck(G.get_game_instance(world).get_editor_property('PrologueSeen'),'PrologueSeen ecrit par BeginShift');ck(vis(W('WBP_Hud')[0]) and not W('WBP_Intro'),'HUD de nuit, pas de briefing')
+        gm.call_method('BeginShift',(False,));yield 5;ck((P('SeqState'),P('SeqObjective'),P('ShiftStarted'))==(0,'',True),'BeginShift clot le prologue');ck(P('HasLamp') and G.get_game_instance(world).get_editor_property('HasLamp'),'couloir contourne : lampe donnee');ck(G.get_game_instance(world).get_editor_property('PrologueSeen'),'PrologueSeen ecrit par BeginShift');ck(vis(W('WBP_Hud')[0]) and not W('WBP_Intro'),'HUD de nuit, pas de briefing')
         for n in('RadioForet','Interphone','Poste'):gm.call_method('SequenceEvent',(n,))
         yield 3;ck(P('SeqState')==0 and P('SeqSubtitle')=='','evenements du prologue sans effet la nuit');return
     if C=='walk':
@@ -54,8 +54,10 @@ def run(world,gm,gs):
     i=one('BP_Intercom').get_actor_location();pawn.set_actor_location(u.Vector(i.x-20,i.y-110,92),False,False);yield 2
     cam=pawn.get_component_by_class(u.CameraComponent).get_world_location();pc.set_control_rotation(u.MathLibrary.find_look_at_rotation(cam,i));yield 25
     ck(T('Prompt')=='E · Appeler','invite : '+T('Prompt'));pawn.call_method('PointerPress',());yield 3;pawn.call_method('PointerRelease',());yield 12
-    ck(P('SeqState')==2 and T('Subtitle').startswith('Vous êtes à B1'),'interphone : '+T('Subtitle'));ck(T('Objective').startswith('Entrer'),'objectif : '+T('Objective'));ck(T('Prompt')=='','invite retiree')
+    ck(P('SeqState')==2 and T('Subtitle').startswith('Vous êtes à B1'),'interphone : '+T('Subtitle'));ck(T('Objective').startswith('Prendre la lampe'),'objectif : '+T('Objective'));ck(T('Prompt')=='','invite retiree')
     ck(str(leaf().get_collision_profile_name())=='NoCollision' and abs(leaf().relative_rotation.yaw)>60,'porte ouverte')
+    gm.call_method('ToggleLamp',());ck(not P('HasLamp') and not P('LampOn'),'sans lampe, F sans effet')
+    if os.environ.get('LAMPE','1')=='1':gm.call_method('TakeLamp',());yield 4;ck(P('HasLamp') and T('Subtitle')=='F · Allumer la lampe' and T('Objective')=='Rejoindre le poste','lampe prise : '+T('Subtitle'))
     q=z['Poste'].get_actor_location();pawn.set_actor_location(u.Vector(q.x,q.y,92),False,False);yield 10
     I=W('WBP_Intro');ck(P('SeqState')==3 and len(I)==1,'briefing au poste');gs.call_method('NotifyStateChanged',());yield 3;ck(len(W('WBP_Intro'))==1,'un seul briefing')
     ck(G.get_game_instance(world).get_editor_property('PrologueSeen'),'prologue memorise')
