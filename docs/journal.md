@@ -437,3 +437,15 @@ Suite au second contrôle du paquet D (`docs/recette_avant_gel.md`). Scripts : `
 - Vérifié : capture à 720p en éditeur ; PIE : `Camera_Menu` active, un seul `WBP_MainMenu`.
 - Non vérifié : rendu avec le menu par-dessus, mouvement de la pluie et son à l'oreille, 920 × 518, paquet.
 - Sauvegarde de la carte vide d'origine : `%TEMP%\lockdown_s4\backup_exterior`.
+
+## 2026-12-21 · Bilan : textes d'issue fondés sur les arrivées à B4
+Script `tools/author/end_step26a.py` (`WBP_End.Refresh` seul ; GM et GS inchangés). Sauvegarde : `%TEMP%\lockdown_bak_26\WBP_End.uasset`.
+- **Constat.** Reproduit par `end_texts_test.py` : « Aube · 5 survivants sur 5 » sous « ÉVACUATION MANQUÉE » ; « Aube atteinte : oui » après 2 s de nuit, car `Dawn` remet toujours `Remaining` à 0.
+- **Résultat.** Personne à B4 : « Aucun survivant n'a rejoint B4 ». Sinon : « N survivants sur 5 ont rejoint B4 ». Les textes de la fin directe 5 sur 5 et de la perte totale sont inchangés.
+- **Épilogue.** Personne à B4 : conseil pour le prochain essai. Sinon : la relève prend en charge les survivants arrivés à B4. Les fins « serveur sauvé » et « B6 sacrifié » gardent leur épilogue.
+- **Aube.** « Aube atteinte : oui » exige aussi un temps écoulé ≥ `NightLengthSeconds` − 0,5.
+- **Partagé avec `Night1`** en 3D : `WBP_End` sert aux deux nuits.
+- **Tests PIE** : `end_texts_test.py` (miss, g1, g2, early, all, dead), `b_test` (passive, early, early_g1, choice_sac, choice_timeout), `explo_test17` (explo, night1), `explo_test18`, `menu25_test` SC=night : PASS.
+- **Tests périmés** : `d_endtest.py` et `silence_test.py` exigent 7 leviers, la carte en a 8. PASS sur une copie temporaire à 8 ; les fichiers du dépôt ne sont pas modifiés.
+- **Nouveau** : `tools/tests/run_par.ps1` lance plusieurs tests en parallèle (17 essais en 65 s).
+- **Non vérifié** : rendu à l'écran (retour à la ligne à 920 × 518), paquet. Exploration-12 ne contient pas ce changement.
