@@ -56,7 +56,7 @@ Aucun nouveau dispatcher : `OnStateChanged` suffit.
 - Les deux sons sont synthétiques (`tools/assets/att_son.py`).
 
 ## 5. Placement
-`Infecte_B2_Foyer`, visible dès le début, était à 44 cm de la ligne batterie B2 – porte B3 : il passe de (2180, 800) à (2200, 1000), soit 2,2 m. Les six autres n'ont pas bougé. Mesure : aucun objet à moins de 2,9 m d'un infecté, aucun trajet à moins de 2,2 m. L'infecté de B1 est à 4,8 m du point de reprise.
+`Infecte_B2_Foyer`, visible dès le début, était à 44 cm de la ligne batterie B2 – porte B3 : il passe de (2180, 800) à (2200, 1000), soit 2,2 m. Les six autres n'ont pas bougé. Mesure : aucun objet à moins de 2,9 m d'un infecté, aucun trajet à moins de 2,2 m. L'infecté de B1 est à 4,8 m du point de reprise. `Infecte_B2_Zombie`, ajouté en (2050, 170), est à 3 m du levier B2-B3 et à 4,3 m du trajet.
 
 ## 6. Montage et essais
 Sur une copie, dans l'ordre : `att_step0.py` (sons, `GLB_DIR`), `att_step1.py` (GameState, GameMode), `att_step2.py` (`BP_Infecte`), `att_step3.py` (`WBP_Sequence`, `WBP_Hud`), `att_step4.py` (carte), puis `coeur_step1.py`.

@@ -220,7 +220,7 @@ def escape(w,actions):
 
 CREDITS=('CRÉDITS · Modèles 3D CC BY 4.0 : CRT Monitor, James.Harness · Modular Industrial Electrical Switchboard, readmftah517 · '
  'Sci-Fi Walkie-Talkie, CraigG124 · CC0 - Lever, plaggy · Server Rack, Full Barrel Productions · Hospital Trolley, creative_beast. '
- 'Bureau : 90s Stylized Office, ilyagum (Fab). Niagara Examples Pack — Epic Games (Fab). Interphone : Eltis intercom - processed scan, Yo.Ri (Sketchfab), CC BY 4.0, mis à l’échelle. Auvent : Corrugated Metal Shelter — reisskerr, CC BY 4.0, mis à l’échelle. Couloir et mobilier : Post Soviet Hospital Corridor, White Noise Team (Fab), CC BY 4.0, modifié. Civils : Citizen NPC Pack 1, 00amza, CC BY 4.0, modifié. '
+ 'Bureau : 90s Stylized Office, ilyagum (Fab). Niagara Examples Pack — Epic Games (Fab). Interphone : Eltis intercom - processed scan, Yo.Ri (Sketchfab), CC BY 4.0, mis à l’échelle. Auvent : Corrugated Metal Shelter — reisskerr, CC BY 4.0, mis à l’échelle. Couloir et mobilier : Post Soviet Hospital Corridor, White Noise Team (Fab), CC BY 4.0, modifié. Civils : Citizen NPC Pack 1, 00amza, CC BY 4.0, modifié. Zombie : ZOMBIE 3D MODEL FREE, Oscar Creativo, CC BY 4.0, modifié. '
  'Forêt : Pine Forest at Sunset, Jagobo, CC BY 4.0, modifié. Sentier : Countryside Scene Free, abhayexe, CC BY 4.0, modifié. Moteur : Unreal Engine.')
 CREDITS_PANEL=CREDITS.replace('CRÉDITS · ','').replace(' · ','\n').replace('. ','.\n')
 COMMANDS=[('Z Q S D · flèches','Se déplacer dans l’aile'),('Souris','Regarder et viser'),('E · clic gauche','Utiliser l’objet visé (maintenir au panneau manuel)'),

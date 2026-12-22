@@ -543,3 +543,10 @@ Script `tools/author/end_step26a.py` (`WBP_End.Refresh` seul ; GM et GS inchang�
 - **Report** : trois lots, originaux sauvegardés hors dépôt.
 - **Tests sur le vrai projet** : `suite.ps1` 1 à 4 (34 cas), `att_test` (5 cas), `coeur_test`, `plan_test` (G1, G2), `hud_layout_test`, `plaques_test`, `explo_test4`, `13`, `14`, `seq_epi_test` C=all PARCOURS=1 ; en jeu : `lampe_tour`, `att_tour`, `hud_tour`, `touches_test` et une partie complète `jouer.ps1 -Cache` avec une capture (5 sauvés). Tous PASS. Une fois, Unreal ne s'est pas fermé après le PASS de `seq_pro_test` C=direct ; relancé deux fois sans problème.
 - **Non vérifié** : aucun son n'a été écouté (cri, cœur, clic de la lampe) ; bouton de manette ; paquet Windows ; fluidité avec la lampe.
+
+## 2026-12-22 · Zombie d'Oscar Creativo et marche de 20 s
+- **Demandes du propriétaire** : essayer le zombie d'Oscar Creativo en gardant l'infecté d'origine, puis réduire le chemin vers B1 à 20 s.
+- **Zombie** : huitième infecté, `Infecte_B2_Zombie`, visible dès le début en B2. Modèle passé de 416 Mo à 25 Mo ; peau assombrie et pantalon déchiré ajoutés, le modèle d'origine étant nu. Crédit CC BY 4.0 dans les panneaux Crédits du menu et du bilan. Détail : [spec 08](specs/08_objets_ambiance.md).
+- **Marche** : départ avancé sur le même sentier, à 74 m de la cour au lieu de 112 m. Interphone atteint en 20,1 s à vitesse réelle. Détail : [spec 23](specs/23_prologue_foret.md).
+- **Tests sur le vrai projet** : 52 cas PASS sur 52, dont `suite.ps1` 1 à 4, `att_test`, `coeur_test`, `seq_epi_test` PARCOURS=1, les visites en jeu et une partie complète `jouer.ps1` (5 sauvés).
+- **Non vérifié** : sons non écoutés, fluidité avec le zombie.

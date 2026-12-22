@@ -23,7 +23,7 @@ def walk(world,gm,gs,pc,pawn,P,W,T,one,vis,ck):
         r=yield from vers(*pg.S[i],90)
         if not r:q=pawn.get_actor_location();ok=False;ck(False,'bloque sur le sentier vers %s en %s'%(pg.S[i],(q.x,q.y)));break
     yield from vers(420,-2122);print('LK sentier parcouru en',round(now()-t0,1),'s de jeu ; radio',log.get('radio'))
-    ck(ok and 24<=now()-t0<=32,'sentier de 30 s environ : %.1f s'%(now()-t0));ck(log.get('radio') and log['radio'][3].startswith('Vous m’entendez'),'radio pendant la marche')
+    ck(ok and 15<=now()-t0<=21,'sentier de 20 s environ (jusqu a la cour) : %.1f s'%(now()-t0));ck(log.get('radio') and log['radio'][3].startswith('Vous m’entendez'),'radio pendant la marche')
     yield from vers(300,-1450);r=yield from vers(280,-1150,60,4);q=pawn.get_actor_location();ck(not r and q.y<-1250,'porte fermee : arrete a y %d'%q.y)
     yield from vers(370,-1440,40);G.set_global_time_dilation(world,1.0);yield 5
     i=one('BP_Intercom').get_actor_location();cam=pawn.get_component_by_class(u.CameraComponent).get_world_location();pc.set_control_rotation(u.MathLibrary.find_look_at_rotation(cam,i));yield 25

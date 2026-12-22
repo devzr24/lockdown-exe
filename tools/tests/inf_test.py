@@ -9,7 +9,7 @@ def ck(ok,w):
 def run(world,gm,gs):
     P=gs.get_editor_property;I=G.get_all_actors_of_class(world,u.load_class(None,'/Game/Blueprints/BP_Infecte.BP_Infecte_C'));q=lambda a:(a.get_editor_property('ZoneId'),a.get_editor_property('Seuil'))
     vis=lambda a:not a.get_editor_property('hidden');son=lambda a:a.get_component_by_class(u.AudioComponent).is_playing()
-    ck(sorted(map(q,I))==[('B1',3),('B2',1),('B2',3),('B3',3),('B4',3),('B5',3),('B6',3)],'sept infectes poses')
+    ck(sorted(map(q,I))==[('B1',3),('B2',1),('B2',1),('B2',3),('B3',3),('B4',3),('B5',3),('B6',3)],'huit infectes poses')
     ck(not any(vis(a) for a in I if a.get_editor_property('Seuil')==3),'au depart, aucun hors du foyer');print('LK avant la nuit',P('B2Infection'),[vis(a) for a in I if q(a)[1]==1])
     gm.call_method('BeginShift',(False,));yield 10
     f=next(a for a in I if q(a)==('B2',1));print('LK nuit : infections',[P('B%dInfection'%k) for k in range(1,7)]);ck(P('B2Infection')>=1 and vis(f),'foyer B2 visible des le debut de la nuit')

@@ -2,10 +2,10 @@
 
 **État : monté et testé le 2026-12-21 dans `L_Night1_3D`.** Paquet Windows non reconstruit.
 
-![Départ du sentier](../captures/marche30_1600_depart.png)
+![Départ du sentier](../captures/marche20_1600_depart.png)
 ![Interphone et invite](../captures/prologue_920_interphone.png)
 
-Le joueur part à pied d'une forêt de pins, de nuit. Il suit un sentier d'environ 30 secondes, reçoit un appel radio, sonne à l'interphone de l'entrée B1, traverse un couloir d'hôpital et trouve le briefing au poste. La nuit démarre ensuite comme avant.
+Le joueur part à pied d'une forêt de pins, de nuit. Il suit un sentier d'environ 20 secondes, reçoit un appel radio, sonne à l'interphone de l'entrée B1, traverse un couloir d'hôpital et trouve le briefing au poste. La nuit démarre ensuite comme avant.
 
 ## 1. Périmètre
 - Mode 3D, ligne de réglages Exploration (`GM.ExploMode` vrai). Avec `Night1`, le briefing s'ouvre directement et le joueur est dans la cour.
@@ -83,7 +83,7 @@ Acteurs tagués `LK_Prologue`, dossier `Prologue`, noms en `Pro_`.
 | Élément | Réglage |
 |---|---|
 | Sentier | 237 m de décor, tracé dans `pathgeo.py` ; joueur à 400 cm/s |
-| Départ | à 112 m de la cour (`pathgeo.DEPART`), depuis le 2026-12-22 ; plaque « ENTRÉE B1 » et limite invisible déplacées avec lui |
+| Départ | à 74 m de la cour (`pathgeo.DEPART`), depuis le 2026-12-22 ; plaque « ENTRÉE B1 » et limite invisible déplacées avec lui |
 | Végétation | pins (4 modèles), herbes (2) et rochers (2) en instances, sans collision ; limites invisibles à 360 cm du tracé |
 | Balises | une tous les 19 m, lumière chaude |
 | Lune | directionnelle, canal d'éclairage 1 seulement : l'intérieur n'est pas éclairé |
@@ -112,7 +112,7 @@ Acteurs tagués `LK_Prologue`, dossier `Prologue`, noms en `Pro_`.
 5. `tools/assets/glb_textures.py`, puis `glb_foret.py` : textures et maillages de forêt.
 6. `tools/tests/pro_step1.py` avec `GEO=1` : import, matériaux, couloir.
 7. `tools/tests/pro_save.py` : acteurs de la carte. Rejouable. `pro_step2.py` seul ne sauvegarde pas.
-8. `tools/tests/marche_step1.py` : avance le départ à 30 s de l'interphone. À relancer après l'étape 7.
+8. `tools/tests/marche_step1.py` : avance le départ à 20 s de l'interphone. À relancer après l'étape 7.
 
 ## 9. Comment tester
 | Script | Vérifie |
@@ -125,6 +125,6 @@ Acteurs tagués `LK_Prologue`, dossier `Prologue`, noms en `Pro_`.
 | `court_test.py` | passage libre et limites de la cour |
 | `pro_game.py` (en jeu) | captures à 920 × 518 |
 
-**Mesuré par `C=walk` :** sentier en 27,6 s, appel radio à 24,5 s, briefing à 39 s de jeu (avant le 2026-12-22 : 58,9 s, 55,8 s et 70,3 s). Dans la partie jouée par `jouer.py`, l'interphone est atteint en 29,5 s. La marche est simulée par des commandes de déplacement, avec un temps accéléré à l'exécution ; les durées sont en temps de jeu.
+**Mesuré par `C=walk` :** sentier en 18,2 s, appel radio à 15 s, briefing à 29,5 s de jeu (à l'origine : 58,9 s, 55,8 s et 70,3 s). Dans la partie jouée par `jouer.py`, l'interphone est atteint en 20,1 s. La marche est simulée par des commandes de déplacement, avec un temps accéléré à l'exécution ; les durées sont en temps de jeu.
 
 **Non vérifié :** paquet, manette, marche par une personne, repérage sans les balises.

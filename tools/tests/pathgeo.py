@@ -10,7 +10,7 @@ def smooth():
     return out+[K[-1]]
 S=smooth()
 def length(p=S):return sum(math.dist(a,b) for a,b in zip(p,p[1:]))
-DEPART=next(i for i in range(len(S)) if length(S[i:])<=11200)   # depart du joueur : 112 m avant la cour, 30 s de marche jusqu'a l'interphone (237 m au debut)
+DEPART=next(i for i in range(len(S)) if length(S[i:])<=7400)   # depart du joueur : 74 m avant la cour, 20 s de marche jusqu'a l'interphone (237 m au debut)
 def cap(i):   # direction du sentier en S[i], en degres
     a,b=S[max(0,i-3)],S[min(len(S)-1,i+3)];return math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))
 def pres(x,y):return min(range(len(S)),key=lambda i:math.dist(S[i],(x,y)))   # repere du sentier le plus proche

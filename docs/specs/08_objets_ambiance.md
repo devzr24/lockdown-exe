@@ -65,11 +65,15 @@ Composants : `Corps` (maillage animé, `AS_Infecte_Attente` en boucle, sans coll
 
 Ordre de `Refresh` (lié à `OnStateChanged`, sans Tick) : infection de `ZoneId` → comparer à `Seuil` → `SetActorHiddenInGame` → si l'état change, mettre à jour `Present` → vrai : paramètre `Debut` du matériau à l'heure du jeu (fondu de 2,5 s calculé dans `M_Infecte`), puis `Play` à un instant tiré au hasard entre 0 et 6 s ; faux : disparition immédiate, `FadeOut` du son en 0,6 s.
 
-Sept instances (balise `LK_Infectes`) : une par zone de B1 à B6 au seuil 3, plus une au foyer de B2 au **seuil 1**. Cette dernière est donc visible dès le début de la nuit. Seuil réglable sur l'instance `Infecte_B2_Foyer`.
+Huit instances (balise `LK_Infectes`) : une par zone de B1 à B6 au seuil 3, plus deux en B2 au **seuil 1**, donc visibles dès le début de la nuit : `Infecte_B2_Foyer` (2200, 1000) et `Infecte_B2_Zombie` (2050, 170). Seuil réglable sur chaque instance.
+
+`Infecte_B2_Zombie` utilise le modèle C (`SKM_Infecte_C`, 45 000 triangles, 2 matériaux `M_Infecte_C` : `M_Infecte` plus une texture `Relief`). Source : ZOMBIE 3D MODEL FREE d'Oscar Creativo (CC BY 4.0), mis à la pose de Manny, allégé, peau assombrie, pantalon déchiré peint. Montage : `tools/assets/zom_make.py`, puis `zom_step1.py` (`GEO=1 TRI=45000`), `zom_step2.py` (crédits) et `inf_step3.py` ; captures par `zom_tour.py`.
 
 Montage, sur une copie : `inf_step1.py` (`GEO=1`), `inf_step2.py`, `inf_step4.py`, `inf_step3.py` (`INF_SAVE=1`). Essais : `inf_test.py` (`SON=1` pour exiger le râle en lecture), captures par `inf_tour2.py` et `inf_tour3.py`.
 
 ![Infecté du foyer, en B2](../captures/infectes_920_foyer_B2.png)
+![Les deux infectés de B2, vus de l'entrée](../captures/zombie_920_entree_B2.png)
+![Le zombie de B2 à la lampe](../captures/zombie_920_lampe.png)
 
 ## Retour visuel et sonore
 | Action / état | Visuel | Son |
