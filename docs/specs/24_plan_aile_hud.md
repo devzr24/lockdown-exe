@@ -30,6 +30,10 @@ Un petit plan, en bas à gauche, montre où est le joueur et où aller. Deux ran
 | `SetPhase` | Phase 3 | Aube | 0 |
 | `UpdateArrived` | G1 évacué, pas G2 | Envoyez G2 : il attend en B5 | 5 |
 | `UpdateArrived` | G2 évacué, pas G1 | Envoyez G1 : il attend en B3 | 3 |
+| `UpdateArrived` | Un groupe perdu, l'autre évacué | G2 est perdu. Plus personne à envoyer : attendez l'aube | 0 |
+| `UpdateArrived` | Un groupe perdu, l'autre attend, sas en service | G2 est perdu. Envoyez G1 : il attend en B3 | zone de l'autre groupe |
+
+Message radio après une perte : « 2 sur 5 en sécurité. Contact perdu avec G2. » Essai : `g2_perdu_test.py` (S=g2, g1, g2_avant, g1_avant, g2_puis, aucun, sas).
 
 ## 4. Mise à jour (WBP_Hud)
 - `Refresh`, en tête : visibilité de `PlanExplo` = `ExploActive` et `ShiftStarted` et non `Finished` et `SeqState` = 0 ; puis chaque case selon `PlayerZoneId` et `ObjectiveZoneId`. Aucun calcul de règle dans le widget.

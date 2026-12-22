@@ -1,5 +1,5 @@
 import unreal as u,time,os,io,csv,traceback
-# G2 perdu en B5 (infection 3) apres le sauvetage de G1 : statut, ordre refuse, textes affiches. En memoire seulement, rien n'est sauvegarde.
+# Groupe perdu (infection 3 dans sa zone), en Exploration : objectif, zone du plan, message radio, ordre refuse. S=g2|g1|g2_avant|g1_avant|g2_puis|aucun|sas. En memoire seulement, rien n'est sauvegarde.
 gmc=u.load_class(None,'/Game/Blueprints/GM_Lockdown.GM_Lockdown_C')
 u.get_default_object(gmc).set_editor_property('BalanceRow','Night1_Explo')
 dt=u.load_asset('/Game/Data/DT_Balance');rows=list(csv.reader(io.StringIO(dt.export_to_csv_string())))
@@ -15,20 +15,37 @@ def end():
     level.editor_request_end_play();u.unregister_slate_post_tick_callback(handle);u.EditorPythonScripting.set_keep_python_script_alive(False);u.SystemLibrary.quit_editor()
 SYS=u.get_default_object(u.SystemLibrary)
 def infect(gs,z):SYS.call_method('SetIntPropertyByName',(gs,'B%dInfection'%z,3))
+Z={'G1':3,'G2':5}
+# S : (groupes envoyes, groupe perdu, groupe envoye ensuite, objectif attendu, zone du plan, radio attendue, arrives)
+FIN='%s est perdu. Plus personne à envoyer : attendez l’aube.'
+CAS={'g2':('G1','G2','',FIN%'G2',0,'2 sur 5 en sécurité. Contact perdu avec G2.',2),
+ 'g1':('G2','G1','',FIN%'G1',0,'3 sur 5 en sécurité. Contact perdu avec G1.',3),
+ 'g2_avant':('','G2','','G2 est perdu. Envoyez G1 : il attend en B3.',3,'G2 · Contact perdu.',0),
+ 'g1_avant':('','G1','','G1 est perdu. Envoyez G2 : il attend en B5.',5,'G1 · Contact perdu.',0),
+ 'g2_puis':('','G2','G1',FIN%'G2',0,'2 sur 5 en sécurité. Contact perdu avec G2.',2),
+ 'aucun':('G1','','','Envoyez G2 : il attend en B5. Visez son panneau et pressez E.',5,'2 sur 5 en sécurité. L’autre groupe attend votre ordre.',2),
+ 'sas':('','G2','',None,3,'G2 · Contact perdu.',0)}   # sas hors tension : l'objectif du sas reste
 def run(world,gm,gs):
-    P=gs.get_editor_property;now=lambda:u.GameplayStatics.get_time_seconds(world)
-    st2=lambda v:P(v).export_text()
-    def dump(t):print('LK',t,'| B5',P('B5Infection'),'| G2',st2('SecondGroup'),'| arrives',P('ArrivedCount'),'| fini',P('Finished'),'| objectif',P('ObjectiveText'),'| zone',P('ObjectiveZoneId'),'| radio',P('RadioMessage'))
-    gm.call_method('BeginShift',(False,));yield 5
-    gm.call_method('RequestPickup',('B2_Armoire',25.0));yield 2
-    gm.call_method('RestoreExit',());yield 3
-    print('LK envoi G1',gm.call_method('RequestLocalSend',('G1',)));yield 10
-    dump('avant');SYS.call_method('SetDoublePropertyByName',(gs,'Energy',45.0));infect(gs,5);t=now()
-    while now()-t<12 and not P('Finished'):yield 2
-    dump('apres 12 s');r=gm.call_method('RequestLocalSend',('G2',));yield 5;print('LK envoi G2',r);dump('apres envoi')
-    sauve=P('ArrivedCount');objectif=str(P('ObjectiveText'));radio=str(P('RadioMessage'))
-    ok=sauve==2 and 'Envoyez G2' not in objectif and 'attend votre ordre' not in radio
-    print('LK','PASS' if ok else 'FAIL','g2_perdu : arrives',sauve)
+    P=gs.get_editor_property;now=lambda:u.GameplayStatics.get_time_seconds(world);S=os.environ.get('S','g2');avant,perdu,apres,obj,zone,radio,arr=CAS[S]
+    SYS.call_method('SetDoublePropertyByName',(gm,'SpreadProbability',0.0));gm.call_method('BeginShift',(False,));yield 5
+    if S=='sas':obj=str(P('ObjectiveText'))
+    else:
+        gm.call_method('RequestPickup',('B2_Armoire',25.0));yield 2
+        gm.call_method('RestoreExit',());yield 3
+    SYS.call_method('SetDoublePropertyByName',(gs,'Energy',45.0))
+    if avant:gm.call_method('RequestLocalSend',(avant,));yield 5
+    if perdu:infect(gs,Z[perdu])
+    t=now()
+    while now()-t<7 and not P('Finished'):yield 2
+    if apres:gm.call_method('RequestLocalSend',(apres,));yield 5
+    if perdu:gm.call_method('RequestLocalSend',(perdu,));yield 5   # un groupe perdu ne part plus
+    t=now()
+    while now()-t<3:yield 2
+    got=(str(P('ObjectiveText')),P('ObjectiveZoneId'),str(P('RadioMessage')),P('ArrivedCount'),P('Finished'))
+    hud=WL.call_method('GetAllWidgetsOfClass',(world,u.load_class(None,'/Game/UI/WBP_Hud.WBP_Hud_C'),False))
+    aff=[str(hud[0].get_editor_property(n).get_text()) for n in ('ObjectiveText','SubtitleText')] if hud else None
+    print('LK',S,got,'| HUD',aff)
+    print('LK','PASS' if got==(obj,zone,radio,arr,False) and aff and aff[0]==obj else 'FAIL','perdu',S)
 def check():
     if time.monotonic()-start>70:raise RuntimeError('timeout')
     world=ed.get_game_world()
