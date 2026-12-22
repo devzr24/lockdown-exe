@@ -449,3 +449,12 @@ Script `tools/author/end_step26a.py` (`WBP_End.Refresh` seul ; GM et GS inchang�
 - **Tests périmés** : `d_endtest.py` et `silence_test.py` exigent 7 leviers, la carte en a 8. PASS sur une copie temporaire à 8 ; les fichiers du dépôt ne sont pas modifiés.
 - **Nouveau** : `tools/tests/run_par.ps1` lance plusieurs tests en parallèle (17 essais en 65 s).
 - **Non vérifié** : rendu à l'écran (retour à la ligne à 920 × 518), paquet. Exploration-12 ne contient pas ce changement.
+
+## 2026-12-21 · Trajet B4 → cour de service et décor de l'épilogue
+- **Trajet** ([spec 22](specs/22_trajet_b4_cour.md)) : mur nord de B4 ouvert, passage sous auvent importé, cour, plaques, lumières. Scripts `exit_step1.py` à `exit_step3.py`.
+- **Crédit** reisskerr (CC BY 4.0) ajouté à `WBP_MainMenu` et `WBP_End` (`exit_step27.py`).
+- **Épilogue** ([spec 21](specs/21_epilogue_releve.md)) : décor de l'étape 1 posé à (12000, 1200, 0), lumières éteintes, sans Blueprint (`epi_step1.py`).
+- **Sauvegardes** : `%TEMP%\lockdown_bak_27` (carte avant chaque étape, `WBP_MainMenu`, `WBP_End`).
+- **Tests PIE PASS** : `exit_walk_test` (explo, night1), `explo_test17` (explo), `explo_test18`, `explo_test20`, `b_test` (passive, early, early_g1, choice_sac), `end_texts_test` (all, miss, g1, dead), `menu25_test` (menu, night), `survivor_quinn_test`. Hors PIE : `court_test`.
+- **Tests périmés** : `guide_test` et `choice_test` échouent tels quels, car le profil par défaut est `Night1_Explo` (et `choice_test`, `lever_test` attendent 7 leviers au lieu de 8). PASS sur copies temporaires adaptées ; fichiers du dépôt non modifiés.
+- **Non vérifié** : paquet, HUD par-dessus les plaques, fluidité, manette. Pas de son dans la cour.

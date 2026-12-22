@@ -1,6 +1,8 @@
 # 21 · Épilogue « La relève à B4 » (un seul plan)
 
-**État : spécification. Rien n'est monté.** Les cotes viennent d'un calcul, pas d'un essai : elles servent de point de départ et se règlent sur capture.
+**État : étape 1 (décor) montée et réglée sur captures le 2026-12-21, avec `tools/tests/epi_step1.py`. Aucun Blueprint n'est fait : la scène ne se joue pas encore.** Les durées du §2 restent des calculs.
+
+![Nuit, cinq silhouettes provisoires](../captures/epi_nuit_5.png)
 
 Après la nuit et avant le bilan, un plan fixe montre les survivants confirmés sortir du sas B4 et se regrouper dans la cour. La relève confirme par radio, puis `WBP_End` s'ouvre. Durée : 8 à 10 s selon l'effectif.
 
@@ -156,7 +158,8 @@ Dans `Construct`, lier `PC.OnEpilogueDone` à `Refresh`. Le rappel trouve `Epilo
 | Clôture, interphone | `Exterior/Fence`, `Exterior/Intercom` | présents |
 | Porte, sol et murs intérieurs | Megakit (`Platforms/Door_DarkMetal`, `Walls`) | présents |
 | Pluie | `M_ExtRain` | présent ; licence de la texture à vérifier avant diffusion |
-| Ciel de nuit | `M_ExtSkyCour` | présent |
+| Ciel | `M_ExtSkyCour` (nuit), `M_ExtSkyAube` (aube) | présents |
+| Lampe, soubassement | `M_ExtLampNuit`, `M_ExtSoubassement` | présents |
 | Silhouettes | Même maillage et mêmes teintes que les `BP_Survivor` de la carte (`MeshAsset`, `MI_Surv_G1`, `MI_Surv_G2`) | présents |
 | Animations | `MF_Unarmed_Walk_Fwd`, `MM_Idle` | présentes |
 | Sons | `SW_Door_Open`, `SW_Radio_Static`, `SW_Amb_Joth_Depths` | présents |
@@ -172,10 +175,11 @@ Repère local : porte centrée en (0, 0, 0), façade à Y = 0, cour vers −Y. L
 | Élément | Réglage de départ |
 |---|---|
 | Caméra | (120, −900, 170), tangage −3°, yaw 90°, FOV 60°, 16:9 contraint |
-| Façade | X de −450 à 700, haut. 500, **avec une ouverture réelle de 180 × 260** (pas le bloc plein du menu) |
+| Façade | X de −450 à 300 (à 700, elle cachait les pins, le ciel et la clôture), haut. 500, **avec une ouverture réelle de 180 × 260** (pas le bloc plein du menu) |
 | Porte | Megakit, coulisse de 190 vers +X derrière la façade en 1 s |
-| Plaque « SAS B4 », auvent, interphone | Comme `court_step1.py`, texte changé |
-| Intérieur | Boîte de 500 × 300 derrière l'ouverture, sol `Platform_Squares` (le projet n'a pas de carrelage), murs Megakit clairs, une lumière chaude |
+| Plaque « SAS B4 », interphone | Plaque claire, texte sombre ; interphone comme `court_step1.py` |
+| Auvent | Tôle ondulée en formes simples sur deux poteaux (x ±190, y −225) |
+| Intérieur | Boîte de 500 × 300 derrière l'ouverture, murs unis blancs et soubassement vert (`M_ExtSoubassement`), une lumière (les panneaux Megakit plaçaient un pilier au milieu de l'ouverture) |
 | Départ caché `StartPoint` | (170, 150, 0), derrière le jambage |
 | Seuil `ViaPoint` | (0, 20, 0) |
 | Projecteur | Au-dessus de la porte, plus une lumière chaude large couvrant X de −50 à 350 vers Y = −320 |
@@ -195,6 +199,8 @@ Places `Marks`, dans l'ordre de sortie (la plus éloignée du sas d'abord, pour 
 - L'auvent actuel (260 × 80 cm au plus) est trop petit pour cinq personnes : le groupe se tient dans la lumière, pas dessous.
 - Partir des intensités de `court_step1.py`, pas de celles du menu : les deux cartes n'ont pas la même exposition.
 - Lumières éteintes hors de la scène. Aucune collision nécessaire.
+
+**Alternative à trancher avant l'étape 2.** Depuis la [spec 22](22_trajet_b4_cour.md), une vraie cour existe derrière B4. Y jouer l'épilogue supprimerait ce décor séparé, mais il manque un vantail au seuil, le ciel d'aube et la pluie.
 
 ## 6. Juice et confort
 

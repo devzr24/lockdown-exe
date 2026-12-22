@@ -70,6 +70,7 @@ Données lues dans les métadonnées des .glb (auteur, licence, triangles). Un �
 | Asset | Auteur / source | Licence | Modification |
 |---|---|---|---|
 | Eltis intercom - processed scan | Yo.Ri, https://sketchfab.com/3d-models/eltis-intercom-processed-scan-3603f3b2152e4a9fac41fcf0c98e7b3a | **CC BY 4.0, crédit obligatoire à l'écran** | Mis à l'échelle |
+| Corrugated Metal Shelter | reisskerr, https://sketchfab.com/3d-models/corrugated-metal-shelter-bd78cc2e8bfd495eb0d044f238cf2970 | **CC BY 4.0, crédit obligatoire à l'écran** : « Corrugated Metal Shelter — reisskerr, CC BY 4.0 » | Mis à l'échelle (0,24) |
 | Modular Chainlink Fence | Poly Haven, https://polyhaven.com/a/modular_chainlink_fence | CC0 | Matériaux recréés |
 | Asphalt 01 | Poly Haven, https://polyhaven.com/a/asphalt_01 | CC0 | Teinte et rugosité ajustées |
 | Concrete Wall 001 | Poly Haven, https://polyhaven.com/a/concrete_wall_001 | CC0 | Teinte ajustée |

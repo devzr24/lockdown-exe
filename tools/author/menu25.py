@@ -220,7 +220,7 @@ def escape(w,actions):
 
 CREDITS=('CRÉDITS · Modèles 3D CC BY 4.0 : CRT Monitor, James.Harness · Modular Industrial Electrical Switchboard, readmftah517 · '
  'Sci-Fi Walkie-Talkie, CraigG124 · CC0 - Lever, plaggy · Server Rack, Full Barrel Productions · Hospital Trolley, creative_beast. '
- 'Bureau : 90s Stylized Office, ilyagum (Fab). Niagara Examples Pack — Epic Games (Fab). Interphone : Eltis intercom - processed scan, Yo.Ri (Sketchfab), CC BY 4.0, mis à l’échelle. Moteur : Unreal Engine.')
+ 'Bureau : 90s Stylized Office, ilyagum (Fab). Niagara Examples Pack — Epic Games (Fab). Interphone : Eltis intercom - processed scan, Yo.Ri (Sketchfab), CC BY 4.0, mis à l’échelle. Auvent : Corrugated Metal Shelter — reisskerr, CC BY 4.0, mis à l’échelle. Moteur : Unreal Engine.')
 CREDITS_PANEL=CREDITS.replace('CRÉDITS · ','').replace(' · ','\n').replace('. ','.\n')
 COMMANDS=[('Z Q S D · flèches','Se déplacer dans l’aile'),('Souris','Regarder et viser'),('E · clic gauche','Utiliser l’objet visé (maintenir au panneau manuel)'),
  ('Échap','Mettre en pause'),('Manette','Sticks : marcher, regarder · A ou RT : utiliser')]
