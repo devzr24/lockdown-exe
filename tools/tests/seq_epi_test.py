@@ -103,7 +103,7 @@ def run(world,gm,gs):
     T=lambda n:str(E.get_editor_property(n).get_text())
     print('LK etat final',{n:str(P(n)) for n in ('Remaining','ArrivedCount','EvacDirect','ChoiceOpen')},'NightEnd',gm.get_editor_property('NightEnd'),'Stats3',T('Stats3'),'Issue',T('Outcome'))
     print('LK bilan',T('TitleWin'),'|',T('Num0'),T('Num1'),T('Num2'),'|',T('StatsText'))
-    ck(T('Num0')==str(EV),'bilan a B4');ck(('Aube atteinte : oui' in T('Stats3'))==(gm.get_editor_property('NightEnd')>=gm.get_editor_property('NightLengthSeconds')),'aube : '+T('Stats3'))
+    ck(T('Num0')==str(EV),'bilan a B4');ck(('Aube atteinte : oui' in T('Stats3'))==(gm.get_editor_property('NightEnd')-gm.get_editor_property('NightStart')>=gm.get_editor_property('NightLengthSeconds')-.5),'aube : '+T('Stats3'))   # NightStart recule de 30 s a chaque capture ; .5 : tolerance du bilan
     B_=E.get_editor_property('ReplayButton');print('LK focus : clavier',B_.has_keyboard_focus(),'utilisateur',B_.has_user_focus(pc),'dans le bilan',E.has_focused_descendants(),E.has_user_focused_descendants(pc))
     if os.environ.get('FOC'):B_.set_keyboard_focus();yield 3;print('LK focus apres demande',B_.has_keyboard_focus(),B_.has_user_focus(pc))
     if GAME:ck(B_.has_keyboard_focus() or B_.has_user_focus(pc),'focus sur Rejouer')   # sans Slate (nullrhi), toujours faux

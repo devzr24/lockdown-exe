@@ -2,6 +2,8 @@
 import unreal as u
 import pathgeo as pg
 G=u.GameplayStatics
+import os
+COURSE=os.environ.get('COURSE')   # 1 : tout le sentier en courant
 def walk(world,gm,gs,pc,pawn,P,W,T,one,vis,ck):
     # vraie marche : AddMovementInput, collisions et zones reelles, temps du jeu (dilatation 4 pour finir en une minute)
     T=T or (lambda n:str(W('WBP_Sequence')[0].get_editor_property(n+'Text').get_text()) if W('WBP_Sequence')[0].get_editor_property(n+'Layer').is_visible() else '')
@@ -18,12 +20,15 @@ def walk(world,gm,gs,pc,pawn,P,W,T,one,vis,ck):
             if P('SeqSubtitle') and 'radio' not in log:log['radio']=(round(now()-t0,1),round(q.x),round(q.y),T('Subtitle'))
             yield 0
     ok=True
+    if COURSE:gm.call_method('SetRunWanted',(True,False))
     q=pawn.get_actor_location()   # part du depart reel du joueur
     for i in range(pg.pres(q.x,q.y)+4,len(pg.S),6):
         r=yield from vers(*pg.S[i],90)
         if not r:q=pawn.get_actor_location();ok=False;ck(False,'bloque sur le sentier vers %s en %s'%(pg.S[i],(q.x,q.y)));break
     yield from vers(420,-2122);print('LK sentier parcouru en',round(now()-t0,1),'s de jeu ; radio',log.get('radio'))
-    ck(ok and 15<=now()-t0<=21,'sentier de 20 s environ (jusqu a la cour) : %.1f s'%(now()-t0));ck(log.get('radio') and log['radio'][3].startswith('Vous m’entendez'),'radio pendant la marche')
+    tm=now()-t0;ck(ok and (24<=tm<=29 if COURSE else 36<=tm<=42),'sentier (jusqu a la cour) %s : %.1f s'%('en courant, 27 s environ' if COURSE else 'en marchant, 39 s environ',tm));ck(P('Stamina')==1 and P('Running')==bool(COURSE),'endurance pleine sur le sentier')
+    if COURSE:gm.call_method('SetRunWanted',(False,False))
+    ck(log.get('radio') and log['radio'][3].startswith('Vous m’entendez'),'radio pendant la marche')
     yield from vers(300,-1450);r=yield from vers(280,-1150,60,4);q=pawn.get_actor_location();ck(not r and q.y<-1250,'porte fermee : arrete a y %d'%q.y)
     yield from vers(370,-1440,40);G.set_global_time_dilation(world,1.0);yield 5
     i=one('BP_Intercom').get_actor_location();cam=pawn.get_component_by_class(u.CameraComponent).get_world_location();pc.set_control_rotation(u.MathLibrary.find_look_at_rotation(cam,i));yield 25

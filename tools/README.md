@@ -38,7 +38,7 @@ $env:LOCK_RUNPROJ='C:\chemin\LockdownExe.uproject'
 
 ## Prologue et épilogue
 - Ordre de montage et tests : specs [21](../docs/specs/21_epilogue_releve.md), [22](../docs/specs/22_trajet_b4_cour.md) et [23](../docs/specs/23_prologue_foret.md).
-- `tests/msg_step1.py` : message du panneau d'un groupe quand le sas est hors tension. `tests/marche_step1.py` : départ du prologue à 30 s de l'interphone.
+- `tests/msg_step1.py` : message du panneau d'un groupe quand le sas est hors tension. `tests/marche_step1.py` : départ du prologue à 40 s de l'interphone.
 - `tests/pathgeo.py` : tracé du sentier et point de départ, partagé par le décor, le masque de texture et la marche simulée.
 - `pro_step1.py` et `civ_step1.py` demandent `GEO=1` (plugin GeometryScripting) à la création.
 - Variables des imports : `GLB_DIR` (modèles) et `SIGN_TEX` (textures). `glb_foret.py` lit son .glb à un chemin fixe, à adapter.
@@ -52,6 +52,7 @@ $env:LOCK_RUNPROJ='C:\chemin\LockdownExe.uproject'
 - Attaque et cœur ([spec 25](../docs/specs/25_attaque_infectes.md)) : `assets/att_son.py`, puis `tests/att_step0.py` à `att_step4.py` et `coeur_step1.py`. Contrôle : `att_test.py` (C=base, garde, zero, zero1, dist), `coeur_test.py` ; captures : `att_tour.py` (`REDUIT=1`).
 - Lampe ([spec 26](../docs/specs/26_lampe_torche.md)) : `tests/lampe_step1.py` à `lampe_step3.py` ; contrôle et captures : `lampe_tour.py`.
 - Lampe à ramasser et B2 sombre : `tests/torche_step1.py` à `torche_step4.py`. Signal du sas et invite de paiement : `tests/sas_step1.py` à `sas_step5.py`. Cour et compteur : `tests/cour_step1.py`, `cour_step2.py`. Tous refusent le projet du dépôt. Contrôle et captures en jeu : `finition_tour.py` (C=lampe_a, lampe_b, sas, manuel, cour ; `SX` : suffixe des images).
+- Infectés mobiles et course ([spec 25](../docs/specs/25_attaque_infectes.md), sections 7 à 9) : `tests/mob_step1.py` à `mob_step6.py`, `assets/course_son.py` puis `tests/run_step0.py` à `run_step4.py`. Tous refusent le projet du dépôt. Contrôle : `mob_test.py` (C=marche, suite, fuite, garde), `course_test.py` (C=nuit, hors), `touches.ps1 -Script course_touches.py` ; captures : `mob_tour.py`. `jouer.py` accepte `COURIR=1`, `LAMPE=0`, `TOUR=1`, `ESSAI_CAPTURE=0`.
 - `touches.ps1` lance `touches_test.py` : fenêtre placée hors de l'écran, qui reçoit de vraies frappes (avancer, F).
 - `deps.py` liste les fichiers dont dépend la carte, pour reporter une copie vers le projet.
 

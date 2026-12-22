@@ -7,6 +7,7 @@ def gworld():
     return c[-1].get_world() if c else None
 def run(w):
     pc=G.get_player_controller(w,0);pawn=pc.get_controlled_pawn();gs=G.get_game_state(w);gm=G.get_game_mode(w);P=gs.get_editor_property;now=lambda:G.get_time_seconds(w)
+    for n in('ChaseSpeed','WanderSpeed'):SY.call_method('SetDoublePropertyByName',(gm,n,0.0))   # infectes tenus sur place : points de vue fixes ; la poursuite est dans mob_test.py et jouer.py
     for n in('Interphone','Poste'):gm.call_method('SequenceEvent',(n,))
     yield 5
     WL.call_method('GetAllWidgetsOfClass',(w,u.load_class(None,'/Game/UI/WBP_Intro.WBP_Intro_C'),False))[0].call_method('OnGuided',());yield 30

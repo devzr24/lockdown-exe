@@ -51,7 +51,7 @@ Remplace les six `PointLight` `Lumiere_B1` à `B6` (mêmes positions ; 250 cd, r
 Couleur : mélange linéaire de blanc froid (0,85 ; 0,93 ; 1,0) vers rouge (1,0 ; 0,06 ; 0,04) selon `t = max(infection de la zone / 3, CorruptionLevel / 3 × 0,5)`. Une zone à 3 clignote doucement (minuteur de 0,5 s, intensité × 0,3 puis × 1) ; le clignotement est coupé si `GS.ReduceEffects` est vrai. Sons, à chaque hausse de l'infection de la zone, une seule fois : niveau 3 → `SW_Alarm` (volume 0,3, 1,7 s) ; niveau 1 ou 2 → `SW_Radio_Static` (volume 0,25, hauteur 1,3). Aucun Event Tick.
 
 ## BP_Infecte (silhouettes de décor)
-Demande du propriétaire, intégrée le 2026-12-22. L'infecté montre l'état d'une zone et attrape le joueur qui passe à moins de 1 m ([spec 25](25_attaque_infectes.md)). Ni poursuite, ni collision : il reste sur place. Il lit l'infection publiée par `GS_Lockdown` et signale sa distance au GameMode, qui décide.
+Demande du propriétaire, intégrée le 2026-12-22. L'infecté montre l'état d'une zone et attrape le joueur qui passe à moins de 1 m ([spec 25](25_attaque_infectes.md)). Depuis le même jour, il marche dans sa salle et poursuit le joueur repéré ([spec 25](25_attaque_infectes.md), section 7). Il ne bloque pas le joueur (aucune collision). Il lit l'infection publiée par `GS_Lockdown` et signale sa distance au GameMode, qui décide.
 
 | Variable | Type | Défaut |
 |---|---|---|
@@ -60,12 +60,17 @@ Demande du propriétaire, intégrée le 2026-12-22. L'infecté montre l'état d'
 | Present | Bool | false |
 | State | GS_Lockdown | — |
 | Rules | GM_Lockdown | — |
+| Explo (modifiable) | Bool | false : vrai pour les cinq infectés propres à l'Exploration, cachés avant la nuit et avec les réglages `Night1` |
+| Rayon (modifiable) | Real | 300 : écart maximal autour de son point, par axe (cm) |
+| Maison, But, Dir | Vector | point d'attache, prochain but, direction |
+| Chasse, Voit | Bool | false : poursuite en cours, réponse du GameMode |
+| Attend, Limite, Vit, Allure | Real | 0, 0, 0, 1 : pauses, vitesse actuelle, allure propre (0,9 à 1,08) |
 
-Composants : `Corps` (maillage animé, `AS_Infecte_Attente` en boucle, sans collision), `Rale` (son `SW_Infecte_Rale` en boucle, volume 0,7, atténué entre 1,2 m et 12,2 m), `Lueur` (100 lm, rayon 2,6 m, canal d'éclairage 1 : elle n'éclaire que l'infecté).
+Composants : `Corps` (maillage animé, `BS_Infecte` : mélange de `AS_Infecte_Attente` et `AS_Infecte_Marche`, sans collision), `Rale` (son `SW_Infecte_Rale` en boucle, volume 0,7, atténué entre 1,2 m et 12,2 m), `Lueur` (100 lm, rayon 2,6 m, canal d'éclairage 1 : elle n'éclaire que l'infecté).
 
 Ordre de `Refresh` (lié à `OnStateChanged`, sans Tick) : infection de `ZoneId` → comparer à `Seuil` → `SetActorHiddenInGame` → si l'état change, mettre à jour `Present` → vrai : paramètre `Debut` du matériau à l'heure du jeu (fondu de 2,5 s calculé dans `M_Infecte`), puis `Play` à un instant tiré au hasard entre 0 et 6 s ; faux : disparition immédiate, `FadeOut` du son en 0,6 s.
 
-Huit instances (balise `LK_Infectes`) : une par zone de B1 à B6 au seuil 3, plus deux en B2 au **seuil 1**, donc visibles dès le début de la nuit : `Infecte_B2_Foyer` (2200, 1000) et `Infecte_B2_Zombie` (2050, 170). Seuil réglable sur chaque instance.
+Treize instances (balise `LK_Infectes`). Cinq sont propres à l'Exploration (balise `LK_Infectes_Mob`, `mob_step4.py`) : `B2_Milieu`, `B3_Fond` et `B5_Fond` au seuil 1, `B4_Entree` et `B6_Entree` au seuil 0. Cinq infectés sont donc visibles au début de la nuit. Les huit d'origine : une par zone de B1 à B6 au seuil 3, plus deux en B2 au **seuil 1**, donc visibles dès le début de la nuit : `Infecte_B2_Foyer` (2200, 1000) et `Infecte_B2_Zombie` (2050, 170). Seuil réglable sur chaque instance.
 
 `Infecte_B2_Zombie` utilise le modèle C (`SKM_Infecte_C`, 45 000 triangles, 2 matériaux `M_Infecte_C` : `M_Infecte` plus une texture `Relief`). Source : ZOMBIE 3D MODEL FREE d'Oscar Creativo (CC BY 4.0), mis à la pose de Manny, allégé, peau assombrie, pantalon déchiré peint. Montage : `tools/assets/zom_make.py`, puis `zom_step1.py` (`GEO=1 TRI=45000`), `zom_step2.py` (crédits) et `inf_step3.py` ; captures par `zom_tour.py`.
 
@@ -82,7 +87,8 @@ Montage, sur une copie : `inf_step1.py` (`GEO=1`), `inf_step2.py`, `inf_step4.py
 | Ordre radio accepté | DEL verte, « EN ROUTE » | statique radio |
 | Ordre radio refusé | DEL inchangée | refus (`SW_UI_Denied`) |
 | Infection d'une zone | lumière de la zone vire au rouge, clignote à 3 | statique (1-2), alarme courte (3) |
-| Infecté présent (seuil atteint) | silhouette en fondu de 2,5 s, lueur pâle | râle en boucle, atténué par la distance |
+| Infecté présent (seuil atteint) | silhouette en fondu de 2,5 s, lueur pâle, marche lente | râle en boucle, atténué par la distance |
+| Infecté en poursuite | marche rapide vers le joueur, lueur rouge | râle plus aigu et plus fort |
 | Corruption élevée | toutes les zones tirent vers le rouge | — |
 
 ## Essais (`%TEMP%\lockdown_s4`)

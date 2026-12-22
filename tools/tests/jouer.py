@@ -1,8 +1,10 @@
 # Jeu reel (-game) : une partie jouee a pied, du menu au bilan, avec controle de chaque etape. A lancer par jouer.ps1 (fenetre visible, son actif).
+# COURIR=1 : court sur le sentier et quand un infecte le poursuit (sinon marche toujours). LAMPE=0 : lampe eteinte la nuit. TOUR=1 : passe par les batteries de B4 et B5 avant G2.
 # SENTIER = vitesse du temps sur le sentier (1 : vitesse reelle ; au-dela, les reperes peuvent etre depasses si l'image ralentit). Captures SHOTS/jeu_*.png. Seul raccourci : clics de menu envoyes aux boutons.
-import unreal as u,time,os,sys,traceback
+import unreal as u,time,os,sys,math,traceback
 sys.path[:0]=[os.environ['LOCK_AUTHOR']+'/../t',os.environ['LOCK_AUTHOR']+'/../tests']
 import pathgeo as pg
+COURIR=os.environ.get('COURIR')=='1';LAMPE=os.environ.get('LAMPE','1')=='1';TOUR=os.environ.get('TOUR')=='1'
 start=time.monotonic();st={'wait':0,'bad':[]};G=u.GameplayStatics;ML=u.MathLibrary
 WL=u.get_default_object(u.load_class(None,'/Script/UMG.WidgetBlueprintLibrary'))
 def gworld():
@@ -35,6 +37,29 @@ def play():
             if d.length()<r:return True
             if now()-t>lim:ck(False,'bloque vers %d,%d en %d,%d'%(x,y,q.x,q.y));return False
             d.normalize();pawn.add_movement_input(d,1.0,True);turn(ML.conv_vector_to_rotator(d),5);yield 0
+    PORTES=[(1200,600,1,0),(2400,600,1,0),(3000,1200,0,1),(2400,1800,-1,0),(1200,1800,-1,0)];st['chasse']=0.
+    salle=lambda x,y:max(0,min(2,int(x//1200))) if y<1200 else 5-max(0,min(2,int(x//1200)))
+    def nuit(x,y,r=45,essais=4):   # trajet de nuit : par les portes, court si on le poursuit ; attrape, il repart du poste comme un joueur
+        while True:
+            q=pawn.get_actor_location();a,b=salle(q.x,q.y),salle(x,y);d=1 if b>a else -1;L=[]
+            for k in range(a,b,d):px,py,ux,uy=PORTES[k if d>0 else k-1];L+=[(px-120*ux*d,py-120*uy*d),(px+120*ux*d,py+120*uy*d)]
+            pris=False
+            for wx,wy in L+[(x,y)]:
+                t=now()
+                while True:
+                    if P('Caught'):pris=True;break
+                    q=pawn.get_actor_location();v=u.Vector(wx-q.x,wy-q.y,0);suivi=any(i.get_editor_property('Chasse') for i in INF)
+                    if v.length()<r:break
+                    if now()-t>12:ck(False,'bloque vers %d,%d en %d,%d'%(wx,wy,q.x,q.y));return False
+                    if suivi:st['chasse']+=G.get_world_delta_seconds(w)
+                    if COURIR and suivi!=st.get('court'):gm.call_method('SetRunWanted',(suivi,False));st['court']=suivi
+                    v.normalize();pawn.add_movement_input(v,1.0,True);turn(ML.conv_vector_to_rotator(v),5);yield 0
+                if pris:break
+            if not pris:return True
+            q=pawn.get_actor_location();st['court']=None;print('LK attrape en',round(q.x),round(q.y));essais-=1
+            while P('Caught'):yield 0
+            if not essais:ck(False,'attrape trop de fois');return False
+    INF=G.get_all_actors_of_class(w,u.load_class(None,'/Game/Blueprints/BP_Infecte.BP_Infecte_C'))
     def look(x,y,z,s=.9):
         t=now()
         while now()-t<s:turn(ML.find_look_at_rotation(cam.get_world_location(),u.Vector(x,y,z)),7);yield 0
@@ -42,11 +67,12 @@ def play():
     def press():pawn.call_method('PointerPress',());yield 3;pawn.call_method('PointerRelease',());yield 5
     # 1. sentier, interphone, couloir, briefing
     ck(P('SeqState')==1,'depart sur le sentier');yield from shot('02_sentier');G.set_global_time_dilation(w,float(os.environ.get('SENTIER','1')));radio=0
+    if COURIR:gm.call_method('SetRunWanted',(True,False))
     q=pawn.get_actor_location();t0=now()
     for i in range(pg.pres(q.x,q.y)+4,len(pg.S),6):
         if not (yield from go(*pg.S[i],90,12)):break
         if P('SeqSubtitle') and not radio:radio=1;yield from shot('03_radio')
-    G.set_global_time_dilation(w,1);ck(radio,'appel radio pendant la marche');yield from go(420,-2122);yield from go(370,-1440,40);print('LK marche jusqu a l interphone',round(now()-t0,1),'s de jeu')
+    G.set_global_time_dilation(w,1);ck(radio,'appel radio pendant la marche');yield from go(420,-2122);yield from go(370,-1440,40);print('LK',('course' if COURIR else 'marche')+' jusqu a l interphone',round(now()-t0,1),'s de jeu');gm.call_method('SetRunWanted',(False,False))
     i=next(iter(G.get_all_actors_of_class(w,u.load_class(None,'/Game/Blueprints/BP_Intercom.BP_Intercom_C')))).get_actor_location();yield from look(i.x,i.y,i.z);yield from shot('04_interphone');yield from press();yield from pause(1.5)
     ck(P('SeqState')==2,'interphone : la porte s ouvre')
     for x,y in((280,-1400),(280,-1230),(250,-900),(200,-600)):yield from go(x,y)
@@ -56,30 +82,42 @@ def play():
     yield from pause(3);ck(P('SeqState')==3 and len(W('WBP_Intro'))==1,'briefing au poste');yield from shot('06_briefing');W('WBP_Intro')[0].get_editor_property('StartGuided').on_clicked.broadcast();yield from pause(2)
     # 2. la nuit
     if not os.environ.get('HASARD'):u.get_default_object(u.SystemLibrary).call_method('SetDoublePropertyByName',(gm,'SpreadProbability',0.0));ck(gm.get_editor_property('SpreadProbability')==0,'propagation coupee pour l essai')   # en memoire seulement ; HASARD=1 garde la propagation reelle, qui peut tuer G2 avant l'ordre
-    ck(P('ShiftStarted') and P('SeqState')==0 and P('ObjectiveZoneId')==3,'nuit lancee, objectif en B3');yield from shot('07_nuit_B1')
-    yield from go(600,600);yield from go(1150,600);yield from go(1700,600);yield from look(2200,1000,140);yield from go(1960,850,40);yield from look(2200,1000,150)
-    I=[a for a in G.get_all_actors_of_class(w,u.load_class(None,'/Game/Blueprints/BP_Infecte.BP_Infecte_C')) if a.get_editor_property('Seuil')==1][0];son=I.get_component_by_class(u.AudioComponent).is_playing()
+    ck(P('ShiftStarted') and P('SeqState')==0 and P('ObjectiveZoneId')==3,'nuit lancee, objectif en B3');yield from shot('07_nuit_B1');print('LK aube dans',P('Remaining'),'s')
+    if not LAMPE and P('LampOn'):gm.call_method('ToggleLamp',())
+    I=next(a for a in INF if a.get_actor_label()=='Infecte_B2_Foyer');yield from nuit(1330,600)
+    if P('Caught')==False:yield from look(2100,700,130)
+    yield from shot('08_infectes_B2');son=I.get_component_by_class(u.AudioComponent).is_playing()
     if os.environ.get('MUET'):print('LK rale non controle : jeu lance sans son')
-    else:ck(son,'rale en lecture pres de l infecte de B2')
-    yield from pause(9);yield from shot('08_infecte_B2')   # 9 s : une boucle entiere du rale
-    yield from go(1800,900);yield from look(1800,1060,100);ck('batterie' in str(P('FocusPrompt')),'invite : '+str(P('FocusPrompt')));e=P('Energy');yield from press();yield from pause(1);ck(P('Energy')>e,'batterie : reserve %d puis %d'%(e,P('Energy')))
-    yield from shot('09_batterie')
-    # capture : aller au contact de l'infecte de B2, puis repartir du poste (dans B1, le danger doit retomber)
-    e,rem=P('Energy'),P('Remaining');q=I.get_actor_location();t=now();ck(P('CaughtCount')==0,'aucune capture sur le trajet normal')
-    while not P('Caught') and now()-t<8:
-        p=pawn.get_actor_location();d=u.Vector(q.x-p.x,q.y-p.y,0);d.normalize();pawn.add_movement_input(d,1.0,True);turn(ML.conv_vector_to_rotator(d),5);yield 0
-    ck(P('Caught'),'contact : le joueur est attrape');yield from pause(.35);yield from shot('09c_attrape');t=now()
-    while P('Caught') and now()-t<5:yield 0
-    yield from pause(1.2);q=pawn.get_actor_location();ck(P('PlayerZoneId')==1 and q.x<600 and not P('DangerLevel'),'reprise au poste B1 (%d,%d)'%(q.x,q.y));ck(P('Energy')==e and rem-40<=P('Remaining')<=rem-30,'energie gardee, aube %d puis %d'%(rem,P('Remaining')));yield from shot('09d_reprise')
-    for x,y in((1150,600),(1700,600),(2560,600),(2730,980)):yield from go(x,y)
-    yield from go(3140,560);yield from look(3140,680,170);ck('bouton rouge' in str(P('FocusPrompt')),'panneau G1 : '+str(P('FocusPrompt')));yield from shot('09b_G1_hors_tension');yield from go(2730,980)
-    yield from look(2730,1130,205);yield from shot('10_panneau_sas');yield from press();yield from pause(2);ck(P('ExitPowered') and not P('ExitDoorLocked') and P('ObjectiveZoneId')==0,'sas en service, porte ouverte');yield from shot('11_sas_ouvert')
-    yield from go(2900,700);yield from go(3140,560);yield from look(3140,680,170);yield from shot('12_ordre_G1');yield from press();yield from pause(2);ck(P('ArrivedCount')==2 and P('ObjectiveZoneId')==5,'G1 sauve, objectif en B5')
-    for x,y in((2950,750),(3000,960),(3000,1500),(2850,1700)):yield from go(x,y)
-    yield from shot('13_B4')
-    for x,y in((2300,1700),(1950,1720),(1830,1840)):yield from go(x,y)
-    yield from look(1830,1980,170);yield from shot('14_ordre_G2');print('LK infection B1 a B6',[P('B%dInfection'%k) for k in range(1,7)],'invite',P('FocusPrompt'));yield from press();yield from pause(1);ck(P('ArrivedCount')==5,'G2 sauve : 5 sur 5');t=time.monotonic()
-    ck(P('CaughtCount')==1,'une seule capture dans la partie, celle de l essai')
+    else:ck(son,'rale en lecture dans B2')
+    def agir(x,y,vise,fait,invite=None,image=None,n=5):   # aller a un objet, le viser, l'utiliser ; recommence si on est attrape avant
+        for _ in range(n):
+            if not (yield from nuit(x,y,40)):return
+            yield from look(*vise,.6)
+            if P('Caught') or math.hypot(pawn.get_actor_location().x-x,pawn.get_actor_location().y-y)>120:continue
+            if invite:ck(invite in str(P('FocusPrompt')),'invite : '+str(P('FocusPrompt')))
+            if image:yield from shot(image)
+            yield from press();yield from pause(.6)
+            if fait():return
+        ck(False,'action impossible en %d,%d'%(x,y))
+    e=P('Energy');yield from agir(1800,900,(1800,1060,100),lambda:P('Energy')>e,'batterie','09_batterie');ck(P('Energy')>e,'batterie : reserve %d puis %d'%(e,P('Energy')))
+    st['voulu']=0;print('LK captures avant l essai',P('CaughtCount'),'poursuivi',round(st['chasse'],1),'s')
+    if os.environ.get('ESSAI_CAPTURE','1')=='1':   # se laisser prendre une fois : reprise au poste, energie gardee, 30 s de moins
+        while P('Caught'):yield 0
+        yield from nuit(1800,900);gm.call_method('SetRunWanted',(False,False));e,rem,n0=P('Energy'),P('Remaining'),P('CaughtCount');t=now()
+        while not P('Caught') and now()-t<12:
+            p=pawn.get_actor_location();q=I.get_actor_location();d=u.Vector(q.x-p.x,q.y-p.y,0);d.normalize();pawn.add_movement_input(d,1.0,True);turn(ML.conv_vector_to_rotator(d),5);yield 0
+        ck(P('Caught'),'contact : le joueur est attrape');yield from pause(.35);yield from shot('09c_attrape');t=now()
+        while P('Caught') and now()-t<5:yield 0
+        yield from pause(1.2);q=pawn.get_actor_location();ck(P('PlayerZoneId')==1 and q.x<600 and not P('DangerLevel'),'reprise au poste B1 (%d,%d)'%(q.x,q.y));ck(P('Energy')==e and rem-46<=P('Remaining')<=rem-30,'energie gardee, aube %d puis %d'%(rem,P('Remaining')));ck(P('CaughtCount')==n0+1,'une capture de plus');st['voulu']=1;yield from shot('09d_reprise')
+    yield from agir(2730,980,(2730,1130,205),lambda:P('ExitPowered'),None,'10_panneau_sas');yield from pause(1.4);ck(P('ExitPowered') and not P('ExitDoorLocked') and P('ObjectiveZoneId')==0,'sas en service, porte ouverte');yield from shot('11_sas_ouvert')
+    yield from agir(3140,560,(3140,680,170),lambda:P('ArrivedCount')==2,None,'12_ordre_G1');yield from pause(1.4);ck(P('ArrivedCount')==2 and P('ObjectiveZoneId')==5,'G1 sauve, objectif en B5')
+    yield from nuit(2850,1700);yield from shot('13_B4')
+    if TOUR:
+        for c,x,y,vx,vy in(('B4',3317,1960,3502,2070),('B5',1640,2130,1640,2240)):e=P('Energy');yield from agir(x,y,(vx,vy,110),lambda:P('Energy')>e or P('Energy')>=100);print('LK batterie',c,e,P('Energy'),P('FocusPrompt'))
+    print('LK avant G2 : aube dans',P('Remaining'),'s')
+    print('LK infection B1 a B6',[P('B%dInfection'%k) for k in range(1,7)]);yield from agir(1830,1840,(1830,1980,170),lambda:P('ArrivedCount')==5,None,'14_ordre_G2');yield from pause(.6);ck(P('ArrivedCount')==5,'G2 sauve : 5 sur 5');t=time.monotonic()
+    print('LK bilan partie : COURIR',COURIR,'LAMPE',LAMPE,'TOUR',TOUR,'captures subies',P('CaughtCount')-st['voulu'],'poursuivi',round(st['chasse'],1),'s, aube dans',P('Remaining'),'s')
+    ck(P('CaughtCount')-st['voulu']<=2,'captures subies : %d'%(P('CaughtCount')-st['voulu']))
     # 3. epilogue et bilan
     while (P('SeqState')!=4 or P('SeqFade')) and time.monotonic()-t<15:yield 1
     yield from pause(2);ck(P('SeqState')==4,'epilogue lance');q=pawn.get_actor_location();print('LK position',round(q.x),round(q.y))

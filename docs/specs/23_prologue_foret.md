@@ -82,8 +82,8 @@ Acteurs tagués `LK_Prologue`, dossier `Prologue`, noms en `Pro_`.
 
 | Élément | Réglage |
 |---|---|
-| Sentier | 237 m de décor, tracé dans `pathgeo.py` ; joueur à 400 cm/s |
-| Départ | à 74 m de la cour (`pathgeo.DEPART`), depuis le 2026-12-22 ; plaque « ENTRÉE B1 » et limite invisible déplacées avec lui |
+| Sentier | 237 m de décor, tracé dans `pathgeo.py` ; joueur à 400 cm/s, 600 en courant ([spec 25](25_attaque_infectes.md), section 8), sans limite d'endurance |
+| Départ | à 153 m de la cour (`pathgeo.DEPART`), depuis le 2026-12-22 : environ 40 s en marchant, à la demande du propriétaire ; plaque « ENTRÉE B1 » et limite invisible déplacées avec lui |
 | Végétation | pins (4 modèles), herbes (2) et rochers (2) en instances, sans collision ; limites invisibles à 360 cm du tracé |
 | Balises | une tous les 19 m, lumière chaude |
 | Lune | directionnelle, canal d'éclairage 1 seulement : l'intérieur n'est pas éclairé |
@@ -112,7 +112,7 @@ Acteurs tagués `LK_Prologue`, dossier `Prologue`, noms en `Pro_`.
 5. `tools/assets/glb_textures.py`, puis `glb_foret.py` : textures et maillages de forêt.
 6. `tools/tests/pro_step1.py` avec `GEO=1` : import, matériaux, couloir.
 7. `tools/tests/pro_save.py` : acteurs de la carte. Rejouable. `pro_step2.py` seul ne sauvegarde pas.
-8. `tools/tests/marche_step1.py` : avance le départ à 20 s de l'interphone. À relancer après l'étape 7.
+8. `tools/tests/marche_step1.py` : place le départ à 40 s de l'interphone. À relancer après l'étape 7.
 
 ## 9. Comment tester
 | Script | Vérifie |
@@ -120,11 +120,11 @@ Acteurs tagués `LK_Prologue`, dossier `Prologue`, noms en `Pro_`.
 | `seq_pro_test.py` | logique complète, invite, porte, un seul briefing |
 | `seq_pro_test.py C=direct` | `BeginShift` appelé en forêt |
 | `seq_pro_test.py C=seen` | sentier déjà joué |
-| `seq_pro_test.py C=walk` | vraie marche du départ au poste, temps chronométré |
+| `seq_pro_test.py C=walk` | vraie marche du départ au poste, temps chronométré ; `COURSE=1` : en courant |
 | `seq_epi_test.py C=all PARCOURS=1` | du sentier au bilan |
 | `court_test.py` | passage libre et limites de la cour |
 | `pro_game.py` (en jeu) | captures à 920 × 518 |
 
-**Mesuré par `C=walk` :** sentier en 18,2 s, appel radio à 15 s, briefing à 29,5 s de jeu (à l'origine : 58,9 s, 55,8 s et 70,3 s). Dans la partie jouée par `jouer.py`, l'interphone est atteint en 20,1 s. La marche est simulée par des commandes de déplacement, avec un temps accéléré à l'exécution ; les durées sont en temps de jeu.
+**Mesuré par `C=walk` :** sentier en 37,8 s, appel radio à 34,7 s, briefing à 49,2 s de jeu ; en courant : 25,4 s, 23,3 s et 36,7 s. Dans les parties jouées par `jouer.py`, l'interphone est atteint en 40,4 s en marchant et 27,4 s en courant. La marche est simulée par des commandes de déplacement, avec un temps accéléré à l'exécution ; les durées sont en temps de jeu.
 
 **Non vérifié :** paquet, manette, marche par une personne, repérage sans les balises.

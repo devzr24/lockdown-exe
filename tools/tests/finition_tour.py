@@ -11,6 +11,7 @@ def run(w):
     pc=G.get_player_controller(w,0);pawn=pc.get_controlled_pawn();gs=G.get_game_state(w);gm=G.get_game_mode(w);P=gs.get_editor_property;now=lambda:G.get_time_seconds(w);cam=pawn.get_component_by_class(u.CameraComponent)
     L=pawn.get_component_by_class(u.SpotLightComponent);W=lambda n:WL.call_method('GetAllWidgetsOfClass',(w,u.load_class(None,'/Game/UI/%s.%s_C'%(n,n)),False));one=lambda n:G.get_all_actors_of_class(w,u.load_class(None,'/Game/Blueprints/%s.%s_C'%(n,n)))[0]
     SY.call_method('SetDoublePropertyByName',(gm,'SpreadProbability',0.0))
+    for n in('ChaseSpeed','WanderSpeed'):SY.call_method('SetDoublePropertyByName',(gm,n,0.0))   # infectes tenus sur place : points de vue fixes ; la poursuite est dans mob_test.py et jouer.py
     def wait(s):
         t=now()
         while now()-t<s:yield 0

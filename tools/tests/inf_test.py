@@ -9,12 +9,13 @@ def ck(ok,w):
 def run(world,gm,gs):
     P=gs.get_editor_property;I=G.get_all_actors_of_class(world,u.load_class(None,'/Game/Blueprints/BP_Infecte.BP_Infecte_C'));q=lambda a:(a.get_editor_property('ZoneId'),a.get_editor_property('Seuil'))
     vis=lambda a:not a.get_editor_property('hidden');son=lambda a:a.get_component_by_class(u.AudioComponent).is_playing()
-    ck(sorted(map(q,I))==[('B1',3),('B2',1),('B2',1),('B2',3),('B3',3),('B4',3),('B5',3),('B6',3)],'huit infectes poses')
-    ck(not any(vis(a) for a in I if a.get_editor_property('Seuil')==3),'au depart, aucun hors du foyer');print('LK avant la nuit',P('B2Infection'),[vis(a) for a in I if q(a)[1]==1])
+    ck(sorted(map(q,I))==[('B1',3),('B2',1),('B2',1),('B2',1),('B2',3),('B3',1),('B3',3),('B4',0),('B4',3),('B5',1),('B5',3),('B6',0),('B6',3)],'treize infectes poses')
+    ck(not any(vis(a) for a in I if a.get_editor_property('Seuil')==3),'au depart, aucun hors du foyer');print('LK avant la nuit',P('B2Infection'),[vis(a) for a in I if q(a)[1]==1]);ck(not any(vis(a) for a in I if a.get_editor_property('Explo')) and sum(map(vis,I))==2,'avant la nuit : les deux du foyer seulement, les cinq nouveaux caches')
     gm.call_method('BeginShift',(False,));yield 10
     f=next(a for a in I if q(a)==('B2',1));print('LK nuit : infections',[P('B%dInfection'%k) for k in range(1,7)]);ck(P('B2Infection')>=1 and vis(f),'foyer B2 visible des le debut de la nuit')
     pr=[c for a in I for c in a.get_components_by_class(u.PrimitiveComponent)];ck(all(c.get_collision_enabled()==u.CollisionEnabled.NO_COLLISION for c in pr),'aucune collision (%d composants)'%len(pr))
-    ck(not any(a.is_actor_tick_enabled() and a.get_class().get_name()!='BP_Infecte_C' for a in I) and all(not u.load_asset('/Game/Blueprints/BP_Infecte').find_event_node('ReceiveTick') if hasattr(u.load_asset('/Game/Blueprints/BP_Infecte'),'find_event_node') else True for _ in(0,)),'pas de Tick propre')
+    ge=u.BlueprintGraphEditor.get_graph_editor_by_name(u.load_asset('/Game/Blueprints/BP_Infecte'),'EventGraph');nx=lambda n,p='then':[k.get_owning_node() for k in n.find_output_pin(p).list_connected_pins()]
+    t=nx(ge.find_event_node('ReceiveTick'));ck(len(t)==1 and t[0].get_node_title()=='Branch' and [k.get_node_title() for k in nx(t[0])]==['Avancer'] and not nx(t[0],'else'),'le Tick ne sert qu au deplacement')
     snap=lambda:(P('Energy'),P('Group').export_text(),P('SecondGroup').export_text(),P('Remaining'),P('ExitDoorLocked'),str(P('HintText')))
     for k in range(1,7):
         v=[P('B%dInfection'%j) for j in range(1,7)];s0=snap();n='B%dInfection'%k;L=[a for a in I if q(a)[0]=='B%d'%k];r=[]

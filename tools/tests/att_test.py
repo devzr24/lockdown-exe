@@ -22,6 +22,7 @@ def run(world,gm,gs):
     DB=lambda n,v:SY.call_method('SetDoublePropertyByName',(gm,n,v))
     # la propagation est coupee : seules les infections forcees comptent
     DB('SpreadProbability',0.0)
+    DB('ChaseSpeed',0.0);DB('WanderSpeed',0.0)   # infectes tenus sur place : on verifie ici les distances ; la poursuite est dans mob_test.py
     if C=='dist':
         R=M('HeartDistance');S={'depart':(420,430),'porte B1-B2':(1200,600),'porte B2-B3':(2400,600),'porte B3-B4':(3000,1200),'porte B4-B5':(2400,1800),'porte B5-B6':(1200,1800),'B4':(2850,1700),'cour':(2901,2250)}
         for c in('BP_DoorLever','BP_Pickup','BP_ExitPanel','BP_RescuePoint','BP_ChoiceSwitch','BP_ControlDesk','BP_ExitCounter','BP_Survivor'):
@@ -30,7 +31,7 @@ def run(world,gm,gs):
             dx,dy=b[0]-a[0],b[1]-a[1];t=max(0,min(1,((p.x-a[0])*dx+(p.y-a[1])*dy)/(dx*dx+dy*dy)));return math.hypot(p.x-a[0]-t*dx,p.y-a[1]-t*dy)
         TR={'poste-B2':((420,430),(1200,600)),'traversee B2':((1200,600),(2400,600)),'porte B1 - batterie B2':((1200,600),(1800,1000)),'batterie B2 - porte B3':((1800,1000),(2400,600)),'B3 - sas':((2400,600),(2730,1050)),'sas - G1':((2730,1050),(3140,560)),'G1 - B4':((3140,560),(3000,1200)),'B4':((3000,1200),(2850,1700)),'B4 - B5':((2850,1700),(2400,1800)),'B5 - G2':((2400,1800),(1830,1840)),'G2 - batterie B5':((1830,1900),(1640,2140)),'B4 - batterie B4':((3000,1200),(3420,2070)),'B4 - cour':((3000,1200),(2901,2400)),'B5 - B6':((1830,1840),(1200,1800))}
         for n,a in sorted(I.items()):
-            p=a.get_actor_location();k,o=min((math.hypot(p.x-x,p.y-y),m) for m,(x,y) in S.items());t,m=min((seg(p,*v),q) for q,v in TR.items())
+            p=a.get_editor_property('Maison');k,o=min((math.hypot(p.x-x,p.y-y),m) for m,(x,y) in S.items());t,m=min((seg(p,*v),q) for q,v in TR.items())
             ck(k>170 and t>150,'%s (%d,%d) : objet le plus proche %s a %d cm, trajet %s a %d cm'%(n,p.x,p.y,o,k,m,t))
         ck(math.hypot(I['Infecte_B1'].get_actor_location().x-M('CatchPointX'),I['Infecte_B1'].get_actor_location().y-M('CatchPointY'))>R,'reprise hors de portee de l infecte de B1');return
     if C=='garde':   # avant la nuit : foyer visible, joueur dessus

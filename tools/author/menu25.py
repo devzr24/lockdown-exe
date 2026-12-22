@@ -223,8 +223,8 @@ CREDITS=('CRÉDITS · Modèles 3D CC BY 4.0 : CRT Monitor, James.Harness · Modu
  'Bureau : 90s Stylized Office, ilyagum (Fab). Niagara Examples Pack — Epic Games (Fab). Interphone : Eltis intercom - processed scan, Yo.Ri (Sketchfab), CC BY 4.0, mis à l’échelle. Auvent : Corrugated Metal Shelter — reisskerr, CC BY 4.0, mis à l’échelle. Couloir et mobilier : Post Soviet Hospital Corridor, White Noise Team (Fab), CC BY 4.0, modifié. Civils : Citizen NPC Pack 1, 00amza, CC BY 4.0, modifié. Zombie : ZOMBIE 3D MODEL FREE, Oscar Creativo, CC BY 4.0, modifié. '
  'Forêt : Pine Forest at Sunset, Jagobo, CC BY 4.0, modifié. Sentier : Countryside Scene Free, abhayexe, CC BY 4.0, modifié. Moteur : Unreal Engine.')
 CREDITS_PANEL=CREDITS.replace('CRÉDITS · ','').replace(' · ','\n').replace('. ','.\n')
-COMMANDS=[('Z Q S D · flèches','Se déplacer dans l’aile'),('Souris','Regarder et viser'),('E · clic gauche','Utiliser l’objet visé (maintenir au panneau manuel)'),
- ('Échap','Mettre en pause'),('Manette','Sticks : marcher, regarder · A ou RT : utiliser'),('F · X (manette)','Allumer ou éteindre la lampe torche')]
+COMMANDS=[('Z Q S D · flèches','Se déplacer · Maj maintenue : courir'),('Souris','Regarder et viser'),('E · clic gauche','Utiliser l’objet visé (maintenir au panneau manuel)'),
+ ('Échap','Mettre en pause'),('Manette','Sticks : marcher, regarder · clic du stick gauche : courir · A ou RT : utiliser'),('F · X (manette)','Allumer ou éteindre la lampe torche')]
 
 def commands_dialog(T,root):
     L,x,y=T.dialog(root,'CommandsLayer','Commandes',430,[('CloseCommandsButton','Retour',True)])

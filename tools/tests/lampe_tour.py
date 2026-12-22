@@ -9,6 +9,7 @@ def gworld():
     c=[a for a in u.ObjectIterator(u.GameModeBase) if not a.get_name().startswith('Default__') and a.get_world()];return c[-1].get_world() if c else None
 def run(w):
     pc=G.get_player_controller(w,0);pawn=pc.get_controlled_pawn();gs=G.get_game_state(w);gm=G.get_game_mode(w);P=gs.get_editor_property;now=lambda:G.get_time_seconds(w);L=pawn.get_component_by_class(u.SpotLightComponent)
+    for n in('ChaseSpeed','WanderSpeed'):SY.call_method('SetDoublePropertyByName',(gm,n,0.0))   # infectes tenus sur place : points de vue fixes ; la poursuite est dans mob_test.py et jouer.py
     if os.environ.get('LUM'):   # essai d'un autre reglage, sans rien enregistrer
         for k,v in(('intensity_units',u.LightUnits.UNITLESS),('use_inverse_squared_falloff',False),('light_falloff_exponent',float(os.environ.get('EXPO','2'))),('intensity',float(os.environ['LUM']))):L.set_editor_property(k,v,u.PropertyAccessChangeNotifyMode.NEVER)
     def wait(s):

@@ -1,6 +1,6 @@
 # 25 · Attaque des infectés
 
-Demande du propriétaire, 2026-12-22 : « oui commence par l'attaque avec reprise au poste B1 ». Elle remplace la règle « ni attaque » de la [spec 08](08_objets_ambiance.md). Les infectés restent sur place : la poursuite reste exclue.
+Demande du propriétaire, 2026-12-22 : « oui commence par l'attaque avec reprise au poste B1 ». Elle remplace la règle « ni attaque » de la [spec 08](08_objets_ambiance.md). Deuxième demande, le même jour : les infectés bougent, poursuivent et sont plus nombreux (section 7), et le joueur peut courir (section 8).
 
 ![Capture](../captures/attaque_920_rouge.png)
 ![Bords rouges à l'approche](../captures/attaque_920_approche.png)
@@ -64,3 +64,67 @@ Sur une copie, dans l'ordre : `att_step0.py` (sons, `GLB_DIR`), `att_step1.py` (
 - `coeur_test.py` : niveaux, rythme, bords, Effets réduits.
 - `touches_test.py` (jeu réel) : commandes coupées pendant le fondu, rendues ensuite.
 - `att_tour.py` (jeu réel, `REDUIT=1`) : captures. `jouer.py` joue une partie entière avec une capture.
+
+## 7. Marche et poursuite
+Demande du propriétaire, 2026-12-22 : des infectés qui marchent dans leur zone, qui poursuivent, et plus de deux. Le joueur doit pouvoir s'échapper.
+
+**Règle**
+- Au repos, l'infecté marche lentement autour de son point, avec des pauses de 0,8 à 3 s.
+- Il poursuit le joueur qui est dans la même salle et assez près : 3,5 m, 4 m si la lampe est allumée, 6 m s'il court.
+- Il abandonne à plus de 7,5 m, si le joueur change de salle ou s'il est à moins de 2,5 m du poste B1.
+- Il ne quitte jamais sa salle. Il contourne les murs et les meubles, ou s'arrête devant.
+- Il est plus lent que le joueur : 230 cm/s contre 400 en marchant.
+- Seulement en Exploration, la nuit. Avec les réglages `Night1` : les huit infectés d'origine, immobiles. Pendant l'épilogue : tous cachés.
+
+| Où | Variable | Type | Défaut |
+|---|---|---|---|
+| `GM_Lockdown` | `SpotDistance`, `SpotLampDistance`, `RunSpotDistance` | Real | 350, 400, 600 |
+| | `LoseDistance`, `SafePostDistance` | Real | 750, 250 |
+| | `ChaseSpeed`, `WanderSpeed` | Real | 230, 70 |
+
+**Ordre des nodes**
+- `GM.InfectedChase(ZoneId, Distance, Chasing)` → `Chase` : nuit active, protection finie, même zone, distance sous la limite, joueur hors de l'abri du poste. Seul endroit où la poursuite est décidée.
+- `BP_Infecte.Guetter` (minuteur de 0,1 s) : `ReportInfected` → `InfectedChase` → si la réponse change, son et lueur → choisir le but.
+- `BP_Infecte.Avancer(Dt)` (Event Tick, réservé au déplacement 3D, seulement si l'infecté est présent) : vitesse → sonde devant lui → s'il y a un obstacle, glisser le long, puis seconde sonde → avancer → animation accordée à la vitesse.
+
+**Retour** : lueur rouge et râle plus aigu et plus fort pendant la poursuite ; cœur et bords rouges inchangés.
+
+## 8. Course
+**Règle**
+- `Maj` maintenue, ou un clic du stick gauche (jusqu'à l'arrêt) : 600 cm/s au lieu de 400.
+- La nuit, l'endurance dure environ 5 s et revient en 8 s. À zéro, le joueur est essoufflé : il marche jusqu'à 30 % d'endurance.
+- Sans limite sur le sentier et pendant l'épilogue. Pas de course pendant le briefing, une capture, le bilan, ni avec les réglages `Night1`.
+- Ouvrir la pause ou être attrapé met fin à la course ; il faut appuyer de nouveau.
+
+| Où | Variable | Type | Défaut |
+|---|---|---|---|
+| `GM_Lockdown` | `WalkSpeed`, `RunSpeed` | Real | 400, 600 |
+| | `RunSeconds`, `RunRecoverSeconds`, `RunAgainAt` | Real | 5, 8, 0,3 |
+| | `RunRaw`, `RunWanted`, `RunSticky`, `RunWinded`, `RunNow`, `RunActive` | Real, Bool | internes |
+| `GS_Lockdown` | `Running`, `Winded` | Bool | false |
+| | `Stamina` | Real | 1 ; publiée par paliers de 5 % |
+
+**Ordre des nodes**
+- `BP_FPPawn` : touche → `GM.SetRunWanted(Wanted, Sticky)`. Rien d'autre n'est décidé dans le pawn.
+- `GM.RunTick` (minuteur de 0,1 s, arrêté quand l'endurance est pleine) : course permise ? → endurance → essoufflement → publier et notifier seulement si une valeur change.
+- `BP_FPPawn.CourseSuivre` (`OnStateChanged`) : vitesse de marche ou de course, puis `CourseBruit`.
+- `PC.OpenPause` : `SetRunWanted(false)` avant la pause, car la touche relâchée pendant la pause n'arrive jamais au jeu.
+
+| Moment | Visuel | Son |
+|---|---|---|
+| Course | jauge « Endurance » sous la réserve, la nuit seulement | `SW_Pas` tous les 0,31 s, `SW_Souffle` de plus en plus fort |
+| Essoufflé | jauge rouge, « Essoufflé » | `SW_Souffle` seul, plus fort et plus grave |
+
+L'écran Commandes (menu et pause) mentionne `Maj` et le clic du stick gauche. Les deux sons sont synthétiques (`tools/assets/course_son.py`).
+
+![Jauge d'endurance](../captures/course_920_jauge.png)
+![Écran Commandes](../captures/course_920_commandes.png)
+![Infecté en poursuite](../captures/mob_920_poursuite.png)
+
+## 9. Montage et essais de la marche et de la course
+Sur une copie, dans l'ordre : `mob_step1.py` à `mob_step3.py`, `run_step0.py` (`SONS` = dossier des .wav) à `run_step4.py`, `mob_step4.py` (carte), `mob_step5.py` (recalcul du mélange `BS_Infecte`), `mob_step6.py` (cadence des pas).
+- `mob_test.py` : C=marche (salles, murs, meubles, jambes et appui des pieds), C=suite (repérage, vitesse, abandon, abri), C=fuite (les treize, un par un : on s'échappe en marchant), C=garde (cachés, pause, épilogue, `Night1`).
+- `course_test.py` : C=nuit (vitesses, endurance, capture), C=hors (sentier, briefing, pause, `Night1`, bilan).
+- `course_touches.py`, par `touches.ps1 -Script course_touches.py` : vraies frappes Z, Maj et F.
+- `mob_tour.py` : images de la marche et de la poursuite. `jouer.py` : parties complètes (`COURIR`, `LAMPE`, `TOUR`, `HASARD`).
+- `att_test.py` et `coeur_test.py` tiennent les infectés sur place, en mémoire, pour vérifier les distances.
