@@ -26,6 +26,7 @@ Ils fonctionnent directement depuis `tools/tests`, sans copie des scripts. Journ
 | `run_copie.ps1` | un ou plusieurs scripts dans l'éditeur, sans rendu ; variable `LOCK_RUNPROJ` |
 | `gamep.ps1` | scripts dans le jeu, hors écran, avec captures ; variable `LOCK_GAMEPROJ` |
 | `go.ps1` | les deux précédents, sortie courte (`-Game` pour le jeu) |
+| `jouer.ps1` | partie entière du menu au bilan (`jouer.py`), jouée à pied dans une fenêtre visible avec le son ; `-Cache` : hors écran et muet ; variable `LOCK_GAMEPROJ` |
 | `suite.ps1 1` à `4` | toutes les régressions, en quatre parties |
 
 `LOCK_RUNPROJ` et `LOCK_GAMEPROJ` donnent le `.uproject` à utiliser et sont obligatoires ici. **Pour un script qui écrit, désigner d'abord une copie du projet, et n'en lancer qu'un à la fois.**
@@ -37,7 +38,8 @@ $env:LOCK_RUNPROJ='C:\chemin\LockdownExe.uproject'
 
 ## Prologue et épilogue
 - Ordre de montage et tests : specs [21](../docs/specs/21_epilogue_releve.md), [22](../docs/specs/22_trajet_b4_cour.md) et [23](../docs/specs/23_prologue_foret.md).
-- `tests/pathgeo.py` : tracé du sentier, partagé par le décor, le masque de texture et la marche simulée.
+- `tests/msg_step1.py` : message du panneau d'un groupe quand le sas est hors tension. `tests/marche_step1.py` : départ du prologue à 30 s de l'interphone.
+- `tests/pathgeo.py` : tracé du sentier et point de départ, partagé par le décor, le masque de texture et la marche simulée.
 - `pro_step1.py` et `civ_step1.py` demandent `GEO=1` (plugin GeometryScripting) à la création.
 - Variables des imports : `GLB_DIR` (modèles) et `SIGN_TEX` (textures). `glb_foret.py` lit son .glb à un chemin fixe, à adapter.
 - `pro_step2.py`, `exit_step3.py` et `exit_step4.py` ne sauvegardent la carte qu'avec `PRO_SAVE=1` ou `EXIT_SAVE=1`.

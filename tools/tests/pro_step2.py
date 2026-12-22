@@ -283,7 +283,7 @@ for s_ in (-1, 1):
     canal(fit('Plaque_Pied_%d' % s_, '/Engine/BasicShapes/Cylinder', (QX + s_ * 95, QY + 9, 90), (9, 9, 180), steel))
 plate('Plaque_Sentier', (QX, QY, 158), -90, 'ENTRÉE B1', 250, 46, 32, 'droite', lumens=6000, texte='M_ExtPlaqueTexteNet')
 
-# 9. Repères de jeu.
+# 9. Repères de jeu. Départ d'origine ; `marche_step1.py`, à relancer ensuite, l'avance à 30 s de l'interphone.
 bp('BP_PrologueStart', 'Depart', (S[0][0], S[0][1], 92), 90)
 bp('BP_SeqZone', 'Zone_Radio', (820, -3040, 150), ext=(200, 420, 150), EventName='RadioForet')
 bp('BP_SeqZone', 'Zone_Poste', (210, 420, 150), ext=(170, 200, 150), EventName='Poste')

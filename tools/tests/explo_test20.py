@@ -47,7 +47,7 @@ def run(world,gm,gs):
     yield from look((1800,900,92),(1800,1060,100),'E · Prendre la batterie','batterie')
     yield from look((2730,1000,92),(2730,1130,205),'E · Alimenter le sas (−30 d’énergie)','payer')
     yield from look((2730,1000,92),(2730,1130,100),'Maintenir E · commande manuelle (20 s)','manuel')
-    yield from look((3140,560,92),(3140,680,170),'Sas hors tension : alimentez-le d’abord','G1 hors tension')
+    yield from look((3140,560,92),(3140,680,170),'Sas hors tension : bouton rouge en B3, à droite de la porte B4','G1 hors tension')
     yield from look((1500,900,92),(1500,300,300),'','rien')
     gm.call_method('RequestPickup',('B2_Armoire',25.0));yield 3
     gm.call_method('RestoreExit',());yield 5

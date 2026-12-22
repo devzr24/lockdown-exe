@@ -522,3 +522,16 @@ Script `tools/author/end_step26a.py` (`WBP_End.Refresh` seul ; GM et GS inchang�
 - **Tests sur le vrai projet, PASS** : `plan_test` (G1, G2), `hud_layout_test` (contrôle aussi le plan), `plan_tour`, `hud_tour`, `inf_test`, `plaques_test`, `choice_test` et `choice_test1` (copies temporaires adaptées), `explo_test4`, `explo_test13`, `explo_test14`, `seq_epi_test` C=all PARCOURS=1, et 32 des 33 cas de `suite.ps1` 1 à 4. Captures relues : `docs/captures/plan_920_*.png`.
 - **`explo_test20` échoue par moments** (3 fois sur 7 sur le vrai projet), étape « panneau après mise en service ». Même résultat avec et sans le plan : la fiche du sas affiche « EN SERVICE / Activé » quand on vise la commande déjà activée, alors que le test attend qu'elle soit cachée ; il ne passe que s'il lit l'écran avant son apparition. **Corrigé ensuite** : le propriétaire garde la fiche ; le test attend 0,4 s et exige « EN SERVICE ». 14 essais sur 14 PASS sur le vrai projet. Aucun asset modifié.
 - **Non vérifié** : paquet Windows, fenêtre étroite (disposition calculée, sans capture).
+
+## 2026-12-22 · Partie complète jouée à l'écran
+- **`jouer.ps1`** : partie jouée à pied par script, du menu au bilan, à 1600 × 900 avec le son. PASS en 102 s (sentier accéléré 2,5 fois) : appel radio, interphone, briefing, infecté de B2 et râle en lecture, batterie, sas, G1, G2, cour, bilan 5 / 0 / 0.
+- **Vu à l'écran** : le schéma du briefing place B6 B5 B4 en haut, alors que le plan du HUD place B1 B2 B3 en haut. À trancher par le propriétaire.
+
+## 2026-12-22 · Message du panneau et marche de 30 s
+- **Retour du propriétaire en jouant** : il ne savait pas quoi faire devant le panneau de G1, et la marche du début était trop longue.
+- **Message** (`GM.UpdateFocusPrompt`, `msg_step1.py`) : « Sas hors tension : alimentez-le d'abord » devient « Sas hors tension : bouton rouge en B3, à droite de la porte B4 ». Il sert aussi au panneau de G2 en B5, d'où « en B3 ».
+- **Marche** (`L_Night1_3D`, `marche_step1.py`) : départ avancé sur le même sentier, à 112 m de la cour au lieu de 237 m. Vitesse et décor inchangés ; plaque et limite invisible déplacées. L'interphone est atteint en 29,5 s.
+- **Report** : 2 fichiers, originaux sauvegardés hors dépôt.
+- **Tests sur le vrai projet** : 38 cas PASS sur 38. Partie complète `jouer.ps1` : PASS sur la copie, dont les deux fichiers sont identiques.
+- **Captures** : `docs/captures/marche30_1600_*.png`.
+- **Non fait** : paquet Windows.
